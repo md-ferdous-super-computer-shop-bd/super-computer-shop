@@ -555,7 +555,8 @@ function gf(title,fl,fn,v){
 }
 function gfs(e){e.preventDefault();const o={};GF.fl.forEach(f=>{const el=$('#g_'+f[0]);o[f[0]]=f[2]==='number'?num(el.value):el.value.trim()});GF.fn(o);cm();return false}
 
-function webLine(c){const w=c.web||(location.origin+location.pathname.replace(/[^/]*$/,'')+'shop/'),l=[];const em=c.em||OWNER;if(em)l.push('Email: '+esc(em));if(w)l.push('Website: '+esc(w));return l.length?'<br>'+l.join(' · '):''}
+function shopUrl(c){c=c||cfg();const base=location.origin+location.pathname.replace(/[^/]*$/,''),sh=base+'shop/';let w=String(c.web||'').trim();if(!w)return sh;const n=x=>x.replace(/^https?:\/\//i,'').replace(/index\.html$/i,'').replace(/\/+$/,'').toLowerCase();if(n(w)===n(base))return sh;if(!/^https?:\/\//i.test(w))w='https://'+w;return w}
+function webLine(c){const w=shopUrl(c),l=[];const em=c.em||OWNER;if(em)l.push('Email: '+esc(em));if(w)l.push('Website: '+esc(w));return l.length?'<br>'+l.join(' · '):''}
 const ndk=t=>String(t||'').toLowerCase().replace(/[^a-z0-9ঀ-৿]/g,'');
 function dn(p){let n=String(p.name||'').trim();const b=String(p.brand||'').trim(),m=String(p.model||'').trim();if(b&&!ndk(n).includes(ndk(b)))n=b+' '+n;if(m&&!ndk(n).includes(ndk(m)))n+=' '+m;return n.trim()}
 const nodup=(p,a)=>a.filter(x=>x&&!ndk(p.name).includes(ndk(x)));
@@ -564,7 +565,7 @@ function payMini(){const c=cfg(),L=[['bk','bKash','#e2136e'],['ng','Nagad','#f69
   return `<div style='display:flex;gap:8px;justify-content:flex-end;margin-top:6px;font-size:10px;line-height:1.2'>${L.map(x=>`<div style='text-align:center'>${c[x[0]+'q']?`<img class='qrp' src='${c[x[0]+'q']}' style='width:120px;height:120px;object-fit:contain;background:#fff;padding:6px;box-sizing:border-box;image-rendering:pixelated;filter:grayscale(1) contrast(20)'><br>`:''}<b style='color:${x[2]}'>${x[1]}</b>${c[x[0]+'n']?'<br>'+esc(c[x[0]+'n']):''}</div>`).join('')}</div>`}
 function payBox(){const c=cfg(),L=[['bk','bKash','#e2136e'],['ng','Nagad','#f6921e']].filter(x=>c[x[0]+'q']||c[x[0]+'n']);if(!L.length)return '';
   return `<div style='margin-top:14px;padding:8px 10px;border:1px dashed #666;border-radius:8px;font-size:12px'><b>Pay by mobile banking (scan QR)</b><div style='display:flex;gap:22px;margin-top:6px;flex-wrap:wrap'>${L.map(x=>`<div style='text-align:center'>${c[x[0]+'q']?`<img src='${c[x[0]+'q']}' style='width:120px;height:120px;object-fit:contain'><br>`:''}<b style='color:${x[2]}'>${x[1]}</b>${c[x[0]+'n']?'<br>'+esc(c[x[0]+'n']):''}</div>`).join('')}</div></div>`}
-const hdr=(t,no,d,en,pay)=>{const c=cfg();return `<div style='display:flex;gap:14px;align-items:flex-start;border-bottom:3px solid #0b1730;padding-bottom:10px'><img src='${LOGO}' style='width:70px;height:70px;border-radius:50%;flex:none'><div style='flex:1'><div style='font-size:22px;font-weight:700'>${esc(c.name)}</div><div style='font-size:13px'>${en?'Owner':'মালিক'}: ${esc(c.owner)} · ${en?'Phone/WhatsApp':'ফোন/WhatsApp'}: ${esc(c.ph)}<br>${esc(c.addr)}${en?webLine(c):''}</div></div><div style='text-align:right;flex:none'><b style='font-size:18px'>${t}</b><br>#${no}<br>${d}${pay||''}</div></div>`};
+const hdr=(t,no,d,en,pay)=>{const c=cfg();return `<div style='display:flex;gap:14px;align-items:flex-start;border-bottom:3px solid #0b1730;padding-bottom:10px'><img src='${LOGO}' style='width:70px;height:70px;border-radius:50%;flex:none'><div style='flex:1'><div style='font-size:22px;font-weight:700'>${esc(c.name)}</div><div style='font-size:13px'>${en?'Owner':'মালিক'}: ${esc(c.owner)} · ${en?'Phone/WhatsApp':'ফোন/WhatsApp'}: ${esc(c.ph)}<br>${esc(c.addr)}${en?webLine(c):''}</div></div>${en?`<div class='webqr' style='flex:none;text-align:center;font-size:9px;line-height:1.25;width:92px'><div style='background:#fff;line-height:0'>${qrSvg(shopUrl(c),88)}</div><b>Scan QR to visit<br>our website</b></div>`:''}<div style='text-align:right;flex:none'><b style='font-size:18px'>${t}</b><br>#${no}<br>${d}${pay||''}</div></div>`};
 const pbar=`<div class='noprint' style='display:flex;gap:8px;margin-top:16px'><button class='b' onclick='memoPrint(this)'>প্রিন্ট / PDF সেভ</button><button class='g' style='color:#111' onclick='cm()'>বন্ধ করুন</button></div>`;
 
 /* A4 invoice (never shows cost or profit) */
@@ -1427,7 +1428,7 @@ const VK='scs_vc';
 async function vcLoad(force){if(VC&&!force)return;
   try{if(DB){const r=await DB.collection('vcards').get();VC=r.docs.map(d=>Object.assign({id:d.id},d.data())).sort((a,b)=>(a.t||0)-(b.t||0))}else VC=JSON.parse(localStorage.getItem(VK)||'[]')}catch(e){VC=VC||[]}
   if(tab==='vc')R()}
-function vcWeb(){const c=cfg();return c.web||(location.origin+location.pathname.replace(/[^/]*$/,'')+'shop/')}
+function vcWeb(){return shopUrl(cfg())}
 const vcShort=u=>String(u||'').replace(/^https?:\/\//,'').replace(/\/$/,'');
 function vcFront(p){const c=cfg(),W=vcWeb(),em=p.em||c.em||'';
   return `<div class='vcc' style='width:340px;height:189px;box-sizing:border-box;position:relative;overflow:hidden;background:linear-gradient(135deg,#0b1730 0%,#12254d 100%);color:#fff;font-family:Arial,Helvetica,sans-serif;padding:13px 16px;-webkit-print-color-adjust:exact;print-color-adjust:exact'>

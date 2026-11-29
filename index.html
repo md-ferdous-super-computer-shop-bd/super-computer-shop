@@ -555,7 +555,8 @@ function gf(title,fl,fn,v){
 }
 function gfs(e){e.preventDefault();const o={};GF.fl.forEach(f=>{const el=$('#g_'+f[0]);o[f[0]]=f[2]==='number'?num(el.value):el.value.trim()});GF.fn(o);cm();return false}
 
-function shopUrl(c){c=c||cfg();const base=location.origin+location.pathname.replace(/[^/]*$/,''),sh=base+'shop/';let w=String(c.web||'').trim();if(!w)return sh;const n=x=>x.replace(/^https?:\/\//i,'').replace(/index\.html$/i,'').replace(/\/+$/,'').toLowerCase();if(n(w)===n(base))return sh;if(!/^https?:\/\//i.test(w))w='https://'+w;return w}
+function appBase(o){let p=location.pathname.replace(/[^/]*$/,'').replace(/shop\/$/,'');return (o===false?'':location.origin)+p}
+function shopUrl(c){c=c||cfg();const base=appBase(),sh=base+'shop/';let w=String(c.web||'').trim();if(!w)return sh;const n=x=>x.replace(/^https?:\/\//i,'').replace(/index\.html$/i,'').replace(/\/+$/,'').toLowerCase();if(n(w)===n(base))return sh;if(!/^https?:\/\//i.test(w))w='https://'+w;return w}
 function webLine(c){const w=shopUrl(c),l=[];const em=c.em||OWNER;if(em)l.push('Email: '+esc(em));if(w)l.push('Website: '+esc(w));return l.length?'<br>'+l.join(' · '):''}
 const ndk=t=>String(t||'').toLowerCase().replace(/[^a-z0-9ঀ-৿]/g,'');
 function dn(p){let n=String(p.name||'').trim();const b=String(p.brand||'').trim(),m=String(p.model||'').trim();if(b&&!ndk(n).includes(ndk(b)))n=b+' '+n;if(m&&!ndk(n).includes(ndk(m)))n+=' '+m;return n.trim()}
@@ -857,7 +858,7 @@ function lblPrint(){
   if(!L.length)return alert('কমপক্ষে একটা পণ্যের পাশে সংখ্যা দিন');
   shw('m a4',`<div style='display:flex;flex-wrap:wrap;gap:6px'>${L.map(p=>`<div style='width:62mm;height:38mm;border:1px solid #000;border-radius:3px;padding:2mm;display:flex;gap:2mm;font-size:9px;line-height:1.25;color:#000;background:#fff;box-sizing:border-box;page-break-inside:avoid'><div style='flex:1;min-width:0'><b style='font-size:8px'>${esc(c.name)}</b><div style='font-weight:700;font-size:11px'>${esc(p.name)}</div><div>${esc([p.brand,p.model].filter(Boolean).join(' '))}</div><div>${esc([p.cpu,p.ram,p.ssd].filter(Boolean).join(' / '))}</div>${p.cond?`<div>${esc(p.cond)}</div>`:''}<div style='font-size:15px;font-weight:800;margin-top:2px'>${fm(p.price)}</div></div><div style='text-align:center'>${qrSvg(p.sn||p.id,70)}<div style='font-size:7px;word-break:break-all;max-width:70px'>${esc(p.sn||'')}</div></div></div>`).join('')}</div>${pbar}`)}
 /* ---- অনলাইন ক্যাটালগ ---- */
-V.cat=()=>{const L=S.p.filter(p=>p.qty>0),n=L.filter(p=>p.pub).length,u=location.origin+location.pathname.replace(/[^/]*$/,'')+'shop/';
+V.cat=()=>{const L=S.p.filter(p=>p.qty>0),n=L.filter(p=>p.pub).length,u=appBase()+'shop/';
   return `<div class='card'><h2>🌐 অনলাইন ক্যাটালগ</h2><p class='mut'>টিক দেওয়া পণ্য আপনার পাবলিক সাইটে (নাম, স্পেক, দাম, ছবি) দেখাবে। কেনা দাম বা সিরিয়াল কখনো দেখাবে না। বিক্রি হয়ে স্টক শেষ হলে নিজে সরে যাবে।<br>পাবলিক পেজ: <a href='${u}' target='_blank'>${u}</a><br>এখন প্রকাশিত: <b>${n}</b>টি</p>
   <div class='tw'><table><tr><th>দেখাবে</th><th>পণ্য</th><th>স্পেক</th><th class='n'>দাম</th><th class='n'>স্টক</th></tr>${L.map(p=>`<tr><td><input type='checkbox' ${p.pub?'checked':''} onchange="togPub('${p.id}',this.checked)"></td><td>${th(p)} ${esc(p.name)} ${esc(p.model||'')}</td><td>${esc([p.cpu,p.ram,p.ssd].filter(Boolean).join(' / '))}</td><td class='n'>${fm(p.price)}</td><td class='n'>${p.qty}</td></tr>`).join('')||"<tr><td colspan='5' class='mut'>স্টকে কিছু নেই।</td></tr>"}</table></div></div>`};
 function togPub(id,v){const p=S.p.find(x=>x.id===id);if(!p)return;p.pub=!!v;save();R()}
@@ -1422,6 +1423,9 @@ function wmApply(){let e=document.getElementById('wm');if(!e){e=document.createE
 function wmSet(v){try{localStorage.setItem('scs_wm',v)}catch(e){}wmApply();R()}
 function wmCard(){const v=wmGet();return `<div class='card'><h2>🖼 লোগো ওয়াটারমার্ক</h2><p class='mut'>সফটওয়্যারের পেছনে দোকানের লোগো ফিকে করে দেখানো হবে। ভালো না লাগলে "বন্ধ" করে দিন। ছাপা মেমো/কার্ডে এটা আসে না।</p><div class='swt'>${Object.keys(WML).map(k=>`<button class='${k===v?'on':''}' onclick="wmSet('${k}')">${k==='0'?'⛔ ':'🖼 '}${WML[k][0]}${k===v?' ✓':''}</button>`).join('')}</div></div>`}
 wmApply();
+
+/* ---- ভুল ফোল্ডারে সফটওয়্যার ফাইল থাকলে সতর্কতা ---- */
+try{if(/\/shop\/(index\.html)?$/.test(location.pathname)){const d=document.createElement('div');d.style.cssText='position:fixed;left:0;right:0;top:0;z-index:99999;background:#b91c1c;color:#fff;padding:10px 14px;font:700 14px/1.4 system-ui;text-align:center';d.innerHTML='⚠️ সতর্কতা: "shop" ফোল্ডারে ভুল করে সফটওয়্যারের ফাইল আপলোড হয়ে গেছে। কাস্টমারের দোকানের ফাইল (shop-index.html, নাম বদলে index.html) এই ফোল্ডারে আবার আপলোড করুন।';document.body.appendChild(d)}}catch(e){}
 /* ---- ভিজিটিং কার্ড (মালিক ও কর্মচারী; ৯০×৫০ মিমি, A4 শিটে ১০টা) ---- */
 let VC=null,VCE=null;
 const VK='scs_vc';
@@ -1643,7 +1647,7 @@ async function siteTest(){
     if(r.ok){const j=await r.json(),id=String(j.name||'').split('/').pop();ok('অনলাইন অর্ডার পাঠানো যাচ্ছে (পরীক্ষামূলক অর্ডার পাঠিয়ে মুছে দিয়েছি)');try{await DB.collection('webOrders').doc(id).delete()}catch(e){out.push('ℹ️ পরীক্ষামূলক অর্ডারটা অর্ডার পাতা থেকে নিজে মুছে দিন')}}
     else bad('অনলাইন অর্ডার পাঠানো যাচ্ছে না (কোড '+r.status+')',r.status===403?'Firestore Rules-এ "webOrders"-এর নিয়ম নেই। firestore.rules ফাইলের সব লেখা বসিয়ে Publish করুন।':'ইন্টারনেট দেখুন।')}
   catch(e){bad('অর্ডার পরীক্ষায় সংযোগ হয়নি','')}
-  try{const base=location.pathname.replace(/[^/]*$/,''),r=await T8(fetch(base+'shop/index.html?_='+Date.now(),{cache:'no-store'}),12000),t=r.ok?await r.text():'';
+  try{const base=appBase(false),r=await T8(fetch(base+'shop/index.html?_='+Date.now(),{cache:'no-store'}),12000),t=r.ok?await r.text():'';
     if(!r.ok)bad('shop/index.html পাওয়া যাচ্ছে না (কোড '+r.status+')','GitHub-এ "shop" ফোল্ডারে index.html আছে কিনা দেখুন।');
     else if(t.indexOf('webOrders')>=0&&t.indexOf('id="cb"')>=0)ok('কাস্টমার সাইটের নতুন ভার্সন GitHub-এ আছে');
     else bad('কাস্টমার সাইটে এখনও পুরনো shop/index.html আছে','shop-index.html ফাইলের নাম বদলে index.html করে GitHub-এর shop ফোল্ডারে আপলোড করুন (পুরনোটার জায়গায়)।')}

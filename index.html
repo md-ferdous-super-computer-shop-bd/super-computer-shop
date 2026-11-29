@@ -555,7 +555,7 @@ function gf(title,fl,fn,v){
 }
 function gfs(e){e.preventDefault();const o={};GF.fl.forEach(f=>{const el=$('#g_'+f[0]);o[f[0]]=f[2]==='number'?num(el.value):el.value.trim()});GF.fn(o);cm();return false}
 
-function appBase(o){let p=location.pathname.replace(/[^/]*$/,'').replace(/shop\/$/,'');return (o===false?'':location.origin)+p}
+function appBase(o){let p=location.pathname.replace(/[^/]*$/,'').replace(/\/shop\/$/,'/');return (o===false?'':location.origin)+p}
 function shopUrl(c){c=c||cfg();const base=appBase(),sh=base+'shop/';let w=String(c.web||'').trim();if(!w)return sh;const n=x=>x.replace(/^https?:\/\//i,'').replace(/index\.html$/i,'').replace(/\/+$/,'').toLowerCase();if(n(w)===n(base))return sh;if(!/^https?:\/\//i.test(w))w='https://'+w;return w}
 function webLine(c){const w=shopUrl(c),l=[];const em=c.em||OWNER;if(em)l.push('Email: '+esc(em));if(w)l.push('Website: '+esc(w));return l.length?'<br>'+l.join(' · '):''}
 const ndk=t=>String(t||'').toLowerCase().replace(/[^a-z0-9ঀ-৿]/g,'');

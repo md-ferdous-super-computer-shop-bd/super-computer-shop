@@ -497,7 +497,7 @@ function ps(){
 }
 const memoRows=L=>{const seen=new Set(),G=[];L.forEach(x=>{if(!seen.has(x.no)){seen.add(x.no);G.push(S.s.filter(y=>y.no===x.no))}});
   return G.map(g=>{const s=g[0],t=g.reduce((a,x)=>a+tot(x),0),pd=g.reduce((a,x)=>a+x.paid,0);
-    return `<tr><td>#${s.no}</td><td>${s.date}</td><td>${esc(s.cust)}</td><td>${g.map(x=>esc(x.name)+' × '+x.qty).join('<br>')}</td><td class='n'>${fm(t)}</td><td class='n ${t-pd>0?'bad':''}'>${fm(t-pd)}</td><td><button class='g' onclick="memo('${s.id}')">দেখুন / প্রিন্ট</button> <button class='g' onclick="waMemo('${s.id}')">💬</button> <button class='g' onclick="waReview('${s.id}')">⭐</button> <button class='x' onclick="delSale('${s.id}')">🗑 মুছুন</button></td></tr>`}).join('')||"<tr><td colspan='7' class='mut'>কিছু নেই।</td></tr>"};
+    return `<tr><td>#${s.no}</td><td>${s.date}</td><td>${esc(s.cust)}</td><td>${g.map(x=>esc(x.name)+' × '+x.qty).join('<br>')}</td><td class='n'>${fm(t)}</td><td class='n ${t-pd>0?'bad':''}'>${fm(t-pd)}</td><td><button class='g' onclick="memo('${s.id}')">দেখুন / প্রিন্ট</button> <button class='g' onclick="waMemo('${s.id}')">💬</button><button class='g' onclick="viaSms(waMemo,'${s.id}')" title='এসএমএস পাঠান'>📩</button> <button class='g' onclick="waReview('${s.id}')">⭐</button><button class='g' onclick="viaSms(waReview,'${s.id}')" title='এসএমএস পাঠান'>📩</button> <button class='x' onclick="delSale('${s.id}')">🗑 মুছুন</button></td></tr>`}).join('')||"<tr><td colspan='7' class='mut'>কিছু নেই।</td></tr>"};
 V.inv=()=>`<div class='card'><h2>ইনভয়েস ও মেমো</h2><div class='tw'><table><tr><th>মেমো</th><th>তারিখ</th><th>কাস্টমার</th><th>পণ্য</th><th class='n'>মোট</th><th class='n'>বাকি</th><th></th></tr>${memoRows(S.s.slice().reverse())}</table></div></div>`;
 V.due=()=>{const seen=new Set(),L=[];S.s.slice().reverse().forEach(x=>{if(seen.has(x.no))return;seen.add(x.no);const g=S.s.filter(y=>y.no===x.no);const d=g.reduce((a,y)=>a+tot(y)-y.paid,0);if(d>0)L.push({id:x.id,no:x.no,cust:x.cust,ph:x.ph,name:g.map(y=>y.name+' × '+y.qty).join(', '),d})});return `<div class='card'><h2>কাস্টমারের কাছে বাকি: <span class='bad'>${fm(L.reduce((a,s)=>a+s.d,0))}</span></h2><div class='tw'><table><tr><th>মেমো</th><th>কাস্টমার</th><th>পণ্য</th><th class='n'>বাকি</th><th></th></tr>${L.map(s=>`<tr><td>#${s.no}</td><td>${esc(s.cust)}<br><span class='mut'>${esc(s.ph)}</span></td><td>${esc(s.name)}</td><td class='n bad'>${fm(s.d)}</td><td><button class='g' onclick="due('${s.id}')">বাকি নিন</button></td></tr>`).join('')||"<tr><td colspan='5' class='mut'>কোনো বাকি নেই।</td></tr>"}</table></div></div>`};
 /* ===== Mockup-style stock page ===== */
@@ -591,7 +591,7 @@ V.serv=()=>`<div class='card'><div class='f'><div><label>খুঁজুন (আ
 function svRows(){
   const q=QQ.sv.toLowerCase();
   const L=S.sv.filter(v=>!q||[v.no,v.cust,v.sn,v.ph].some(x=>String(x||'').toLowerCase().includes(q))).reverse();
-  $('#svl').innerHTML=L.map(v=>`<tr><td>S-${v.no}</td><td>${v.date}</td><td>${esc(v.cust)}<br><span class='mut'>${esc(v.ph)}</span></td><td>${esc([v.brand,v.model].filter(Boolean).join(' '))}<br><span class='mut'>${esc(v.sn)}</span></td><td><select onchange="svSt('${v.id}',this.value)">${SVS.map(x=>`<option ${x===v.st?'selected':''}>${x}</option>`).join('')}</select></td><td class='n'>${fm(svt(v))}</td><td class='n ${svt(v)-v.paid>0?'bad':''}'>${fm(svt(v)-v.paid)}</td><td><button class='ic ed' onclick="svEdit('${v.id}')">✏️</button> <button class='ic' onclick="svPay('${v.id}')">💰</button> <button class='ic' onclick="svParts('${v.id}')" title='পার্টস'>🔩</button> <button class='ic' onclick="svWa('${v.id}')" title='মেসেজ'>📣</button> <button class='ic' onclick="svMemo('${v.id}')">🧾</button> <button class='ic rd' onclick="svDel('${v.id}')">🗑</button></td></tr>`).join('')||"<tr><td colspan='8' class='mut'>কোনো সার্ভিস নেই।</td></tr>";
+  $('#svl').innerHTML=L.map(v=>`<tr><td>S-${v.no}</td><td>${v.date}</td><td>${esc(v.cust)}<br><span class='mut'>${esc(v.ph)}</span></td><td>${esc([v.brand,v.model].filter(Boolean).join(' '))}<br><span class='mut'>${esc(v.sn)}</span></td><td><select onchange="svSt('${v.id}',this.value)">${SVS.map(x=>`<option ${x===v.st?'selected':''}>${x}</option>`).join('')}</select></td><td class='n'>${fm(svt(v))}</td><td class='n ${svt(v)-v.paid>0?'bad':''}'>${fm(svt(v)-v.paid)}</td><td><button class='ic ed' onclick="svEdit('${v.id}')">✏️</button> <button class='ic' onclick="svPay('${v.id}')">💰</button> <button class='ic' onclick="svParts('${v.id}')" title='পার্টস'>🔩</button> <button class='ic' onclick="svWa('${v.id}')" title='মেসেজ'>📣</button><button class='ic' onclick="viaSms(svWa,'${v.id}')" title='এসএমএস'>📩</button> <button class='ic' onclick="svMemo('${v.id}')">🧾</button> <button class='ic rd' onclick="svDel('${v.id}')">🗑</button></td></tr>`).join('')||"<tr><td colspan='8' class='mut'>কোনো সার্ভিস নেই।</td></tr>";
 }
 const svf=[['cust','কাস্টমার','text',0,1],['ph','মোবাইল'],['brand','ল্যাপটপ ব্র্যান্ড'],['model','মডেল'],['sn','সিরিয়াল নম্বর'],['prob','সমস্যার বিবরণ','ta'],['acc','সাথে পাওয়া জিনিস'],['date','গ্রহণের তারিখ','date'],['tech','টেকনিশিয়ান'],['chg','সার্ভিস চার্জ (ফ্রি হলে ০)','number'],['parts','পার্টস খরচ','number'],['paid','এ পর্যন্ত পরিশোধ','number'],['st','অবস্থা','sel',SVS],['war','ওয়ারেন্টি / নোট']];
 function svEdit(id){
@@ -687,7 +687,13 @@ const CD={dsc:'',dpc:'',pm:'নগদ',paid:''};
 const OWN=()=>ROLE==='owner';
 const digits=s=>String(s||'').replace(/[০-৯]/g,d=>'০১২৩৪৫৬৭৮৯'.indexOf(d)).replace(/\D/g,'');
 const waNum=ph=>{const d=digits(ph);if(!d)return '';if(d.startsWith('880'))return d;if(d.startsWith('0'))return '88'+d;return '880'+d};
-function openWa(ph,t){const n=waNum(ph);window.open('https://wa.me/'+(n?n:'')+'?text='+encodeURIComponent(t),'_blank')}
+let SMSMODE=false;
+const isPhone=()=>/Android|iPhone|iPad|iPod/i.test(navigator.userAgent)||(navigator.maxTouchPoints>1&&Math.min(screen.width,screen.height)<820);
+function openSms(ph,t){const n=waNum(ph);if(!n)return alert('এই কাস্টমারের ফোন নম্বর লেখা নেই');
+  if(!isPhone()){try{navigator.clipboard&&navigator.clipboard.writeText(t)}catch(e){}return alert('এসএমএস শুধু ফোনে (সিম আছে এমন ডিভাইসে) পাঠানো যায়। ফোনে সফটওয়্যার খুলে চেষ্টা করুন।\n\nমেসেজটা কপি করা হয়েছে, চাইলে নিজে পেস্ট করে পাঠাতে পারেন।\nনম্বর: 0'+n.slice(2))}
+  const ios=/iPhone|iPad|iPod/i.test(navigator.userAgent);location.href='sms:+'+n+(ios?'&':'?')+'body='+encodeURIComponent(t)}
+function viaSms(fn){const a=[].slice.call(arguments,1);SMSMODE=true;try{fn.apply(null,a)}finally{SMSMODE=false}}
+function openWa(ph,t){if(SMSMODE)return openSms(ph,t);const n=waNum(ph);window.open('https://wa.me/'+(n?n:'')+'?text='+encodeURIComponent(t),'_blank')}
 const dhk=ts=>new Date(ts).toLocaleString('bn-BD',{timeZone:'Asia/Dhaka',dateStyle:'short',timeStyle:'short'});
 const ckey=(ph,n)=>digits(ph)||('n_'+String(n||'').trim().toLowerCase().replace(/[^\wঀ-৿]+/g,'_'));
 function applyRole(u){
@@ -787,7 +793,7 @@ memo=function(id){memo0(id);curMemo=id;const s=S.s.find(x=>x.id===id);if(!s)retu
   const inv=document.querySelector('#mm .inv');
   if(inv)inv.insertAdjacentHTML('beforeend',`<div style='display:flex;align-items:center;gap:10px;margin-top:14px;font-size:11px'>${qrSvg(memoQrText(s),110)}<div>Scan to verify this memo<br>Thank you, please visit again.</div></div>`);
   const pb=document.querySelector('#mm .noprint');
-  if(pb)pb.insertAdjacentHTML('afterbegin',`<button class='g' style='color:#111' onclick="waMemo('${id}')">💬 WhatsApp</button><button class='g' style='color:#111' onclick="waReview('${id}')">⭐ রিভিউ চান</button>`)};
+  if(pb)pb.insertAdjacentHTML('afterbegin',`<button class='g' style='color:#111' onclick="waMemo('${id}')">💬 WhatsApp</button><button class='g' onclick="viaSms(waMemo,'${id}')" title='এসএমএস পাঠান'>📩 SMS</button><button class='g' style='color:#111' onclick="waReview('${id}')">⭐ রিভিউ চান</button><button class='g' onclick="viaSms(waReview,'${id}')" title='এসএমএস পাঠান'>📩 SMS রিভিউ</button>`)};
 function waMemo(id){
   const s=S.s.find(x=>x.id===id);if(!s)return;const g=S.s.filter(x=>x.no===s.no),c=cfg();
   const T=g.reduce((a,x)=>a+tot(x),0),P=g.reduce((a,x)=>a+x.paid,0),SUB=g.reduce((a,x)=>a+x.qty*x.price,0);
@@ -802,7 +808,7 @@ V.due=()=>{const seen=new Set(),L=[];
   S.s.slice().reverse().forEach(x=>{if(seen.has(x.no))return;seen.add(x.no);const g=S.s.filter(y=>y.no===x.no),d=g.reduce((a,y)=>a+tot(y)-y.paid,0);
     if(d>0)L.push({id:x.id,no:x.no,date:x.date,cust:x.cust,ph:x.ph,name:g.map(y=>y.name+' × '+y.qty).join(', '),d,age:Math.floor((Date.now()-new Date(x.date))/864e5)})});
   L.sort((a,b)=>b.age-a.age);
-  return `<div class='card'><h2>কাস্টমারের কাছে বাকি: <span class='bad'>${fm(L.reduce((a,s)=>a+s.d,0))}</span></h2><div class='tw'><table><tr><th>মেমো</th><th>কাস্টমার</th><th>পণ্য</th><th>কত দিন</th><th class='n'>বাকি</th><th></th></tr>${L.map(s=>`<tr><td>#${s.no}</td><td>${esc(s.cust)}<br><span class='mut'>${esc(s.ph)}</span></td><td>${esc(s.name)}</td><td class='${s.age>30?'bad':''}'>${s.age} দিন</td><td class='n bad'>${fm(s.d)}</td><td><button class='g' onclick="due('${s.id}')">বাকি নিন</button> <button class='g' onclick="waDue('${s.id}')">💬 তাগাদা</button></td></tr>`).join('')||"<tr><td colspan='6' class='mut'>কোনো বাকি নেই।</td></tr>"}</table></div></div>`};
+  return `<div class='card'><h2>কাস্টমারের কাছে বাকি: <span class='bad'>${fm(L.reduce((a,s)=>a+s.d,0))}</span></h2><div class='tw'><table><tr><th>মেমো</th><th>কাস্টমার</th><th>পণ্য</th><th>কত দিন</th><th class='n'>বাকি</th><th></th></tr>${L.map(s=>`<tr><td>#${s.no}</td><td>${esc(s.cust)}<br><span class='mut'>${esc(s.ph)}</span></td><td>${esc(s.name)}</td><td class='${s.age>30?'bad':''}'>${s.age} দিন</td><td class='n bad'>${fm(s.d)}</td><td><button class='g' onclick="due('${s.id}')">বাকি নিন</button> <button class='g' onclick="waDue('${s.id}')">💬 তাগাদা</button><button class='g' onclick="viaSms(waDue,'${s.id}')" title='এসএমএস পাঠান'>📩 SMS তাগাদা</button></td></tr>`).join('')||"<tr><td colspan='6' class='mut'>কোনো বাকি নেই।</td></tr>"}</table></div></div>`};
 function waDue(id){const s=S.s.find(x=>x.id===id);if(!s)return;const g=S.s.filter(x=>x.no===s.no),d=g.reduce((a,x)=>a+tot(x)-x.paid,0),c=cfg();
   openWa(s.ph,'আসসালামু আলাইকুম '+s.cust+', '+c.name+' থেকে বলছি। আপনার মেমো #'+s.no+' ('+s.date+') এ '+fm(d)+' বাকি আছে। সুবিধামতো সময়ে পরিশোধ করার অনুরোধ রইলো। ধন্যবাদ।\n'+c.ph)}
 /* ---- ওয়ারেন্টি ---- */
@@ -825,7 +831,7 @@ function warList(q){
   q=String(q||'').trim().toLowerCase();
   return S.s.filter(s=>!q||[s.name,s.cust,s.ph,s.sn,String(s.no)].some(x=>String(x||'').toLowerCase().includes(q))).slice().reverse().slice(0,150)}
 function warRows(){const L=warList($('#wq')?$('#wq').value:'');
-  $('#wb').innerHTML=L.map(s=>{const i=warInfo(s);return `<tr><td>#${s.no}<br><span class='mut'>${s.date}</span></td><td>${esc(s.name)}${s.sn?'<br><span class="mut">S/N: '+esc(s.sn)+'</span>':''}</td><td>${esc(s.cust)}<br><span class='mut'>${esc(s.ph)}</span></td><td>${i?esc(i.txt):'-'}</td><td>${i&&i.end?i.end:'-'}</td><td>${warBadge(i)}</td><td><button class='g' onclick="waWar('${s.id}')">💬</button></td></tr>`}).join('')||"<tr><td colspan='7' class='mut'>কিছু পাওয়া যায়নি।</td></tr>"}
+  $('#wb').innerHTML=L.map(s=>{const i=warInfo(s);return `<tr><td>#${s.no}<br><span class='mut'>${s.date}</span></td><td>${esc(s.name)}${s.sn?'<br><span class="mut">S/N: '+esc(s.sn)+'</span>':''}</td><td>${esc(s.cust)}<br><span class='mut'>${esc(s.ph)}</span></td><td>${i?esc(i.txt):'-'}</td><td>${i&&i.end?i.end:'-'}</td><td>${warBadge(i)}</td><td><button class='g' onclick="waWar('${s.id}')">💬</button><button class='g' onclick="viaSms(waWar,'${s.id}')" title='এসএমএস পাঠান'>📩</button></td></tr>`}).join('')||"<tr><td colspan='7' class='mut'>কিছু পাওয়া যায়নি।</td></tr>"}
 V.war=()=>`<div class='card'><h2>ওয়ারেন্টি চেক</h2><div class='f'><div><label>সিরিয়াল, ফোন, নাম বা মেমো নম্বর</label><input id='wq' oninput='warRows()' placeholder='যেমন: 01711... বা সিরিয়াল'></div><button class='g' onclick="scanFor('war')">📷 স্ক্যান</button></div><div class='tw' style='margin-top:10px'><table><tr><th>মেমো</th><th>পণ্য</th><th>কাস্টমার</th><th>ওয়ারেন্টি</th><th>মেয়াদ শেষ</th><th>অবস্থা</th><th></th></tr><tbody id='wb'></tbody></table></div><p class='mut'>ওয়ারেন্টি ঘরে "1 year", "6 months", "৩ মাস", "১ বছর" লিখলে মেয়াদ নিজে হিসাব হয়।</p></div>`;
 function waWar(id){const s=S.s.find(x=>x.id===id);if(!s)return;const i=warInfo(s),c=cfg();
   openWa(s.ph,'আসসালামু আলাইকুম '+s.cust+', '+c.name+' থেকে বলছি। আপনার '+s.name+(s.sn?' (S/N: '+s.sn+')':'')+' এর ওয়ারেন্টি'+(i&&i.end?(i.days<0?' '+i.end+' তারিখে শেষ হয়েছে।':' '+i.end+' তারিখে শেষ হবে।'):': '+(i?i.txt:''))+' কোনো সমস্যা হলে যোগাযোগ করবেন।\n'+c.ph)}
@@ -891,7 +897,7 @@ V.msg=()=>{const L=custList().filter(c=>{
   return `<div class='card'><h2>💬 অফার ও মেসেজ</h2><p class='mut'>{name} লিখলে কাস্টমারের নাম বসে যাবে। WhatsApp একসাথে সবাইকে পাঠানো যায় না, তাই প্রতিজনের পাশের 💬 চাপলে মেসেজ তৈরি হয়ে WhatsApp খুলবে, আপনি "Send" চাপবেন।</p>
   <label>মেসেজ</label><textarea id='mt' rows='4' oninput="MSGT=this.value;try{localStorage.setItem('scs_msgt',MSGT)}catch(e){}">${esc(MSGT)}</textarea>
   <div class='f' style='margin-top:8px'><div><label>কাদের দেখাবে</label><select onchange="MSGF=this.value;R()">${[['all','সব কাস্টমার'],['old','৩০ দিনের বেশি কিছু কেনেননি'],['due','বাকি আছে'],['bday','৭ দিনের মধ্যে জন্মদিন']].map(o=>`<option value='${o[0]}' ${MSGF===o[0]?'selected':''}>${o[1]}</option>`).join('')}</select></div></div>
-  <div class='tw' style='margin-top:10px'><table><tr><th>কাস্টমার</th><th>শেষ কেনা</th><th class='n'>মোট কেনা</th><th class='n'>বাকি</th><th>জন্মদিন</th><th></th></tr>${L.map(c=>`<tr><td>${esc(c.n||'নাম নেই')}<br><span class='mut'>${esc(c.ph)}</span></td><td>${c.last||'-'}</td><td class='n'>${fm(c.tot)}</td><td class='n ${c.due>0?'bad':''}'>${fm(c.due)}</td><td>${c.dob||'-'}</td><td><button class='g' onclick="waMsg('${esc(c.k)}')">💬</button> <button class='g' onclick="custHist('${esc(c.k)}')">ইতিহাস</button></td></tr>`).join('')||"<tr><td colspan='6' class='mut'>কেউ নেই।</td></tr>"}</table></div></div>`};
+  <div class='tw' style='margin-top:10px'><table><tr><th>কাস্টমার</th><th>শেষ কেনা</th><th class='n'>মোট কেনা</th><th class='n'>বাকি</th><th>জন্মদিন</th><th></th></tr>${L.map(c=>`<tr><td>${esc(c.n||'নাম নেই')}<br><span class='mut'>${esc(c.ph)}</span></td><td>${c.last||'-'}</td><td class='n'>${fm(c.tot)}</td><td class='n ${c.due>0?'bad':''}'>${fm(c.due)}</td><td>${c.dob||'-'}</td><td><button class='g' onclick="waMsg('${esc(c.k)}')">💬</button><button class='g' onclick="viaSms(waMsg,'${esc(c.k)}')" title='এসএমএস পাঠান'>📩</button> <button class='g' onclick="custHist('${esc(c.k)}')">ইতিহাস</button></td></tr>`).join('')||"<tr><td colspan='6' class='mut'>কেউ নেই।</td></tr>"}</table></div></div>`};
 function waMsg(k){const c=custList().find(x=>x.k===k);if(!c)return;openWa(c.ph,MSGT.replace(/\{name\}/g,c.n||'জনাব'))}
 function waBday(k){const c=custList().find(x=>x.k===k);if(!c)return;openWa(c.ph,'আসসালামু আলাইকুম '+(c.n||'')+', শুভ জন্মদিন! '+cfg().name+' পরিবারের পক্ষ থেকে আপনাকে অনেক শুভেচ্ছা।')}
 /* ---- কাস্টমার ইতিহাস ---- */
@@ -901,7 +907,7 @@ function custHist(k){
   const sv=S.sv.filter(v=>digits(v.ph)&&digits(v.ph)===digits(c.ph)||(!digits(c.ph)&&String(v.cust).trim().toLowerCase()===String(c.n).trim().toLowerCase()));
   const wl=sl.map(s=>({s,i:warInfo(s)})).filter(x=>x.i);
   shw('m dk',`<h2>${esc(c.n||'নাম নেই')}</h2><p class='mut'>${esc(c.ph)} ${c.ad?'· '+esc(c.ad):''}<br>জন্মতারিখ: ${c.dob||'দেওয়া নেই'} · মোট কেনা ${fm(c.tot)} · <span class='${c.due>0?'bad':''}'>বাকি ${fm(c.due)}</span></p>
-  <div class='f'><button class='g' onclick="cuEdit('${esc(k)}')">✏️ ঠিকানা / জন্মতারিখ</button><button class='g' onclick="waMsg('${esc(k)}')">💬 মেসেজ</button></div>
+  <div class='f'><button class='g' onclick="cuEdit('${esc(k)}')">✏️ ঠিকানা / জন্মতারিখ</button><button class='g' onclick="waMsg('${esc(k)}')">💬 মেসেজ</button><button class='g' onclick="viaSms(waMsg,'${esc(k)}')" title='এসএমএস পাঠান'>📩 SMS</button></div>
   <h3>কেনাকাটা</h3><div class='tw'><table>${Object.keys(memos).sort((a,b)=>b-a).map(no=>{const g=memos[no],T=g.reduce((a,x)=>a+tot(x),0),P=g.reduce((a,x)=>a+x.paid,0);return `<tr><td>#${no}<br><span class='mut'>${g[0].date}</span></td><td>${g.map(x=>esc(x.name)+' × '+x.qty).join('<br>')}</td><td class='n'>${fm(T)}</td><td class='n ${T-P>0?'bad':''}'>${fm(T-P)}</td><td><button class='g' onclick="memo('${g[0].id}')">মেমো</button></td></tr>`}).join('')||"<tr><td class='mut'>কিছু নেই</td></tr>"}</table></div>
   <h3>সার্ভিস</h3><div class='tw'><table>${sv.map(v=>`<tr><td>S-${v.no}</td><td>${v.date}</td><td>${esc([v.brand,v.model].filter(Boolean).join(' '))}</td><td>${esc(v.st||'')}</td></tr>`).join('')||"<tr><td class='mut'>কিছু নেই</td></tr>"}</table></div>
   <h3>ওয়ারেন্টি</h3><div class='tw'><table>${wl.map(x=>`<tr><td>${esc(x.s.name)}${x.s.sn?' ['+esc(x.s.sn)+']':''}</td><td>${esc(x.i.txt)}</td><td>${x.i.end||'-'}</td><td>${warBadge(x.i)}</td></tr>`).join('')||"<tr><td class='mut'>কিছু নেই</td></tr>"}</table></div>
@@ -936,7 +942,7 @@ V.dash=()=>{
   const bd=custList().filter(c=>c.dob&&bdayIn(c.dob,0));
   const al=[];
   if(bkAge()>=7)al.push(`<div class='card' style='border-color:var(--wn)'>💾 ${bkAge()>=999?'এই ডিভাইসে এখনও ব্যাকআপ নেওয়া হয়নি':bkAge()+' দিন ধরে ব্যাকআপ নেওয়া হয়নি'}। <button class='b' onclick='bkNow()'>এখনই ব্যাকআপ নিন</button></div>`);
-  if(bd.length)al.push(`<div class='card'><h2>🎂 আজ জন্মদিন</h2>${bd.map(c=>`<div>${esc(c.n)} ${esc(c.ph)} <button class='g' onclick="waBday('${esc(c.k)}')">💬 শুভেচ্ছা</button></div>`).join('')}</div>`);
+  if(bd.length)al.push(`<div class='card'><h2>🎂 আজ জন্মদিন</h2>${bd.map(c=>`<div>${esc(c.n)} ${esc(c.ph)} <button class='g' onclick="waBday('${esc(c.k)}')">💬 শুভেচ্ছা</button><button class='g' onclick="viaSms(waBday,'${esc(c.k)}')" title='এসএমএস পাঠান'>📩 SMS শুভেচ্ছা</button></div>`).join('')}</div>`);
   const pm1=pmSum(T1),pm2=pmSum(M1);
   return al.join('')+`<div class='grid'>
   <div class='st'><small>আজকের বিক্রি</small><b>${fm(sm(T1,tot))}</b></div>
@@ -951,7 +957,7 @@ V.dash=()=>{
   <div class='card'><h2>গত ৬ মাস: বিক্রি ও লাভ</h2>${barChart(monthRows(6),['বিক্রি','লাভ'])}</div>
   <div class='card'><h2>টাকা কীভাবে এসেছে</h2><div class='mut'>আজ: ${pm1.map(e=>esc(e[0])+' '+fm(e[1])).join(' · ')||'—'}<br>এই মাস: ${pm2.map(e=>esc(e[0])+' '+fm(e[1])).join(' · ')||'—'}</div></div>
   <div class='card'><h2>⚠ স্টক কম (${lim} বা কম)</h2>${low.length?low.map(p=>`<div>${esc(p.name)} ${esc(p.model||'')} — <b class='bad'>${p.qty} পিস</b></div>`).join(''):'<span class="mut">কোনো পণ্যের স্টক কম নয়।</span>'}</div>
-  ${wexp.length?`<div class='card'><h2>🛡 ৩০ দিনে ওয়ারেন্টি শেষ হবে</h2>${wexp.map(x=>`<div>${esc(x.s.cust)} — ${esc(x.s.name)} — ${x.i.end} (${x.i.days} দিন) <button class='g' onclick="waWar('${x.s.id}')">💬</button></div>`).join('')}</div>`:''}
+  ${wexp.length?`<div class='card'><h2>🛡 ৩০ দিনে ওয়ারেন্টি শেষ হবে</h2>${wexp.map(x=>`<div>${esc(x.s.cust)} — ${esc(x.s.name)} — ${x.i.end} (${x.i.days} দিন) <button class='g' onclick="waWar('${x.s.id}')">💬</button><button class='g' onclick="viaSms(waWar,'${x.s.id}')" title='এসএমএস পাঠান'>📩</button></div>`).join('')}</div>`:''}
   ${sup.length?`<div class='card'><h2>🏢 সাপ্লায়ারকে দিতে হবে</h2>${sup.map(x=>`<div>${esc(x.c.name)} — <b class='bad'>${fm(x.o.due)}</b> ${x.c.dd?`<span class='${x.c.dd<td?'bad':'mut'}'>(তারিখ: ${x.c.dd}${x.c.dd<td?' — মেয়াদ পার':''})</span>`:''}</div>`).join('')}</div>`:''}
   ${S.p.length?'':'<div class="card">শুরু করতে <b>ক্রয়</b> ট্যাবে গিয়ে প্রথম পণ্য কিনুন।</div>'}`};
 /* ---- রিপোর্ট: অতিরিক্ত ---- */
@@ -1068,14 +1074,15 @@ V.cash=()=>{
   const d=CASHD||today(),k=cashCalc(d),others=Object.entries(k.m).filter(e=>e[0]!=='নগদ'&&e[1]>0);
   return `<div class='card'><h2>🧾 দিনশেষের ক্যাশ মিলানো</h2><div class='f'><div><label>তারিখ</label><input type='date' value='${d}' max='${today()}' onchange="CASHD=this.value;R()"></div></div>
   <div class='tw' style='margin-top:10px'><table>
-  <tr><td>শুরুর নগদ (আগের দিনের শেষে গোনা)</td><td class='n'><input id='cbo' type='number' value='${k.open}' style='width:130px' oninput='cashLive()'></td></tr>
   <tr><td>+ সেলে নগদ পাওয়া</td><td class='n'><input id='cbs' type='number' value='${(k.cur&&k.cur.v||{}).cs??Math.round(k.cs)}' style='width:130px' oninput='cashLive()'></td></tr>
   <tr><td>+ সার্ভিসে পাওয়া</td><td class='n'><input id='cbv' type='number' value='${(k.cur&&k.cur.v||{}).sv??Math.round(k.svIn)}' style='width:130px' oninput='cashLive()'></td></tr>
   <tr><td>− খরচ</td><td class='n'><input id='cbx' type='number' value='${(k.cur&&k.cur.v||{}).ex??Math.round(k.exp)}' style='width:130px' oninput='cashLive()'></td></tr>
   <tr><td>− ক্রয়ে দেওয়া</td><td class='n'><input id='cbb' type='number' value='${(k.cur&&k.cur.v||{}).bu??Math.round(k.buy)}' style='width:130px' oninput='cashLive()'></td></tr>
   <tr><td>− সাপ্লায়ারকে পেমেন্ট</td><td class='n'><input id='cbp' type='number' value='${(k.cur&&k.cur.v||{}).su??Math.round(k.sup)}' style='width:130px' oninput='cashLive()'></td></tr>
   <tr><td>± হাতে যোগ/বের করা নগদ (নিচে লিখুন)</td><td class='n'>${k.adjNet>=0?'+':''}${fm(k.adjNet)}</td></tr>
-  <tr><td><b>= ড্রয়ারে নগদ থাকার কথা</b></td><td class='n'><b id='cbe'>${fm(k.open+k.base)}</b></td></tr></table></div>
+  <tr><td><b>= আজকের নগদ (শুধু আজকের হিসাব)</b></td><td class='n'><b id='cbt' style='font-size:20px'>${fm(k.base)}</b></td></tr>
+  <tr><td class='mut'>+ আগের জমা নগদ (আগের দিনের শেষে গোনা, নিজে বদলানো যাবে)</td><td class='n'><input id='cbo' type='number' value='${k.open}' style='width:130px' oninput='cashLive()'></td></tr>
+  <tr><td class='mut'>= মোট ড্রয়ারে থাকার কথা (আগের জমা + আজকের)</td><td class='n'><span id='cbe'>${fm(k.open+k.base)}</span></td></tr></table></div>
   <div style='margin-top:12px;padding:12px;border:2px dashed var(--ac,#2563eb);border-radius:10px'><b>➕ ক্যাশ যোগ / ➖ বের করুন</b>
   <div class='f' style='margin-top:8px'><div><label>ধরন</label><select id='cad'><option value='in'>➕ ড্রয়ারে নগদ যোগ (যেমন মালিক দিলেন)</option><option value='out'>➖ ড্রয়ার থেকে নগদ বের</option></select></div><div><label>টাকা</label><input id='caa' type='number' min='0'></div><div><label>কারণ</label><input id='can' placeholder='যেমন: খুচরা টাকা'></div><button class='b' onclick='cashAdd()'>যোগ করুন</button></div>
   ${k.adj.length?`<div class='tw' style='margin-top:8px'><table>${k.adj.map(c=>`<tr><td>${c.dir==='out'?'➖':'➕'} ${esc(c.note||'')}</td><td class='n'>${fm(c.amt)}</td><td><button class='x' onclick="cashAdjDel('${c.id}')">মুছুন</button></td></tr>`).join('')}</table></div>`:''}</div>
@@ -1088,7 +1095,7 @@ function cashVals(k){const g=i=>num($(i).value);return{cs:g('#cbs'),sv:g('#cbv')
 function cashExp(k){const v=cashVals(k);return num($('#cbo').value)+v.cs+v.sv-v.ex-v.bu-v.su+k.adjNet}
 function cashLive(){
   const d=CASHD||today(),k=cashCalc(d),e=cashExp(k),c=$('#cbc').value;
-  $('#cbe').textContent=fm(e);const x=$('#cbd');
+  $('#cbe').textContent=fm(e);try{$('#cbt').textContent=fm(e-num($('#cbo').value))}catch(_){}const x=$('#cbd');
   if(c===''){x.textContent='';return}
   const df=num(c)-e;x.innerHTML=df===0?'<span class="ok">✅ হিসাব মিলেছে</span>':df<0?'<span class="bad">⚠ ঘাটতি '+fm(-df)+'</span>':'<span class="ok">বাড়তি '+fm(df)+'</span>'}
 const CIDS=['cbo','cbs','cbv','cbx','cbb','cbp','cbc','cbn'];

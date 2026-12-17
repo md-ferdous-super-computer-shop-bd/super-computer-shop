@@ -900,6 +900,16 @@ V.msg=()=>{const L=custList().filter(c=>{
   <div class='tw' style='margin-top:10px'><table><tr><th>কাস্টমার</th><th>শেষ কেনা</th><th class='n'>মোট কেনা</th><th class='n'>বাকি</th><th>জন্মদিন</th><th></th></tr>${L.map(c=>`<tr><td>${esc(c.n||'নাম নেই')}<br><span class='mut'>${esc(c.ph)}</span></td><td>${c.last||'-'}</td><td class='n'>${fm(c.tot)}</td><td class='n ${c.due>0?'bad':''}'>${fm(c.due)}</td><td>${c.dob||'-'}</td><td><button class='g' onclick="waMsg('${esc(c.k)}')">💬</button><button class='g' onclick="viaSms(waMsg,'${esc(c.k)}')" title='এসএমএস পাঠান'>📩</button> <button class='g' onclick="custHist('${esc(c.k)}')">ইতিহাস</button></td></tr>`).join('')||"<tr><td colspan='6' class='mut'>কেউ নেই।</td></tr>"}</table></div></div>`};
 function waMsg(k){const c=custList().find(x=>x.k===k);if(!c)return;openWa(c.ph,MSGT.replace(/\{name\}/g,c.n||'জনাব'))}
 function waBday(k){const c=custList().find(x=>x.k===k);if(!c)return;openWa(c.ph,'আসসালামু আলাইকুম '+(c.n||'')+', শুভ জন্মদিন! '+cfg().name+' পরিবারের পক্ষ থেকে আপনাকে অনেক শুভেচ্ছা।')}
+/* ---- যে কাউকে নিজের লেখা এসএমএস ---- */
+function rsSend(){const ph=$('#rsPh').value.trim(),t=$('#rsTx').value.trim();if(!digits(ph))return alert('ফোন নম্বর লিখুন');if(!t)return alert('মেসেজ লিখুন');
+  const n=waNum(ph);if(n.length!==13)if(!confirm('নম্বরটা ঠিক ১১ সংখ্যার মনে হচ্ছে না। তবুও পাঠাবেন?'))return;
+  const c=cfg(),sg=$('#rsSg');let T=t;if(!sg||sg.checked){const nm=(c.name||'').trim(),pp=(c.ph||'').trim();if(nm)T+='\n— '+nm+(pp?'\nফোন: '+pp:'')}
+  openSms(ph,T)}
+{const msg0=V.msg;V.msg=()=>`<div class='card'><h2>✉️ যে কাউকে এসএমএস পাঠান</h2><p class='mut'>যেকোনো নম্বরে নিজের লেখা মেসেজ পাঠান (কাস্টমার হতে হবে না)। বাটনে চাপলে ফোনের মেসেজ অ্যাপ খুলবে, শুধু Send চাপবেন। সিম থেকে পাঠানো হবে।</p>
+<div class='f'><div><label>ফোন নম্বর (প্রয়োজন)</label><input id='rsPh' type='tel' inputmode='tel' placeholder='01XXXXXXXXX'></div></div>
+<div style='margin-top:8px'><label>মেসেজ (প্রয়োজন)</label><textarea id='rsTx' rows='4' style='width:100%;box-sizing:border-box' placeholder='এখানে আপনার মেসেজ লিখুন'></textarea></div>
+<label style='display:flex;gap:8px;align-items:center;margin-top:8px'><input id='rsSg' type='checkbox' checked style='width:auto'> <span>মেসেজের শেষে দোকানের নাম ও ফোন নম্বর নিজে থেকে যোগ হবে (<b>${esc(cfg().name||'দোকানের নাম')}</b>)</span></label>
+<div style='display:flex;gap:8px;flex-wrap:wrap;margin-top:10px'><button class='b' onclick='rsSend()'>📩 এসএমএস পাঠান</button></div></div>`+msg0()}
 /* ---- কাস্টমার ইতিহাস ---- */
 function custHist(k){
   const c=custList().find(x=>x.k===k);if(!c)return;

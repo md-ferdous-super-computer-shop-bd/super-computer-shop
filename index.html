@@ -872,7 +872,12 @@ V.cat=()=>{const L=S.p.filter(p=>p.qty>0),n=L.filter(p=>p.pub).length,u=appBase(
   return `<div class='card'><h2>🌐 অনলাইন ক্যাটালগ</h2><p class='mut'>টিক দেওয়া পণ্য আপনার পাবলিক সাইটে (নাম, স্পেক, দাম, ছবি) দেখাবে। কেনা দাম বা সিরিয়াল কখনো দেখাবে না। বিক্রি হয়ে স্টক শেষ হলে নিজে সরে যাবে।<br>পাবলিক পেজ: <a href='${u}' target='_blank' rel='noopener'>${u}</a><br>এখন প্রকাশিত: <b>${n}</b>টি</p><div style='display:flex;gap:8px;flex-wrap:wrap;margin:6px 0 10px'><button class='g' onclick="shopCopy('${u}')">📋 লিংক কপি করুন</button><button class='g' onclick="shopShare('${u}')">📤 লিংক শেয়ার</button></div><p class='mut' style='margin-top:0'>লিংকে চাপলে সফটওয়্যার থেকে বেরিয়ে গেলে (অ্যাপ হিসেবে খোলা থাকলে এমন হতে পারে) "লিংক কপি করুন" চেপে Safari বা Chrome-এ পেস্ট করে খুলুন।</p>
   <div class='tw'><table><tr><th>দেখাবে</th><th>পণ্য</th><th>স্পেক</th><th class='n'>দাম</th><th class='n'>স্টক</th></tr>${L.map(p=>`<tr><td><input type='checkbox' ${p.pub?'checked':''} onchange="togPub('${p.id}',this.checked)"></td><td>${th(p)} ${esc(p.name)} ${esc(p.model||'')}</td><td>${esc([p.cpu,p.ram,p.ssd].filter(Boolean).join(' / '))}</td><td class='n'>${fm(p.price)}</td><td class='n'>${p.qty}</td></tr>`).join('')||"<tr><td colspan='5' class='mut'>স্টকে কিছু নেই।</td></tr>"}</table></div></div>`};
 function togPub(id,v){const p=S.p.find(x=>x.id===id);if(!p)return;p.pub=!!v;save();R()}
-let csnap=null,csy=false,cdirty=false;
+let csnap=null,csy=false,cdirty=false,CST=null;
+function cstHtml(){const L=S.p.filter(p=>p.qty>0&&p.pub).length;if(!CST)return `<div style='margin:8px 0;padding:8px;border:1px dashed #888;border-radius:8px'>⏳ ওয়েবসাইটে পাঠানো এখনও শুরু হয়নি (টিক দেওয়া: <b>${L}</b>টি)। <b>🔄 ক্যাটালগ এখনই সিঙ্ক করুন</b> চাপুন।</div>`;
+  const tm=new Date(CST.t).toLocaleTimeString('bn-BD');
+  if(CST.ok)return `<div style='margin:8px 0;padding:8px;border:2px solid #16a34a;border-radius:8px'>✅ ওয়েবসাইটে পাঠানো হয়েছে: <b>${CST.n}</b>টি পণ্য (${tm})</div>`;
+  const hint=/permission|PERMISSION/.test(CST.err)?'Firestore Rules-এ "catalog" লেখার অনুমতি নেই। মালিকের ইমেইলে লগইন আছে কিনা দেখুন।':/too large|exceeds|size/i.test(CST.err)?'কোনো পণ্যের ছবি/লেখা বেশি বড়। ছবি ছোট করে আবার দিন।':/unavailable|network|offline|timeout|সময়/i.test(CST.err+CST.code)?'ইন্টারনেট ঠিক আছে কিনা দেখুন, তারপর আবার সিঙ্ক চাপুন।':'নিচের লেখাটা আমাকে পাঠান।';
+  return `<div style='margin:8px 0;padding:8px;border:2px solid #dc2626;border-radius:8px'>❌ ওয়েবসাইটে পাঠানো যায়নি (${tm})<br>কারণ: <b>${esc(CST.err)}</b><br>👉 ${hint}</div>`}
 async function syncCat(){
   if(!DB||ROLE!=='owner')return;if(csy){cdirty=true;return}csy=true;
   try{
@@ -882,9 +887,13 @@ async function syncCat(){
     const jobs=[];
     Object.keys(want).forEach(id=>{const j=JSON.stringify(want[id]);if(csnap[id]!==j){csnap[id]=j;jobs.push(DB.collection('catalog').doc(id).set(want[id]))}});
     Object.keys(csnap).forEach(id=>{if(!want[id]){delete csnap[id];jobs.push(DB.collection('catalog').doc(id).delete())}});
-    await Promise.race([Promise.all(jobs),new Promise(r=>setTimeout(r,9000))]);
-  }catch(e){csnap=null}
-  csy=false;if(cdirty){cdirty=false;syncCat()}}
+    const rs=await Promise.race([Promise.allSettled(jobs),new Promise(r=>setTimeout(()=>r('t'),9000))]);
+    if(rs==='t')CST={t:Date.now(),ok:false,n:Object.keys(want).length,err:'সময় শেষ (ইন্টারনেট ধীর বা বন্ধ) — আবার চেষ্টা হবে',code:'timeout'};
+    else{const f=rs.filter(x=>x.status==='rejected');
+      if(f.length){csnap=null;const e=f[0].reason||{};CST={t:Date.now(),ok:false,n:Object.keys(want).length,fail:f.length,err:String(e.code||e.message||e),code:e.code||''}}
+      else CST={t:Date.now(),ok:true,n:Object.keys(want).length}}
+  }catch(e){csnap=null;CST={t:Date.now(),ok:false,n:S.p.filter(p=>p.pub).length,err:String(e.code||e.message||e),code:e.code||''}}
+  csy=false;try{const e=document.getElementById('cst');if(e)e.innerHTML=cstHtml()}catch(_){}if(cdirty){cdirty=false;syncCat()}}
 /* ---- অফার ও মেসেজ ---- */
 let MSGT='আসসালামু আলাইকুম {name}, '+BRAND.name+' থেকে বলছি। আমাদের দোকানে নতুন ল্যাপটপ ও অ্যাক্সেসরিজ এসেছে। আসলে দেখে যাবেন। ধন্যবাদ।',MSGF='all';
 try{MSGT=localStorage.getItem('scs_msgt')||MSGT}catch(e){}
@@ -1790,8 +1799,8 @@ async function siteTest(){
 async function thHD(){if(!DB||!confirm('সব পণ্যের ক্যাটালগ ছবি আরও পরিষ্কার (বড় সাইজের) করা হবে। কয়েক মিনিট লাগতে পারে। শুরু করবেন?'))return;
   let n=0,bad=0;for(const p of S.p.filter(p=>p.pub&&p.nimg>0)){try{const d=await DB.collection('pimg').doc(p.id).get();if(!d.exists)continue;const full=d.data().i0;if(!full)continue;const im=await pgUrl(full);let q=.8,t=pgResize(im,720,q);while(t.length>150000&&q>.5){q-=.08;t=pgResize(im,720,q)}p.img=t;n++}catch(e){bad++}}
   save();csnap=null;try{await syncCat()}catch(e){}alert('✅ '+n+'টা পণ্যের ছবি পরিষ্কার করা হয়েছে'+(bad?(' ('+bad+'টা পারা যায়নি)'):'')+'। সাইটে রিফ্রেশ করে দেখুন।')}
-function catNow(){csnap=null;syncCat().then(()=>alert('✅ ক্যাটালগ সিঙ্ক শেষ। এবার পরীক্ষা বাটন চাপুন।'))}
-{const cat9=V.cat;V.cat=()=>{const h=cat9();return h.replace("</p>","</p><button class='b' onclick='catNow()'>🔄 ক্যাটালগ এখনই সিঙ্ক করুন</button> <button class='b' onclick='thHD()'>🖼 সাইটের ছবি আরও পরিষ্কার করুন</button> <button class='b' onclick='siteTest()'>🔍 সাইট ও অর্ডার ব্যবস্থা পরীক্ষা করুন</button><div id='sitet' class='mut' style='margin:8px 0;line-height:1.7'></div>")}}
+function catNow(){csnap=null;syncCat().then(()=>{R();setTimeout(()=>alert(CST&&CST.ok?'✅ ক্যাটালগ সিঙ্ক শেষ ('+CST.n+'টি পণ্য)। এবার পরীক্ষা বাটন চাপুন।':'❌ পাঠানো যায়নি: '+(CST?CST.err:'অজানা')),50)})}
+{const cat9=V.cat;V.cat=()=>{const h=cat9();return h.replace("</p>","</p><div id='cst'>"+cstHtml()+"</div><button class='b' onclick='catNow()'>🔄 ক্যাটালগ এখনই সিঙ্ক করুন</button> <button class='b' onclick='thHD()'>🖼 সাইটের ছবি আরও পরিষ্কার করুন</button> <button class='b' onclick='siteTest()'>🔍 সাইট ও অর্ডার ব্যবস্থা পরীক্ষা করুন</button><div id='sitet' class='mut' style='margin:8px 0;line-height:1.7'></div>")}}
 /* ---- ক্রয়ে পুরনো পণ্য খুঁজে দ্রুত স্টক বাড়ানো ---- */
 function lastBuy(p){return S.pu.filter(b=>b.pid===p.id).sort((a,b)=>String(a.date).localeCompare(String(b.date))).pop()}
 function bSearch(){

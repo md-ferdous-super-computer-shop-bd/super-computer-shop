@@ -180,7 +180,7 @@ svg{width:22px;height:22px;flex:none}
 #bkapp:not([hidden]){display:block!important}
 #tb{position:sticky;top:0;z-index:60;display:flex;align-items:center;gap:10px;padding:8px 14px;background:rgba(11,23,48,.94);backdrop-filter:blur(10px);-webkit-backdrop-filter:blur(10px);border-bottom:1px solid rgba(212,160,23,.35);color:#fff}
 #tb img{width:40px;height:40px;border-radius:50%;box-shadow:0 0 0 2px var(--gold)}
-#tb b{flex:1;font-size:15px;letter-spacing:.4px;line-height:1.15}#tb b small{display:block;font-weight:400;font-size:11.5px;color:#c8d4ee;letter-spacing:0}
+#tb .bd{flex:1;display:flex;align-items:center;justify-content:center;gap:10px;min-width:0}#tb .nm{display:flex;flex-direction:column;min-width:0;line-height:1.2}#tb .nm small{font-size:11.5px;color:#c8d4ee;white-space:nowrap;overflow:hidden;text-overflow:ellipsis}#tb .nm .tg2{color:var(--gold2);font-weight:600}#tb b{font-size:clamp(12.5px,3.6vw,20px);letter-spacing:.2px;line-height:1.15;white-space:nowrap;overflow:hidden;text-overflow:ellipsis}
 #tb a{width:40px;height:40px;border-radius:50%;display:grid;place-items:center;background:rgba(255,255,255,.1);color:#fff;text-decoration:none;font-size:18px}
 #tb a.w{background:#25d366}
 .bnw{padding-top:14px;padding-bottom:4px}
@@ -208,7 +208,6 @@ svg{width:22px;height:22px;flex:none}
 header.hero{padding:16px 0 18px}.hero img{display:none}.hero h1,.hero p{position:absolute;width:1px;height:1px;overflow:hidden;clip:rect(0 0 0 0)}
 .tiles{display:flex;gap:12px;overflow-x:auto;padding:6px 2px 12px;scroll-snap-type:x proximity;-webkit-overflow-scrolling:touch}
 .tiles::-webkit-scrollbar{height:4px}.tiles::-webkit-scrollbar-thumb{background:var(--line);border-radius:4px}
-.tlh{margin:6px 2px 0;font-weight:700;font-size:15px;color:var(--mut)}
 .tile{flex:none;width:92px;text-align:center;background:none;border:0;cursor:pointer;scroll-snap-align:start;color:var(--ink);font:inherit;padding:0}
 .tile .ph{width:84px;height:84px;margin:0 auto 6px;border-radius:50%;background:#fff;border:2px solid var(--line);display:grid;place-items:center;overflow:hidden;font-size:34px;transition:.25s;box-shadow:0 4px 12px rgba(10,20,40,.12)}
 .tile .ph img{width:100%;height:100%;object-fit:cover}
@@ -229,11 +228,14 @@ header.hero{padding:16px 0 18px}.hero img{display:none}.hero h1,.hero p{position
  body{padding-bottom:78px}
  #cb{display:none!important}
 }
+.sh,.tlh{text-align:center;font-size:clamp(22px,5.4vw,30px);font-weight:700;color:var(--ink);margin:18px 0 8px}
+#stock .sub,section>.sub{text-align:center}
+.tlh{margin:14px 2px 4px}
 </style>
 </head>
 <body>
 <a id="bkapp" href="../" hidden style="position:relative;z-index:99999;background:#d4a017;color:#111;font:700 14px/1 system-ui,sans-serif;padding:10px 14px;text-decoration:none">← সফটওয়্যারে ফিরুন</a>
-<nav id="tb"><img src="../icons/icon-192.png" alt="Super Computer Shop" width="40" height="40"><b>SUPER COMPUTER SHOP<small>বগুড়া · ব্যবহৃত ল্যাপটপ ও কম্পিউটার পণ্য</small></b><a href="#reviews" id="tr" aria-label="রিভিউ">⭐</a><a href="#" id="tc" class="w" aria-label="চ্যাট">💬</a></nav>
+<nav id="tb"><a href="#reviews" id="tr" aria-label="রিভিউ">⭐</a><div class="bd"><img src="../icons/icon-192.png" alt="" width="40" height="40"><div class="nm"><b>SUPER COMPUTER SHOP</b><small>📍 বগুড়া সদর, কাজীবাড়ি মোড়</small><small class="tg2">সাশ্রয়ী দামে সেরা ল্যাপটপ</small></div></div><a href="#" id="tc" class="w" aria-label="চ্যাট">💬</a></nav>
 <section class="wrap bnw" aria-label="অফার ও ঘোষণা"><div id="bn"><div class="tr" id="bntr">
  <div class="sl s1"><div class="tx"><span class="tg">বগুড়ার বিশ্বস্ত ল্যাপটপ শপ</span><h2>যাচাই করা <em>ল্যাপটপ</em><br>১ বছর সার্ভিসিং ওয়ারেন্টি</h2><p>কিনুন নিশ্চিন্তে — সুপার কম্পিউটার শপ, বগুড়া</p><a class="go" href="#stock">এখনই দেখুন ›</a></div><div class="vis"><img class="lg" src="../icons/icon-512.png" alt="Super Computer Shop"></div></div>
  <div class="sl s2"><div class="tx"><span class="tg">সাশ্রয়ী দামে</span><h2>মাত্র <em id="bnp">—</em><br>থেকে শুরু</h2><p>ডেল, এইচপি, লেনোভোসহ সব ব্র্যান্ড স্টকে</p><a class="go" href="#stock">সব ল্যাপটপ দেখুন ›</a></div><div class="vis" id="bnv"><span class="em">💻</span></div></div>
@@ -267,16 +269,15 @@ header.hero{padding:16px 0 18px}.hero img{display:none}.hero h1,.hero p{position
 
 <main class="wrap">
   <section id="stock" hidden>
-    <h2>অনলাইন দোকান — স্টকে থাকা ল্যাপটপ ও পণ্য</h2>
-    <p class="sub">পছন্দের পণ্য কার্টে দিয়ে অর্ডার করুন। আমরা ফোনে নিশ্চিত করে পণ্য পাঠাব বা দোকান থেকে দেব।</p>
-    <div class="tools"><input id="q" type="search" placeholder="🔍 খুঁজুন (ব্র্যান্ড, মডেল, i5, 8GB...)" aria-label="পণ্য খুঁজুন"><select id="srt" aria-label="সাজান"><option value="d">সাজানো: ডিফল্ট</option><option value="a">দাম: কম থেকে বেশি</option><option value="z">দাম: বেশি থেকে কম</option></select></div>
     <div id="tiles"></div>
+        <h2 class="sh">স্টকে থাকা পণ্য</h2>
+        <div class="tools"><input id="q" type="search" placeholder="🔍 খুঁজুন (ব্র্যান্ড, মডেল, i5, 8GB...)" aria-label="পণ্য খুঁজুন"><select id="srt" aria-label="সাজান"><option value="d">সাজানো: ডিফল্ট</option><option value="a">দাম: কম থেকে বেশি</option><option value="z">দাম: বেশি থেকে কম</option></select></div>
     <div class="chips" id="chips"></div>
     <div class="pg" id="cat"></div>
     <p id="none" class="sub" hidden>কোনো পণ্য পাওয়া যায়নি। অন্য শব্দে খুঁজুন।</p>
   </section>
   <section>
-    <h2>আমাদের সেবা</h2>
+    <h2 class="sh">আমাদের সেবা</h2>
     <p class="sub">কোন সেবা বা পণ্য লাগবে, ফোন বা WhatsApp-এ জানালেই হবে।</p>
     <div class="grid">
       <div class="card">
@@ -397,10 +398,10 @@ header.hero{padding:16px 0 18px}.hero img{display:none}.hero h1,.hero p{position
     var T=$('#tiles');if(!T)return;T.innerHTML='';
     var pic=function(f){for(var i=0;i<P.length;i++)if(f(P[i])&&img(P[i]))return img(P[i]);return ''};
     var inT=function(o){return !ptype||TP(o)===ptype};
-    if(ts.length>1){var h=document.createElement('div');h.className='tlh';h.textContent='ধরন অনুযায়ী';T.appendChild(h);var r=document.createElement('div');r.className='tiles';
+    if(ts.length>1){var h=document.createElement('div');h.className='tlh';h.textContent='ক্যাটাগরি';T.appendChild(h);var r=document.createElement('div');r.className='tiles';
       r.appendChild(tile('সব',P.length,'','🛍',!ptype,function(){ptype='';chips();draw()}));
       ts.forEach(function(t){r.appendChild(tile(t,P.filter(function(o){return TP(o)===t}).length,pic(function(o){return TP(o)===t}),TI[t]||'📦',ptype===t,function(){ptype=t;chips();draw()}))});T.appendChild(r)}
-    if(bs.length>1){var h2=document.createElement('div');h2.className='tlh';h2.textContent='ব্র্যান্ড অনুযায়ী';T.appendChild(h2);var r2=document.createElement('div');r2.className='tiles';
+    if(bs.length>1){var h2=document.createElement('div');h2.className='tlh';h2.textContent='ব্র্যান্ড';T.appendChild(h2);var r2=document.createElement('div');r2.className='tiles';
       r2.appendChild(tile('সব ব্র্যান্ড',P.filter(inT).length,'','🛍',!brand,function(){brand='';chips();draw()}));
       bs.forEach(function(b){var n=P.filter(function(o){return o.brand===b&&inT(o)}).length;if(!n)return;r2.appendChild(tile(b,n,pic(function(o){return o.brand===b&&inT(o)}),'💻',brand===b,function(){brand=b;chips();draw()}))});T.appendChild(r2)}
   }

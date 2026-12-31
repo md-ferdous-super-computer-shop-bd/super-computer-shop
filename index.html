@@ -881,7 +881,7 @@ function cstHtml(){const L=S.p.filter(p=>p.qty>0&&p.pub).length;if(!CST)return `
 async function syncCat(){
   if(!DB||ROLE!=='owner')return;if(csy){cdirty=true;return}csy=true;
   try{
-    if(csnap===null){csnap={};const q=await DB.collection('catalog').get();q.docs.forEach(d=>csnap[d.id]=JSON.stringify(d.data()))}
+    if(csnap===null){csnap={};const q=await DB.collection('catalog').get();q.docs.forEach(d=>{if(d.id[0]!=='_')csnap[d.id]=JSON.stringify(d.data())})}
     const want={};
     S.p.filter(p=>p.pub).forEach(p=>{want[p.id]={id:p.id,name:p.name||'',brand:p.brand||'',model:p.model||'',cpu:p.cpu||'',ram:p.ram||'',ssd:p.ssd||'',disp:p.disp||'',cond:p.cond||'',war:p.war||'',desc:p.desc||'',price:p.price||0,op:p.op||0,ni:p.nimg!=null?p.nimg:(p.img?1:0),qty:p.qty||0,type:ptype(p),img:p.img||''}});
     const jobs=[];
@@ -1753,6 +1753,47 @@ const tpSel=(id,v,auto)=>`<select id='${id}'>${auto?`<option value=''>নিজ�
   if(tp){const p=id?S.p.find(x=>x.id===id):[...S.p].reverse().find(x=>String(x.name||'').trim()===nm);if(p&&p.tp!==tp){p.tp=tp;save()}}}}
 {const st0=V.stock;V.stock=()=>st0().replace("<button class='b' onclick='rows()'>🔍 Search</button>",`<div><label>Type</label><select onchange='SF.t=this.value;rows()'><option value=''>All Types</option>${PTYPES.map(t=>`<option ${SF.t===t?'selected':''}>${t}</option>`).join('')}</select></div><button class='b' onclick='rows()'>🔍 Search</button>`)}
 {const r0=rows;rows=function(){const o=S.p;if(SF.t)S.p=o.filter(p=>ptype(p)===SF.t);try{r0()}finally{S.p=o}}}
+/* ---- ওয়েবসাইট ব্যানার ---- */
+let BNS=null,BNC={sec:5,defs:true,ids:''},BM=null;
+const BCOL=[['navy','নেভি নীল'],['gold','সোনালি'],['teal','সবুজ-নীল'],['green','সবুজ'],['red','লাল-মেরুন']],BCSS={navy:'#0b1730,#16367a',gold:'#2a1d00,#d4a017',teal:'#0a2a2a,#1b7fa0',green:'#052e16,#16a34a',red:'#3b0a0a,#b91c1c'};
+PIC.bnr="<rect x='3' y='4' width='18' height='13' rx='2'/><circle cx='9' cy='9.5' r='1.5'/><path d='M3 15l5-4 4 3 3-2 6 4'/><path d='M8 21h8'/>";
+if(!M.some(m=>m[0]==='bnr')){const i=M.findIndex(m=>m[0]==='fish');M.splice(i>=0?i+1:M.length-1,0,['bnr','🖼','Website Banner'])}
+async function bnLoad(f){if(BNS&&!f)return;BNS=[];if(!DB)return;
+  try{const c=await DB.collection('catalog').doc('_bncfg').get();BNC=Object.assign({sec:5,defs:true,ids:''},c.exists?c.data():{});BNC.defs=!(BNC.defs===0||BNC.defs===false);
+    const ids=String(BNC.ids||'').split(',').filter(Boolean);
+    const ds=await Promise.all(ids.map(i=>DB.collection('catalog').doc('_bn_'+i).get()));BNS=ds.filter(d=>d.exists).map(d=>d.data())}
+  catch(e){BNS=[];alert('ব্যানার পড়া যায়নি: '+(e.message||e))}}
+async function bnPut(){BNC.ids=BNS.map(b=>b.id).join(',');
+  await Promise.all(BNS.map((b,i)=>{b.o=i;return DB.collection('catalog').doc('_bn_'+b.id).set(b)}));await DB.collection('catalog').doc('_bncfg').set(Object.assign({},BNC,{defs:BNC.defs?1:0}))}
+function bnPrev(b){const g=(BCSS[b.c]||BCSS.navy).split(',');return `<div style='width:150px;height:70px;border-radius:10px;overflow:hidden;flex:none;background:${b.im?`url(${b.im}) center/cover`:`linear-gradient(135deg,${g[0]},${g[1]})`};color:#fff;font-size:12px;font-weight:700;padding:8px;box-sizing:border-box'>${b.im?'':esc(b.t||'')}</div>`}
+V.bnr=()=>{
+  if(!DB)return `<div class='card'><h2>🖼 Website Banner</h2><p class='mut'>এই পেজ চালাতে অনলাইন (Firebase) সংযোগ লাগবে।</p></div>`;
+  if(!BNS){bnLoad().then(R);return `<div class='card'>লোড হচ্ছে…</div>`}
+  return `<div class='card hd'><h2 style='margin:0'>🖼 Website Banner</h2><div class='mut'>ওয়েবসাইটের ওপরের স্লাইডারের ব্যানার এখান থেকে যোগ, বদল বা বন্ধ করুন। (সর্বোচ্চ ৮টা)</div>
+  <div style='margin-top:10px'>${BNS.length<8?`<button class='b' onclick='bnForm()'>＋ নতুন ব্যানার</button>`:`<span class='mut'>৮টা হয়ে গেছে, আগে একটা মুছুন।</span>`}</div></div>
+  <div class='card'><h2>আপনার ব্যানার</h2>${BNS.length?BNS.map((b,i)=>`<div style='display:flex;gap:10px;align-items:center;flex-wrap:wrap;padding:8px 0;border-top:1px solid #8883'>${bnPrev(b)}<div style='flex:1;min-width:140px'><b>${esc(b.t||'(ছবি ব্যানার)')}</b><div class='mut'>${esc(b.s||'')}</div><div>${b.on?'🟢 চালু':'⚪ বন্ধ'}</div></div>
+   <div style='display:flex;gap:6px;flex-wrap:wrap'><button class='g' onclick="bnMove('${b.id}',-1)" ${i?'':'disabled'}>⬆</button><button class='g' onclick="bnMove('${b.id}',1)" ${i<BNS.length-1?'':'disabled'}>⬇</button><button class='g' onclick="bnTog('${b.id}')">${b.on?'বন্ধ করুন':'চালু করুন'}</button><button class='g' onclick="bnForm('${b.id}')">✏️ বদলান</button><button class='g' onclick="bnDel('${b.id}')">🗑</button></div></div>`).join(''):`<p class='mut'>এখনও নিজের কোনো ব্যানার নেই। ওয়েবসাইটে আগের ডিফল্ট ব্যানার দেখাচ্ছে।</p>`}</div>
+  <div class='card'><h2>স্লাইডারের সেটিং</h2><div class='f'><div><label>কত সেকেন্ড পরপর বদলাবে (০ = নিজে নিজে বদলাবে না)</label><input id='bnsec' type='number' min='0' max='30' value='${BNC.sec}'></div>
+  <div><label><input type='checkbox' id='bndef' ${BNC.defs!==false?'checked':''} style='width:auto'> আগের ৩টা ডিফল্ট ব্যানারও দেখান</label></div><button class='b' onclick='bnCfg()'>সেভ করুন</button></div></div>`};
+function bnForm(id){const b=id?BNS.find(x=>x.id===id):{c:'navy',bl:'#stock',on:1};BM={im:b.im||''};
+  shw('m dk',`<h2>${id?'ব্যানার বদলান':'নতুন ব্যানার'}</h2><form onsubmit="bnSave(event,'${id||''}')"><div class='fg'>
+  <div><label>বড় লেখা (ইচ্ছা হলে)</label><input id='bn_t' value='${esc(b.t||'')}' placeholder='যেমন: নতুন বছরের অফার'></div>
+  <div><label>ছোট লেখা (ইচ্ছা হলে)</label><input id='bn_s' value='${esc(b.s||'')}' placeholder='যেমন: সীমিত সময়ের জন্য'></div>
+  <div><label>বাটনের লেখা (ইচ্ছা হলে)</label><input id='bn_bt' value='${esc(b.bt||'')}' placeholder='যেমন: এখনই দেখুন'></div>
+  <div><label>বাটন চাপলে কোথায় যাবে</label><input id='bn_bl' value='${esc(b.bl||'#stock')}' placeholder='#stock (পণ্য) বা https://wa.me/...'></div>
+  <div><label>রঙ (ছবি না দিলে)</label><select id='bn_c'>${BCOL.map(c=>`<option value='${c[0]}' ${b.c===c[0]?'selected':''}>${c[1]}</option>`).join('')}</select></div>
+  <div><label>নিজের ব্যানার ছবি (ইচ্ছা হলে, আড়াআড়ি ছবি ভালো)</label><input type='file' accept='image/*' onchange='bnImg(this)'><div id='bn_pv' class='mut'>${b.im?`<img src='${b.im}' style='max-width:100%;max-height:120px;border-radius:8px'>`:'ছবি নেই'}</div>${b.im?`<button type='button' class='g' onclick='BM.im="";$("#bn_pv").textContent="ছবি সরানো হবে"'>ছবি সরান</button>`:''}</div></div>
+  <div style='display:flex;gap:8px;margin-top:14px'><button class='b'>সেভ করুন</button><button type='button' class='g' onclick='cm()'>বাতিল</button></div></form>`)}
+function bnImg(el){const f=el.files[0];if(!f)return;const u=URL.createObjectURL(f),im=new Image();im.onload=()=>{BM.im=pgResize(im,1200,.75);URL.revokeObjectURL(u);$('#bn_pv').innerHTML=`<img src='${BM.im}' style='max-width:100%;max-height:120px;border-radius:8px'> <span>${Math.round(BM.im.length/1024)} KB</span>`};im.src=u}
+async function bnSave(e,id){e.preventDefault();const g=k=>$('#bn_'+k).value.trim();
+  const d={t:g('t'),s:g('s'),bt:g('bt'),bl:g('bl')||'#stock',c:g('c'),im:BM.im||''};
+  if(!d.t&&!d.im)return alert('বড় লেখা বা ছবি, অন্তত একটা দিন।');
+  if(d.im.length>800000)return alert('ছবিটা বেশি বড়। ছোট ছবি দিন।');
+  try{if(id)Object.assign(BNS.find(x=>x.id===id),d);else BNS.push(Object.assign({id:uid(),on:1},d));await bnPut();cm();R()}catch(er){alert('সেভ হয়নি: '+(er.message||er))}}
+async function bnTog(id){const b=BNS.find(x=>x.id===id);b.on=b.on?0:1;try{await bnPut();R()}catch(er){alert('সেভ হয়নি: '+(er.message||er))}}
+async function bnMove(id,dir){const i=BNS.findIndex(x=>x.id===id),j=i+dir;if(j<0||j>=BNS.length)return;[BNS[i],BNS[j]]=[BNS[j],BNS[i]];try{await bnPut();R()}catch(er){alert('সেভ হয়নি: '+(er.message||er))}}
+async function bnDel(id){if(!confirm('এই ব্যানার মুছবেন?'))return;BNS=BNS.filter(x=>x.id!==id);try{await DB.collection('catalog').doc('_bn_'+id).delete();await bnPut();R()}catch(er){alert('মোছা যায়নি: '+(er.message||er))}}
+async function bnCfg(){BNC.sec=Math.max(0,Math.min(30,Math.floor(num($('#bnsec').value))||0));BNC.defs=$('#bndef').checked;try{await bnPut();alert('✅ সেভ হয়েছে');R()}catch(er){alert('সেভ হয়নি: '+(er.message||er))}}
 /* ---- একাধিক ভালো মানের ছবি (সর্বোচ্চ ৩টা) ---- */
 let PG=[],PGd=false;
 const pgLoad=f=>new Promise((res,rej)=>{const r=new FileReader();r.onload=()=>{const im=new Image();im.onload=()=>res(im);im.onerror=rej;im.src=r.result};r.onerror=rej;r.readAsDataURL(f)});

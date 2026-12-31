@@ -883,7 +883,7 @@ async function syncCat(){
   try{
     if(csnap===null){csnap={};const q=await DB.collection('catalog').get();q.docs.forEach(d=>csnap[d.id]=JSON.stringify(d.data()))}
     const want={};
-    S.p.filter(p=>p.pub).forEach(p=>{want[p.id]={id:p.id,name:p.name||'',brand:p.brand||'',model:p.model||'',cpu:p.cpu||'',ram:p.ram||'',ssd:p.ssd||'',disp:p.disp||'',cond:p.cond||'',war:p.war||'',desc:p.desc||'',price:p.price||0,op:p.op||0,ni:p.nimg!=null?p.nimg:(p.img?1:0),qty:p.qty||0,img:p.img||''}});
+    S.p.filter(p=>p.pub).forEach(p=>{want[p.id]={id:p.id,name:p.name||'',brand:p.brand||'',model:p.model||'',cpu:p.cpu||'',ram:p.ram||'',ssd:p.ssd||'',disp:p.disp||'',cond:p.cond||'',war:p.war||'',desc:p.desc||'',price:p.price||0,op:p.op||0,ni:p.nimg!=null?p.nimg:(p.img?1:0),qty:p.qty||0,type:ptype(p),img:p.img||''}});
     const jobs=[];
     Object.keys(want).forEach(id=>{const j=JSON.stringify(want[id]);if(csnap[id]!==j){csnap[id]=j;jobs.push(DB.collection('catalog').doc(id).set(want[id]))}});
     Object.keys(csnap).forEach(id=>{if(!want[id]){delete csnap[id];jobs.push(DB.collection('catalog').doc(id).delete())}});
@@ -1733,6 +1733,26 @@ V.fish=()=>{if(FS===null){fishLoad();return `<div class='card'>🐟 লোড �
   ${FT==='rep'?fishRep():fishForm()+'<div style="height:10px"></div>'+fishList()}
   <div style='margin-top:12px'><button class='g' onclick='fishCsv()'>⬇️ সব হিসাব ফাইলে নামান (Excel/CSV)</button></div></div>`};
 if(!M.some(m=>m[0]==='fish')){const i=M.findIndex(m=>m[0]==='snd');M.splice(i>=0?i+1:M.length-1,0,['fish','🐟','Fish Project'])}
+/* ---- পণ্যের ধরন (RAM / SSD / ...) ---- */
+const PTYPES=['ল্যাপটপ','RAM','SSD','ব্যাটারি','কিবোর্ড','মনিটর','অন্যান্য'];
+function ptype(p){if(p.tp&&PTYPES.includes(p.tp))return p.tp;const n=String([p.name,p.model].join(' ')).toLowerCase();
+  if(p.sn||p.cpu)return 'ল্যাপটপ';
+  if(/\b(ram|ddr\d?)\b|র‍্যাম|র্যাম/.test(n))return 'RAM';
+  if(/ssd|nvme|m\.2|hdd|hard\s?disk|হার্ড/.test(n))return 'SSD';
+  if(/batter|ব্যাটারি/.test(n))return 'ব্যাটারি';
+  if(/keyboard|কিবোর্ড|কীবোর্ড/.test(n))return 'কিবোর্ড';
+  if(/monitor|মনিটর|display|screen/.test(n))return 'মনিটর';
+  if(/laptop|ল্যাপটপ|macbook|thinkpad|latitude|probook|elitebook|vostro|inspiron/.test(n))return 'ল্যাপটপ';
+  return 'অন্যান্য'}
+const tpSel=(id,v,auto)=>`<select id='${id}'>${auto?`<option value=''>নিজে বুঝে নেবে (নাম দেখে)</option>`:''}${PTYPES.map(t=>`<option ${t===v?'selected':''}>${t}</option>`).join('')}</select>`;
+{const buy11=V.buy;V.buy=()=>buy11().replace("<div><label>পণ্যের নাম</label>",`<div><label>ধরন (ইচ্ছা হলে)</label>${tpSel('btp','',1)}</div><div><label>পণ্যের নাম</label>`)}
+{const ab=addBuy;addBuy=function(e){const tp=$('#btp')?$('#btp').value:'',nm=$('#bnm')?$('#bnm').value.trim():'';ab(e);if(tp&&nm){const p=findP(nm);if(p){p.tp=tp;save()}}}}
+{const pf0=pf;pf=function(id){pf0(id);const f=document.querySelector('#f_name');if(!f)return;const p=id?S.p.find(x=>x.id===id):null;
+  const d=f.closest('div');d.insertAdjacentHTML('beforebegin',`<div><label>ধরন</label>${tpSel('f_tp',p?ptype(p):'ল্যাপটপ')}</div>`)}}
+{const ps0=ps2;ps2=function(e,id){const tp=$('#f_tp')?$('#f_tp').value:'',nm=$('#f_name')?$('#f_name').value.trim():'';ps0(e,id);
+  if(tp){const p=id?S.p.find(x=>x.id===id):[...S.p].reverse().find(x=>String(x.name||'').trim()===nm);if(p&&p.tp!==tp){p.tp=tp;save()}}}}
+{const st0=V.stock;V.stock=()=>st0().replace("<button class='b' onclick='rows()'>🔍 Search</button>",`<div><label>Type</label><select onchange='SF.t=this.value;rows()'><option value=''>All Types</option>${PTYPES.map(t=>`<option ${SF.t===t?'selected':''}>${t}</option>`).join('')}</select></div><button class='b' onclick='rows()'>🔍 Search</button>`)}
+{const r0=rows;rows=function(){const o=S.p;if(SF.t)S.p=o.filter(p=>ptype(p)===SF.t);try{r0()}finally{S.p=o}}}
 /* ---- একাধিক ভালো মানের ছবি (সর্বোচ্চ ৩টা) ---- */
 let PG=[],PGd=false;
 const pgLoad=f=>new Promise((res,rej)=>{const r=new FileReader();r.onload=()=>{const im=new Image();im.onload=()=>res(im);im.onerror=rej;im.src=r.result};r.onerror=rej;r.readAsDataURL(f)});

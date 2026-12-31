@@ -176,9 +176,66 @@ svg{width:22px;height:22px;flex:none}
 .ch-i input{font-size:16px;padding:13px}
 @media(min-width:700px){#ovch .sheet,#shch{max-width:520px;margin:0 auto;border-left:1px solid var(--line);border-right:1px solid var(--line)}}
 
+/* ===== প্রিমিয়াম রিডিজাইন ===== */
+#tb{position:sticky;top:0;z-index:60;display:flex;align-items:center;gap:10px;padding:8px 14px;background:rgba(11,23,48,.94);backdrop-filter:blur(10px);-webkit-backdrop-filter:blur(10px);border-bottom:1px solid rgba(212,160,23,.35);color:#fff}
+#tb img{width:40px;height:40px;border-radius:50%;box-shadow:0 0 0 2px var(--gold)}
+#tb b{flex:1;font-size:15px;letter-spacing:.4px;line-height:1.15}#tb b small{display:block;font-weight:400;font-size:11.5px;color:#c8d4ee;letter-spacing:0}
+#tb a{width:40px;height:40px;border-radius:50%;display:grid;place-items:center;background:rgba(255,255,255,.1);color:#fff;text-decoration:none;font-size:18px}
+#tb a.w{background:#25d366}
+.bnw{padding-top:14px;padding-bottom:4px}
+#bn{position:relative;overflow:hidden;border-radius:20px;box-shadow:0 14px 40px rgba(8,16,40,.35);touch-action:pan-y;background:#0b1730}
+#bn .tr{display:flex;transition:transform .6s cubic-bezier(.22,.8,.3,1)}
+#bn .sl{flex:none;width:100%;min-height:230px;padding:26px 24px 40px;display:flex;align-items:center;gap:14px;color:#fff;position:relative;overflow:hidden}
+#bn .sl:before{content:"";position:absolute;inset:0;background:radial-gradient(500px 260px at 85% 20%,rgba(240,193,75,.28),transparent 65%);pointer-events:none}
+.s1{background:linear-gradient(135deg,#0b1730 0,#16367a 100%)}
+.s2{background:linear-gradient(135deg,#2a1d00 0,#8a6410 55%,#d4a017 120%)}
+.s3{background:linear-gradient(135deg,#0a2a2a 0,#0e4d5c 60%,#1b7fa0 120%)}
+#bn .tx{flex:1;position:relative;z-index:1}
+#bn .tg{display:inline-block;background:rgba(240,193,75,.18);border:1px solid rgba(240,193,75,.6);color:var(--gold2);padding:3px 12px;border-radius:999px;font-size:13px;font-weight:600}
+#bn h2{margin:10px 0 6px;font-size:clamp(24px,5.2vw,42px);line-height:1.18;color:#fff}
+#bn h2 em{font-style:normal;color:var(--gold2)}
+#bn p{margin:0 0 14px;color:#dbe5ff;font-size:clamp(14px,2.4vw,18px)}
+#bn .go{display:inline-block;background:linear-gradient(135deg,#f0c14b,#d4a017);color:#2a1d00;font-weight:800;padding:11px 22px;border-radius:999px;text-decoration:none;box-shadow:0 6px 18px rgba(212,160,23,.45)}
+#bn .vis{flex:none;width:34%;max-width:260px;position:relative;z-index:1;display:grid;place-items:center}
+#bn .vis img{width:100%;aspect-ratio:1/1;object-fit:contain;border-radius:22px;filter:drop-shadow(0 12px 22px rgba(0,0,0,.5))}
+#bn .vis img.lg{border-radius:50%;box-shadow:0 0 0 4px var(--gold),0 0 50px rgba(240,193,75,.45);max-width:190px}
+#bn .vis .em{font-size:clamp(70px,16vw,130px);filter:drop-shadow(0 10px 20px rgba(0,0,0,.4))}
+#bn .dots{position:absolute;left:0;right:0;bottom:12px;display:flex;justify-content:center;gap:8px;z-index:2}
+#bn .dots i{width:9px;height:9px;border-radius:50%;background:rgba(255,255,255,.4);cursor:pointer;transition:.3s}
+#bn .dots i.on{width:26px;border-radius:6px;background:var(--gold2)}
+@media(max-width:520px){#bn .sl{padding:20px 16px 38px;min-height:210px}#bn .vis{width:36%}}
+header.hero{padding:18px 0 22px}.hero img{display:none}.hero h1{font-size:clamp(18px,4vw,24px);margin:0 0 2px}.hero p{font-size:14px;margin-bottom:10px}
+.tiles{display:flex;gap:12px;overflow-x:auto;padding:6px 2px 12px;scroll-snap-type:x proximity;-webkit-overflow-scrolling:touch}
+.tiles::-webkit-scrollbar{height:4px}.tiles::-webkit-scrollbar-thumb{background:var(--line);border-radius:4px}
+.tlh{margin:6px 2px 0;font-weight:700;font-size:15px;color:var(--mut)}
+.tile{flex:none;width:92px;text-align:center;background:none;border:0;cursor:pointer;scroll-snap-align:start;color:var(--ink);font:inherit;padding:0}
+.tile .ph{width:84px;height:84px;margin:0 auto 6px;border-radius:50%;background:#fff;border:2px solid var(--line);display:grid;place-items:center;overflow:hidden;font-size:34px;transition:.25s;box-shadow:0 4px 12px rgba(10,20,40,.12)}
+.tile .ph img{width:100%;height:100%;object-fit:cover}
+.tile span{display:block;font-size:13.5px;font-weight:600;line-height:1.2}.tile small{display:block;color:var(--mut);font-size:11.5px}
+.tile.on .ph{border-color:var(--gold);box-shadow:0 0 0 3px rgba(212,160,23,.35),0 6px 16px rgba(212,160,23,.35);transform:translateY(-2px)}
+.tile.on span{color:var(--gold)}
+#chips{display:none!important}
+.pcard{border-radius:18px!important;box-shadow:0 8px 24px rgba(10,20,40,.10);transition:transform .25s,box-shadow .25s}
+.pcard:hover{transform:translateY(-4px);box-shadow:0 14px 34px rgba(10,20,40,.18)}
+#bnav{display:none}
+@media(max-width:700px){
+ #bnav{display:flex;position:fixed;left:0;right:0;bottom:0;z-index:70;justify-content:space-around;padding:6px 6px calc(6px + env(safe-area-inset-bottom));background:linear-gradient(180deg,#14284f,#0b1730);border-top:2px solid var(--gold);border-radius:18px 18px 0 0;box-shadow:0 -8px 24px rgba(0,0,0,.3)}
+ #bnav button,#bnav a{flex:1;background:none;border:0;color:#cfd9f2;font:600 11.5px/1.2 inherit;display:flex;flex-direction:column;align-items:center;gap:2px;text-decoration:none;padding:4px 0;position:relative;cursor:pointer}
+ #bnav .ic{font-size:21px}
+ #bnav .on{color:var(--gold2)}
+ #bnav i{position:absolute;top:0;left:55%;min-width:18px;height:18px;border-radius:9px;background:#e11d48;color:#fff;font:700 11px/18px sans-serif;font-style:normal;padding:0 4px}
+ body{padding-bottom:78px}
+ #cb{display:none!important}
+}
 </style>
 </head>
 <body>
+<nav id="tb"><img src="../icons/icon-192.png" alt="Super Computer Shop" width="40" height="40"><b>SUPER COMPUTER SHOP<small>বগুড়া · ব্যবহৃত ল্যাপটপ ও কম্পিউটার পণ্য</small></b><a href="tel:+8801316843984" aria-label="কল করুন">📞</a><a class="w" href="https://wa.me/8801316843984" target="_blank" rel="noopener" aria-label="WhatsApp">💬</a></nav>
+<section class="wrap bnw" aria-label="অফার ও ঘোষণা"><div id="bn"><div class="tr" id="bntr">
+ <div class="sl s1"><div class="tx"><span class="tg">বগুড়ার বিশ্বস্ত ল্যাপটপ শপ</span><h2>যাচাই করা <em>ল্যাপটপ</em><br>১ বছর সার্ভিসিং ওয়ারেন্টি</h2><p>কিনুন নিশ্চিন্তে — সুপার কম্পিউটার শপ, বগুড়া</p><a class="go" href="#stock">এখনই দেখুন ›</a></div><div class="vis"><img class="lg" src="../icons/icon-512.png" alt="Super Computer Shop"></div></div>
+ <div class="sl s2"><div class="tx"><span class="tg">সাশ্রয়ী দামে</span><h2>মাত্র <em id="bnp">—</em><br>থেকে শুরু</h2><p>ডেল, এইচপি, লেনোভোসহ সব ব্র্যান্ড স্টকে</p><a class="go" href="#stock">সব ল্যাপটপ দেখুন ›</a></div><div class="vis" id="bnv"><span class="em">💻</span></div></div>
+ <div class="sl s3"><div class="tx"><span class="tg">শুধু ল্যাপটপ না</span><h2>RAM · SSD · ব্যাটারি<br><em>কিবোর্ড · মনিটর</em></h2><p>আপগ্রেড ও সার্ভিসিং — সব এক জায়গায়</p><a class="go" href="https://wa.me/8801316843984" target="_blank" rel="noopener">WhatsApp-এ জানুন ›</a></div><div class="vis"><span class="em">🧩</span></div></div>
+</div><div class="dots" id="bnd"></div></div></section>
 <header class="hero">
   <div class="wrap">
     <img src="../icons/icon-192.png" alt="Super Computer Shop লোগো" width="112" height="112">
@@ -204,11 +261,13 @@ svg{width:22px;height:22px;flex:none}
   </div>
 </header>
 
+
 <main class="wrap">
   <section id="stock" hidden>
     <h2>অনলাইন দোকান — স্টকে থাকা ল্যাপটপ ও পণ্য</h2>
     <p class="sub">পছন্দের পণ্য কার্টে দিয়ে অর্ডার করুন। আমরা ফোনে নিশ্চিত করে পণ্য পাঠাব বা দোকান থেকে দেব।</p>
     <div class="tools"><input id="q" type="search" placeholder="🔍 খুঁজুন (ব্র্যান্ড, মডেল, i5, 8GB...)" aria-label="পণ্য খুঁজুন"><select id="srt" aria-label="সাজান"><option value="d">সাজানো: ডিফল্ট</option><option value="a">দাম: কম থেকে বেশি</option><option value="z">দাম: বেশি থেকে কম</option></select></div>
+    <div id="tiles"></div>
     <div class="chips" id="chips"></div>
     <div class="pg" id="cat"></div>
     <p id="none" class="sub" hidden>কোনো পণ্য পাওয়া যায়নি। অন্য শব্দে খুঁজুন।</p>
@@ -281,6 +340,7 @@ svg{width:22px;height:22px;flex:none}
   <div class="wrap">© <span id="y"></span> Super Computer Shop, বগুড়া</div>
 </footer>
 <script>document.getElementById('y').textContent=new Date().getFullYear()</script>
+<div id="bnav"><a href="#" id="nh"><span class="ic">🏠</span>হোম</a><a href="#stock" id="ns"><span class="ic">💻</span>পণ্য</a><button type="button" id="nc"><span class="ic">🛒</span>কার্ট<i id="ncn" hidden></i></button><button type="button" id="nt"><span class="ic">💬</span>চ্যাট</button><a href="tel:+8801316843984"><span class="ic">📞</span>কল</a></div>
 <button id="cb" type="button" aria-label="কার্ট খুলুন"></button>
 <div class="ov" id="ovch" role="dialog" aria-modal="true" aria-label="চ্যাট"><div class="sheet" id="shch"></div></div>
 <div class="ov" id="ovp" role="dialog" aria-modal="true" aria-label="পণ্যের বিবরণ"><div class="sheet" id="shp"></div></div>
@@ -290,7 +350,7 @@ svg{width:22px;height:22px;flex:none}
 (function(){
   var PROJ='super-computer-shop',KEY='AIzaSyCALif1Eso_UIVDII_hpsBwmyvFC4ALSvM',WA='8801316843984';
   var BASE='https://firestore.googleapis.com/v1/projects/'+PROJ+'/databases/(default)/documents/';
-  var P=[],cart={},brand='',$=function(s){return document.querySelector(s)};
+  var P=[],cart={},brand='',ptype='',$=function(s){return document.querySelector(s)};
   var esc=function(t){return String(t==null?'':t).replace(/[&<>"']/g,function(c){return{'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;',"'":'&#39;'}[c]})};
   var tk=function(n){return '৳'+Number(n||0).toLocaleString('en-IN')};
   var val=function(f){if(!f)return '';return f.stringValue!==undefined?f.stringValue:f.integerValue!==undefined?Number(f.integerValue):f.doubleValue!==undefined?f.doubleValue:''};
@@ -307,21 +367,36 @@ svg{width:22px;height:22px;flex:none}
     P.forEach(function(o){var b=String(o.brand||'').trim();if(b&&(b===b.toLowerCase()||b===b.toUpperCase()))b=b.length<=3?b.toUpperCase():b.charAt(0).toUpperCase()+b.slice(1).toLowerCase();o.brand=b});
     if(!P.length){emptyMsg();return}
     Object.keys(cart).forEach(function(id){var p=byId(id);if(!p||p.qty<=0)delete cart[id];else if(cart[id]>p.qty)cart[id]=p.qty});
-    $('#stock').hidden=false;$('#ostore').hidden=false;chips();draw();bar();
+    $('#stock').hidden=false;$('#ostore').hidden=false;chips();draw();bar();if(window.bnData)window.bnData();
   }).catch(function(){emptyMsg()});
   function emptyMsg(){$('#stock').hidden=false;['.tools','#chips'].forEach(function(q){var e=$(q);if(e)e.hidden=true});var n=$('#none');n.hidden=false;n.innerHTML='এই মুহূর্তে অনলাইনে দেখানোর মতো পণ্য লোড হচ্ছে না। পণ্য ও দাম জানতে <a href="https://wa.me/'+WA+'" target="_blank" rel="noopener">WhatsApp-এ মেসেজ করুন</a> বা ফোন করুন।'}
 
+  var TP=function(o){return o.type||'ল্যাপটপ'},TI={'ল্যাপটপ':'💻','RAM':'🧩','SSD':'💾','ব্যাটারি':'🔋','কিবোর্ড':'⌨️','মনিটর':'🖥️','অন্যান্য':'📦'};
+  function tile(lbl,cnt,im,emo,on,fn){var b=document.createElement('button');b.type='button';b.className='tile'+(on?' on':'');b.innerHTML='<div class="ph">'+(im?'<img loading="lazy" alt="" src="'+im+'">':emo)+'</div><span>'+esc(lbl)+'</span><small>'+cnt+'টি</small>';b.onclick=fn;return b}
   function chips(){
-    var bs=[],seen={};P.forEach(function(o){var b=o.brand||'';if(b&&!seen[b]){seen[b]=1;bs.push(b)}});
+    var bs=[],seen={},ts=[],tseen={};P.forEach(function(o){var b=o.brand||'';if(b&&!seen[b]){seen[b]=1;bs.push(b)}var t=TP(o);if(!tseen[t]){tseen[t]=1;ts.push(t)}});
     var box=$('#chips');box.innerHTML='';
     [''].concat(bs).forEach(function(b){var c=document.createElement('button');c.type='button';c.className='chip';c.textContent=b||'সব';c.setAttribute('aria-pressed',String(b===brand));
       c.onclick=function(){brand=b;chips();draw()};box.appendChild(c)});
     if(bs.length<2)box.hidden=true;
+    var T=$('#tiles');if(!T)return;T.innerHTML='';
+    var pic=function(f){for(var i=0;i<P.length;i++)if(f(P[i])&&img(P[i]))return img(P[i]);return ''};
+    var inT=function(o){return !ptype||TP(o)===ptype};
+    if(ts.length>1){var h=document.createElement('div');h.className='tlh';h.textContent='ধরন অনুযায়ী';T.appendChild(h);var r=document.createElement('div');r.className='tiles';
+      r.appendChild(tile('সব',P.length,'','🛍',!ptype,function(){ptype='';chips();draw()}));
+      ts.forEach(function(t){r.appendChild(tile(t,P.filter(function(o){return TP(o)===t}).length,pic(function(o){return TP(o)===t}),TI[t]||'📦',ptype===t,function(){ptype=t;chips();draw()}))});T.appendChild(r)}
+    if(bs.length>1){var h2=document.createElement('div');h2.className='tlh';h2.textContent='ব্র্যান্ড অনুযায়ী';T.appendChild(h2);var r2=document.createElement('div');r2.className='tiles';
+      r2.appendChild(tile('সব ব্র্যান্ড',P.filter(inT).length,'','🛍',!brand,function(){brand='';chips();draw()}));
+      bs.forEach(function(b){var n=P.filter(function(o){return o.brand===b&&inT(o)}).length;if(!n)return;r2.appendChild(tile(b,n,pic(function(o){return o.brand===b&&inT(o)}),'💻',brand===b,function(){brand=b;chips();draw()}))});T.appendChild(r2)}
   }
+  window.bnData=function(){var L=P.filter(function(o){return o.qty>0&&o.price>0&&TP(o)==='ল্যাপটপ'});if(!L.length)L=P.filter(function(o){return o.qty>0&&o.price>0});if(!L.length)return;
+    L.sort(function(a,b){return a.price-b.price});var e=$('#bnp');if(e)e.textContent=tk(L[0].price);
+    var ph=L.filter(function(o){return img(o)})[0],v=$('#bnv');if(ph&&v)v.innerHTML='<img alt="'+esc(title(ph))+'" src="'+img(ph)+'">'};
   function draw(){
     var q=($('#q').value||'').toLowerCase().trim(),s=$('#srt').value;
     var L=P.filter(function(o){
       if(brand&&o.brand!==brand)return false;
+      if(ptype&&TP(o)!==ptype)return false;
       if(!q)return true;
       return [o.brand,o.name,o.model,o.cpu,o.ram,o.ssd,o.disp,o.cond].join(' ').toLowerCase().indexOf(q)>=0});
     L.sort(function(a,b){
@@ -348,7 +423,7 @@ svg{width:22px;height:22px;flex:none}
   function add(id,n){var p=byId(id);if(!p||!(p.qty>0))return;cart[id]=Math.min(p.qty,(cart[id]||0)+(n||1));saveCart();bar()}
   function cnt(){var n=0;Object.keys(cart).forEach(function(k){n+=cart[k]});return n}
   function sum(){var t=0;Object.keys(cart).forEach(function(k){var p=byId(k);if(p)t+=p.price*cart[k]});return t}
-  function bar(){var b=$('#cb'),n=cnt();b.style.display=n?'block':'none';b.textContent='🛒 কার্ট ('+n+') · '+tk(sum())}
+  function bar(){var b=$('#cb'),n=cnt();b.style.display=n?'block':'none';b.textContent='🛒 কার্ট ('+n+') · '+tk(sum());var q=$('#ncn');if(q){q.hidden=!n;q.textContent=n}}
   $('#cb').onclick=function(){openCart()};
 
   function openOv(id){$(id).classList.add('on');document.body.style.overflow='hidden'}
@@ -560,6 +635,21 @@ svg{width:22px;height:22px;flex:none}
     .catch(function(){}).then(function(){setTimeout(function(){autoBusy=false},5000)})}
   function open(pre){$('#ovch').classList.add('on');document.body.style.overflow='hidden';every();
     if(!ST||!ST.cid){intro(pre);return}thread(pre)}
+
+  /* ---- ব্যানার স্লাইডার ---- */
+  (function(){var tr=$('#bntr'),dt=$('#bnd'),n=tr?tr.children.length:0,k=0,tm;if(!n)return;
+    for(var i=0;i<n;i++){var d=document.createElement('i');d.onclick=(function(i){return function(){go(i,1)}})(i);dt.appendChild(d)}
+    function go(i,man){k=(i+n)%n;tr.style.transform='translateX(-'+k*100+'%)';Array.prototype.forEach.call(dt.children,function(d,j){d.className=j===k?'on':''});if(man)rs()}
+    function rs(){clearInterval(tm);tm=setInterval(function(){go(k+1)},5000)}
+    var sx=0,b=$('#bn');b.addEventListener('touchstart',function(e){sx=e.touches[0].clientX},{passive:true});
+    b.addEventListener('touchend',function(e){var d=e.changedTouches[0].clientX-sx;if(Math.abs(d)>40)go(k+(d<0?1:-1),1)},{passive:true});
+    go(0);rs();window.bnGo=go})();
+  /* ---- মোবাইল নিচের মেনু ---- */
+  (function(){var nc=$('#nc'),nt=$('#nt'),nh=$('#nh');if(!nc)return;
+    nc.onclick=function(){var c=$('#cb');if(c)c.click()};nt.onclick=function(){var c=$('#hchat');if(c)c.click()};
+    nh.onclick=function(e){e.preventDefault();window.scrollTo({top:0,behavior:'smooth'})};
+    var ids=['nh','ns'];window.addEventListener('scroll',function(){var y=window.scrollY,st=$('#stock');var on=st&&!st.hidden&&y>st.offsetTop-200?'ns':'nh';ids.forEach(function(i){$('#'+i).className=i===on?'on':''})},{passive:true});
+    $('#nh').className='on'})();
   var hc=$('#hchat');if(hc)hc.onclick=function(e){e.preventDefault();open()};
   $('#ovch').addEventListener('click',function(e){if(e.target===this)close()});
   document.addEventListener('keydown',function(e){if(e.key==='Escape'&&$('#ovch').classList.contains('on'))close()});
@@ -567,5 +657,7 @@ svg{width:22px;height:22px;flex:none}
   if(ST&&ST.cid){poll();every()}
 })();
 </script>
+<a id="bkapp" href="../" hidden style="position:fixed;top:10px;left:10px;z-index:99999;background:#d4a017;color:#111;font:700 15px/1 system-ui,sans-serif;padding:11px 16px;border-radius:999px;text-decoration:none;box-shadow:0 4px 14px rgba(0,0,0,.4)">← সফটওয়্যারে ফিরুন</a>
+<script>(function(){try{if(window.matchMedia('(display-mode: standalone)').matches||window.navigator.standalone===true||/[?&]app=1/.test(location.search))document.getElementById('bkapp').hidden=false}catch(e){}})()</script>
 </body>
 </html>

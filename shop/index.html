@@ -177,6 +177,7 @@ svg{width:22px;height:22px;flex:none}
 @media(min-width:700px){#ovch .sheet,#shch{max-width:520px;margin:0 auto;border-left:1px solid var(--line);border-right:1px solid var(--line)}}
 
 /* ===== প্রিমিয়াম রিডিজাইন ===== */
+#bkapp:not([hidden]){display:block!important}
 #tb{position:sticky;top:0;z-index:60;display:flex;align-items:center;gap:10px;padding:8px 14px;background:rgba(11,23,48,.94);backdrop-filter:blur(10px);-webkit-backdrop-filter:blur(10px);border-bottom:1px solid rgba(212,160,23,.35);color:#fff}
 #tb img{width:40px;height:40px;border-radius:50%;box-shadow:0 0 0 2px var(--gold)}
 #tb b{flex:1;font-size:15px;letter-spacing:.4px;line-height:1.15}#tb b small{display:block;font-weight:400;font-size:11.5px;color:#c8d4ee;letter-spacing:0}
@@ -204,7 +205,7 @@ svg{width:22px;height:22px;flex:none}
 #bn .dots i{width:9px;height:9px;border-radius:50%;background:rgba(255,255,255,.4);cursor:pointer;transition:.3s}
 #bn .dots i.on{width:26px;border-radius:6px;background:var(--gold2)}
 @media(max-width:520px){#bn .sl{padding:20px 16px 38px;min-height:210px}#bn .vis{width:36%}}
-header.hero{padding:18px 0 22px}.hero img{display:none}.hero h1{font-size:clamp(18px,4vw,24px);margin:0 0 2px}.hero p{font-size:14px;margin-bottom:10px}
+header.hero{padding:16px 0 18px}.hero img{display:none}.hero h1,.hero p{position:absolute;width:1px;height:1px;overflow:hidden;clip:rect(0 0 0 0)}
 .tiles{display:flex;gap:12px;overflow-x:auto;padding:6px 2px 12px;scroll-snap-type:x proximity;-webkit-overflow-scrolling:touch}
 .tiles::-webkit-scrollbar{height:4px}.tiles::-webkit-scrollbar-thumb{background:var(--line);border-radius:4px}
 .tlh{margin:6px 2px 0;font-weight:700;font-size:15px;color:var(--mut)}
@@ -220,8 +221,9 @@ header.hero{padding:18px 0 22px}.hero img{display:none}.hero h1{font-size:clamp(
 #bnav{display:none}
 @media(max-width:700px){
  #bnav{display:flex;position:fixed;left:0;right:0;bottom:0;z-index:70;justify-content:space-around;padding:6px 6px calc(6px + env(safe-area-inset-bottom));background:linear-gradient(180deg,#14284f,#0b1730);border-top:2px solid var(--gold);border-radius:18px 18px 0 0;box-shadow:0 -8px 24px rgba(0,0,0,.3)}
- #bnav button,#bnav a{flex:1;background:none;border:0;color:#cfd9f2;font:600 11.5px/1.2 inherit;display:flex;flex-direction:column;align-items:center;gap:2px;text-decoration:none;padding:4px 0;position:relative;cursor:pointer}
- #bnav .ic{font-size:21px}
+ #bnav button,#bnav a{flex:1;background:none;border:0;color:#cfd9f2;font-family:inherit;font-weight:600;font-size:11.5px;line-height:1.2;display:flex;flex-direction:column;justify-content:flex-start;align-items:center;gap:3px;text-decoration:none;padding:4px 0;position:relative;cursor:pointer}
+ #bnav .ic{font-size:21px;line-height:1;height:24px;display:block}
+ .hero .cta{display:none}header.hero{display:none}
  #bnav .on{color:var(--gold2)}
  #bnav i{position:absolute;top:0;left:55%;min-width:18px;height:18px;border-radius:9px;background:#e11d48;color:#fff;font:700 11px/18px sans-serif;font-style:normal;padding:0 4px}
  body{padding-bottom:78px}
@@ -230,7 +232,8 @@ header.hero{padding:18px 0 22px}.hero img{display:none}.hero h1{font-size:clamp(
 </style>
 </head>
 <body>
-<nav id="tb"><img src="../icons/icon-192.png" alt="Super Computer Shop" width="40" height="40"><b>SUPER COMPUTER SHOP<small>বগুড়া · ব্যবহৃত ল্যাপটপ ও কম্পিউটার পণ্য</small></b><a href="tel:+8801316843984" aria-label="কল করুন">📞</a><a class="w" href="https://wa.me/8801316843984" target="_blank" rel="noopener" aria-label="WhatsApp">💬</a></nav>
+<a id="bkapp" href="../" hidden style="position:relative;z-index:99999;background:#d4a017;color:#111;font:700 14px/1 system-ui,sans-serif;padding:10px 14px;text-decoration:none">← সফটওয়্যারে ফিরুন</a>
+<nav id="tb"><img src="../icons/icon-192.png" alt="Super Computer Shop" width="40" height="40"><b>SUPER COMPUTER SHOP<small>বগুড়া · ব্যবহৃত ল্যাপটপ ও কম্পিউটার পণ্য</small></b><a href="#reviews" id="tr" aria-label="রিভিউ">⭐</a><a href="#" id="tc" class="w" aria-label="চ্যাট">💬</a></nav>
 <section class="wrap bnw" aria-label="অফার ও ঘোষণা"><div id="bn"><div class="tr" id="bntr">
  <div class="sl s1"><div class="tx"><span class="tg">বগুড়ার বিশ্বস্ত ল্যাপটপ শপ</span><h2>যাচাই করা <em>ল্যাপটপ</em><br>১ বছর সার্ভিসিং ওয়ারেন্টি</h2><p>কিনুন নিশ্চিন্তে — সুপার কম্পিউটার শপ, বগুড়া</p><a class="go" href="#stock">এখনই দেখুন ›</a></div><div class="vis"><img class="lg" src="../icons/icon-512.png" alt="Super Computer Shop"></div></div>
  <div class="sl s2"><div class="tx"><span class="tg">সাশ্রয়ী দামে</span><h2>মাত্র <em id="bnp">—</em><br>থেকে শুরু</h2><p>ডেল, এইচপি, লেনোভোসহ সব ব্র্যান্ড স্টকে</p><a class="go" href="#stock">সব ল্যাপটপ দেখুন ›</a></div><div class="vis" id="bnv"><span class="em">💻</span></div></div>
@@ -340,7 +343,7 @@ header.hero{padding:18px 0 22px}.hero img{display:none}.hero h1{font-size:clamp(
   <div class="wrap">© <span id="y"></span> Super Computer Shop, বগুড়া</div>
 </footer>
 <script>document.getElementById('y').textContent=new Date().getFullYear()</script>
-<div id="bnav"><a href="#" id="nh"><span class="ic">🏠</span>হোম</a><a href="#stock" id="ns"><span class="ic">💻</span>পণ্য</a><button type="button" id="nc"><span class="ic">🛒</span>কার্ট<i id="ncn" hidden></i></button><button type="button" id="nt"><span class="ic">💬</span>চ্যাট</button><a href="tel:+8801316843984"><span class="ic">📞</span>কল</a></div>
+<div id="bnav"><a href="#stock" id="ns"><span class="ic">💻</span>পণ্য</a><button type="button" id="nc"><span class="ic">🛒</span>কার্ট<i id="ncn" hidden></i></button><a href="https://wa.me/8801316843984" target="_blank" rel="noopener" class="wa"><span class="ic">💬</span>WhatsApp</a><a href="https://www.google.com/maps/search/?api=1&amp;query=Kazibari+Mor+Bogura+Sadar+Bogura" target="_blank" rel="noopener"><span class="ic">📍</span>ম্যাপ</a><a href="tel:+8801316843984"><span class="ic">📞</span>কল</a></div>
 <button id="cb" type="button" aria-label="কার্ট খুলুন"></button>
 <div class="ov" id="ovch" role="dialog" aria-modal="true" aria-label="চ্যাট"><div class="sheet" id="shch"></div></div>
 <div class="ov" id="ovp" role="dialog" aria-modal="true" aria-label="পণ্যের বিবরণ"><div class="sheet" id="shp"></div></div>
@@ -362,7 +365,19 @@ header.hero{padding:18px 0 22px}.hero img{display:none}.hero h1{font-size:clamp(
   var img=function(o){return typeof o.img==='string'&&o.img.indexOf('data:image/')===0?o.img:''};
 
   function loadAll(tok,acc){return fetch(BASE+'catalog?pageSize=100&key='+KEY+(tok?'&pageToken='+encodeURIComponent(tok):'')).then(function(r){return r.ok?r.json():{}}).then(function(j){acc=acc.concat(j.documents||[]);return j.nextPageToken&&acc.length<2000?loadAll(j.nextPageToken,acc):{documents:acc}})}
+  var DEFHTML=null,BCS={navy:'#0b1730,#16367a',gold:'#2a1d00,#d4a017',teal:'#0a2a2a,#1b7fa0',green:'#052e16,#16a34a',red:'#3b0a0a,#b91c1c'};
+  function bnSlide(b){var g=(BCS[b.c]||BCS.navy).split(','),L=String(b.bl||'#stock'),im=typeof b.im==='string'&&b.im.indexOf('data:image/')===0?b.im:'';
+    if(!/^(#|https?:\/\/|tel:)/.test(L))L='#stock';var ext=/^https?:/.test(L)?' target="_blank" rel="noopener"':'';
+    var txt=(b.t?'<span class="tx"><h2>'+esc(b.t)+'</h2>'+(b.s?'<p>'+esc(b.s)+'</p>':'')+(b.bt?'<a class="go" href="'+esc(L)+'"'+ext+'>'+esc(b.bt)+' ›</a>':'')+'</span>':'');
+    if(im&&!b.t)return '<a class="sl cu" href="'+esc(L)+'"'+ext+' style="background:url('+im+') center/cover no-repeat"></a>';
+    if(im)return '<div class="sl cu" style="background:linear-gradient(90deg,rgba(0,0,0,.72),rgba(0,0,0,.08)),url('+im+') center/cover no-repeat">'+txt.replace('class="tx"','class="tx" style="max-width:70%"')+'</div>';
+    return '<div class="sl" style="background:linear-gradient(135deg,'+g[0]+' 0,'+g[1]+' 100%)">'+txt+'</div>'}
+  function applyBanners(BN,BC){var tr=$('#bntr');if(!tr||!window.bnSetup)return;if(DEFHTML===null)DEFHTML=tr.innerHTML;
+    BN=BN.filter(function(b){return b.on!==0&&(b.t||b.im)}).sort(function(a,b){return (Number(a.o)||0)-(Number(b.o)||0)});
+    var sec=BC&&BC.sec!==''&&BC.sec!==undefined?Number(BC.sec):5,defs=!BC||BC.defs!==0;
+    var h=BN.map(bnSlide).join('');if(!BN.length||defs)h+=DEFHTML;tr.innerHTML=h;window.bnSetup(sec);if(window.bnData)window.bnData()}
   loadAll('',[]).then(function(j){
+    (function(){var BN=[],BC=null;(j.documents||[]).forEach(function(x){var id=String(x.name||'').split('/').pop();if(id.indexOf('_bn_')===0||id==='_bncfg'){var o={};Object.keys(x.fields||{}).forEach(function(k){o[k]=val(x.fields[k])});if(id==='_bncfg')BC=o;else BN.push(o)}});try{applyBanners(BN,BC)}catch(e){}})();
     P=(j.documents||[]).map(function(x){var o={};Object.keys(x.fields||{}).forEach(function(k){o[k]=val(x.fields[k])});return o}).filter(function(o){return o.name&&o.id});
     P.forEach(function(o){var b=String(o.brand||'').trim();if(b&&(b===b.toLowerCase()||b===b.toUpperCase()))b=b.length<=3?b.toUpperCase():b.charAt(0).toUpperCase()+b.slice(1).toLowerCase();o.brand=b});
     if(!P.length){emptyMsg();return}
@@ -637,19 +652,20 @@ header.hero{padding:18px 0 22px}.hero img{display:none}.hero h1{font-size:clamp(
     if(!ST||!ST.cid){intro(pre);return}thread(pre)}
 
   /* ---- ব্যানার স্লাইডার ---- */
-  (function(){var tr=$('#bntr'),dt=$('#bnd'),n=tr?tr.children.length:0,k=0,tm;if(!n)return;
-    for(var i=0;i<n;i++){var d=document.createElement('i');d.onclick=(function(i){return function(){go(i,1)}})(i);dt.appendChild(d)}
-    function go(i,man){k=(i+n)%n;tr.style.transform='translateX(-'+k*100+'%)';Array.prototype.forEach.call(dt.children,function(d,j){d.className=j===k?'on':''});if(man)rs()}
-    function rs(){clearInterval(tm);tm=setInterval(function(){go(k+1)},5000)}
-    var sx=0,b=$('#bn');b.addEventListener('touchstart',function(e){sx=e.touches[0].clientX},{passive:true});
-    b.addEventListener('touchend',function(e){var d=e.changedTouches[0].clientX-sx;if(Math.abs(d)>40)go(k+(d<0?1:-1),1)},{passive:true});
-    go(0);rs();window.bnGo=go})();
+  (function(){var tr=$('#bntr'),dt=$('#bnd'),n=0,k=0,tm,sec=5,bd=$('#bn');if(!tr||!bd)return;
+    function go(i,man){if(!n)return;k=(i+n)%n;tr.style.transform='translateX(-'+k*100+'%)';Array.prototype.forEach.call(dt.children,function(d,j){d.className=j===k?'on':''});if(man)rs()}
+    function rs(){clearInterval(tm);if(sec>0&&n>1)tm=setInterval(function(){go(k+1)},sec*1000)}
+    var sx=0;bd.addEventListener('touchstart',function(e){sx=e.touches[0].clientX},{passive:true});
+    bd.addEventListener('touchend',function(e){var d=e.changedTouches[0].clientX-sx;if(Math.abs(d)>40)go(k+(d<0?1:-1),1)},{passive:true});
+    window.bnSetup=function(s){sec=(s===undefined||s===null||isNaN(s))?5:s;n=tr.children.length;dt.innerHTML='';
+      if(n>1)for(var i=0;i<n;i++){var d=document.createElement('i');d.onclick=(function(i){return function(){go(i,1)}})(i);dt.appendChild(d)}
+      go(0);rs()};
+    window.bnSetup(5)})();
   /* ---- মোবাইল নিচের মেনু ---- */
-  (function(){var nc=$('#nc'),nt=$('#nt'),nh=$('#nh');if(!nc)return;
-    nc.onclick=function(){var c=$('#cb');if(c)c.click()};nt.onclick=function(){var c=$('#hchat');if(c)c.click()};
-    nh.onclick=function(e){e.preventDefault();window.scrollTo({top:0,behavior:'smooth'})};
-    var ids=['nh','ns'];window.addEventListener('scroll',function(){var y=window.scrollY,st=$('#stock');var on=st&&!st.hidden&&y>st.offsetTop-200?'ns':'nh';ids.forEach(function(i){$('#'+i).className=i===on?'on':''})},{passive:true});
-    $('#nh').className='on'})();
+  (function(){var nc=$('#nc'),tc=$('#tc');
+    if(nc)nc.onclick=function(){var c=$('#cb');if(c)c.click()};
+    if(tc)tc.onclick=function(e){e.preventDefault();var c=$('#hchat');if(c)c.click()};
+    var ns=$('#ns');if(ns)window.addEventListener('scroll',function(){var st=$('#stock');ns.className=(st&&!st.hidden&&window.scrollY>st.offsetTop-200)?'on':''},{passive:true})})();
   var hc=$('#hchat');if(hc)hc.onclick=function(e){e.preventDefault();open()};
   $('#ovch').addEventListener('click',function(e){if(e.target===this)close()});
   document.addEventListener('keydown',function(e){if(e.key==='Escape'&&$('#ovch').classList.contains('on'))close()});
@@ -657,7 +673,7 @@ header.hero{padding:18px 0 22px}.hero img{display:none}.hero h1{font-size:clamp(
   if(ST&&ST.cid){poll();every()}
 })();
 </script>
-<a id="bkapp" href="../" hidden style="position:fixed;top:10px;left:10px;z-index:99999;background:#d4a017;color:#111;font:700 15px/1 system-ui,sans-serif;padding:11px 16px;border-radius:999px;text-decoration:none;box-shadow:0 4px 14px rgba(0,0,0,.4)">← সফটওয়্যারে ফিরুন</a>
+
 <script>(function(){try{if(window.matchMedia('(display-mode: standalone)').matches||window.navigator.standalone===true||/[?&]app=1/.test(location.search))document.getElementById('bkapp').hidden=false}catch(e){}})()</script>
 </body>
 </html>

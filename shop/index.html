@@ -265,16 +265,6 @@ header.hero{padding:16px 0 18px}.hero img{display:none}.hero h1,.hero p{position
  #bnav a:active,#bnav button:active,#bnav .on{color:#f0c14b}
  #bnav i{top:-2px}
 }
-@media (hover:none) and (pointer:coarse){.pg{grid-template-columns:repeat(2,minmax(0,1fr))!important;gap:18px!important}}
-.tiles{gap:26px!important;padding-left:10px!important;padding-right:10px!important}
-@media(min-width:700px) and (hover:hover){.tiles{gap:36px!important}}
-.tiles{justify-content:flex-start!important}
-@media(min-width:700px) and (hover:hover){.tiles{justify-content:safe center!important}}
-.zm #tb b{font-size:15px;letter-spacing:.2px}
-.zm #bn h2{font-size:26px}.zm #bn p{font-size:15px}.zm #bn .go{font-size:15px}.zm #bn .sl{min-height:230px}
-.zm .sh,.zm .tlh{font-size:24px}
-.zm .pcard h3{font-size:16px}.zm .pcard .pr b{font-size:22px}
-#tb .nm small svg{width:12px!important;height:12px!important;display:inline-block}
 </style>
 </head>
 <body>
@@ -720,6 +710,5 @@ header.hero{padding:16px 0 18px}.hero img{display:none}.hero h1,.hero p{position
 </script>
 
 <script>(function(){try{if(window.matchMedia('(display-mode: standalone)').matches||window.navigator.standalone===true||/[?&]app=1/.test(location.search))document.getElementById('bkapp').hidden=false}catch(e){}})()</script>
-<script>(function(){try{if(!window.matchMedia('(hover:none) and (pointer:coarse)').matches)return;var w=window.innerWidth,sw=screen.width;if(w>700&&sw&&sw<700&&w/sw>1.4){document.documentElement.style.zoom=(w/sw).toFixed(3);document.documentElement.className+=' zm'}}catch(e){}})()</script>
 </body>
 </html>

@@ -231,6 +231,7 @@ header.hero{padding:16px 0 18px}.hero img{display:none}.hero h1,.hero p{position
 .sh,.tlh{text-align:center;font-size:clamp(22px,5.4vw,30px);font-weight:700;color:var(--ink);margin:18px 0 8px}
 #stock .sub,section>.sub{text-align:center}
 .tlh{margin:14px 2px 4px}
+#stock .tools{display:none}
 </style>
 </head>
 <body>
@@ -401,7 +402,7 @@ header.hero{padding:16px 0 18px}.hero img{display:none}.hero h1,.hero p{position
     if(ts.length>1){var h=document.createElement('div');h.className='tlh';h.textContent='ক্যাটাগরি';T.appendChild(h);var r=document.createElement('div');r.className='tiles';
       r.appendChild(tile('সব',P.length,'','🛍',!ptype,function(){ptype='';chips();draw()}));
       ts.forEach(function(t){r.appendChild(tile(t,P.filter(function(o){return TP(o)===t}).length,pic(function(o){return TP(o)===t}),TI[t]||'📦',ptype===t,function(){ptype=t;chips();draw()}))});T.appendChild(r)}
-    if(bs.length>1){var h2=document.createElement('div');h2.className='tlh';h2.textContent='ব্র্যান্ড';T.appendChild(h2);var r2=document.createElement('div');r2.className='tiles';
+    if(false&&bs.length>1){var h2=document.createElement('div');h2.className='tlh';h2.textContent='ব্র্যান্ড';T.appendChild(h2);var r2=document.createElement('div');r2.className='tiles';
       r2.appendChild(tile('সব ব্র্যান্ড',P.filter(inT).length,'','🛍',!brand,function(){brand='';chips();draw()}));
       bs.forEach(function(b){var n=P.filter(function(o){return o.brand===b&&inT(o)}).length;if(!n)return;r2.appendChild(tile(b,n,pic(function(o){return o.brand===b&&inT(o)}),'💻',brand===b,function(){brand=b;chips();draw()}))});T.appendChild(r2)}
   }

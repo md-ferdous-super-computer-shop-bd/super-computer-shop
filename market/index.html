@@ -1,0 +1,229 @@
+<!DOCTYPE html>
+<html lang="bn">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover">
+<title>সুপার মার্কেট — কম্পিউটার ও অ্যাক্সেসরি কেনাবেচা, বগুড়া</title>
+<meta name="description" content="ল্যাপটপ, RAM, SSD, মনিটর ও কম্পিউটার অ্যাক্সেসরি কেনাবেচার মার্কেটপ্লেস — সুপার কম্পিউটার শপ, বগুড়া">
+<link rel="icon" href="../icons/favicon-32.png">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link href="https://fonts.googleapis.com/css2?family=Hind+Siliguri:wght@400;500;600;700&display=swap" rel="stylesheet">
+<style>
+:root{--bg:#f8f6f1;--ink:#0b1730;--mut:#5b6882;--line:#e7dfc9;--gold:#d4a017;--gold2:#f0c14b;--gd:#a8740a;--navy:#0b1730;--red:#d4402f;--grn:#1a8f4a}
+*{box-sizing:border-box;-webkit-tap-highlight-color:transparent}
+body{margin:0;background:var(--bg);color:var(--ink);font-family:'Hind Siliguri',system-ui,sans-serif;font-size:15px;line-height:1.45;padding-bottom:84px}
+button,input,select,textarea{font-family:inherit;font-size:15px}
+a{color:inherit}
+#top{position:sticky;top:0;z-index:50;background:#fff;border-bottom:1.5px solid rgba(212,160,23,.55);box-shadow:0 2px 14px rgba(11,23,48,.08);display:flex;align-items:center;gap:10px;padding:8px 14px}
+#top img{width:40px;height:40px;border-radius:50%;box-shadow:0 0 0 2px var(--gold)}
+#top .t{flex:1;min-width:0;line-height:1.2}#top .t b{display:block;font-size:17px}#top .t small{color:var(--gd);font-weight:600;font-size:12px}
+.ib{width:40px;height:40px;border-radius:50%;border:1.5px solid var(--gold);background:#fffaf0;color:var(--gd);display:grid;place-items:center;text-decoration:none;cursor:pointer;flex:none}
+.ib svg{width:21px;height:21px}
+.wrap{max-width:1320px;margin:0 auto;padding:12px 14px}
+.search{display:flex;gap:8px;margin:6px 0 10px}
+.search input{flex:1;min-width:0;padding:12px 14px;border:1.5px solid var(--line);border-radius:12px;background:#fff}
+.chips{display:flex;gap:8px;overflow-x:auto;padding:2px 0 8px;scrollbar-width:none}.chips::-webkit-scrollbar{display:none}
+.chip{flex:none;padding:8px 14px;border-radius:20px;border:1.5px solid var(--line);background:#fff;font-weight:600;cursor:pointer;color:var(--ink)}
+.chip.on{background:var(--navy);color:var(--gold2);border-color:var(--navy)}
+.bar2{display:flex;gap:8px;margin-bottom:10px;flex-wrap:wrap}.bar2 select{padding:9px 10px;border:1.5px solid var(--line);border-radius:10px;background:#fff}
+.grid{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:12px}
+@media(min-width:700px){.grid{grid-template-columns:repeat(3,minmax(0,1fr))}}
+@media(min-width:1000px){.grid{grid-template-columns:repeat(4,minmax(0,1fr))}}
+@media(min-width:1250px){.grid{grid-template-columns:repeat(5,minmax(0,1fr))}}
+.card{background:#fff;border:1.5px solid #ecdcae;border-radius:16px;overflow:hidden;cursor:pointer;box-shadow:0 4px 16px rgba(11,23,48,.06);display:flex;flex-direction:column}
+.card .im{aspect-ratio:1/1;background:#efe9d8 center/cover no-repeat;position:relative}
+.card .bd{padding:10px 11px 12px}.card h3{margin:0 0 4px;font-size:15px;line-height:1.3;display:-webkit-box;-webkit-line-clamp:2;-webkit-box-orient:vertical;overflow:hidden}
+.card .pr{font-weight:700;color:var(--gd);font-size:18px}.card .mt{color:var(--mut);font-size:12.5px;margin-top:3px}
+.tag{position:absolute;left:8px;top:8px;background:rgba(11,23,48,.85);color:var(--gold2);font-size:11.5px;font-weight:600;padding:3px 9px;border-radius:10px}
+.empty{text-align:center;color:var(--mut);padding:40px 10px}
+#nav{position:fixed;left:0;right:0;bottom:0;z-index:60;background:#fff;border-top:1.5px solid #e6cf8a;box-shadow:0 -6px 22px rgba(11,23,48,.12);border-radius:22px 22px 0 0;display:flex;justify-content:space-around;padding:8px 8px calc(8px + env(safe-area-inset-bottom))}
+#nav button,#nav a{flex:1;background:none;border:0;display:flex;flex-direction:column;align-items:center;gap:3px;font-weight:600;font-size:12.5px;color:#33425f;text-decoration:none;cursor:pointer}
+#nav .ic{width:50px;height:32px;border-radius:16px;background:#f5f0e3;display:grid;place-items:center}#nav svg{width:22px;height:22px}
+#nav .sell .ic{background:linear-gradient(135deg,#f0c14b,#d4a017);color:#0b1730}
+.md{position:fixed;inset:0;z-index:100;background:rgba(11,23,48,.55);display:none;align-items:flex-end;justify-content:center}
+.md.on{display:flex}
+.sheet{background:#fff;width:100%;max-width:640px;max-height:92vh;overflow:auto;border-radius:22px 22px 0 0;padding:16px 16px 26px}
+@media(min-width:700px){.md{align-items:center}.sheet{border-radius:22px}}
+.sheet h2{margin:0 0 10px;font-size:20px}.x{float:right;width:34px;height:34px;border-radius:50%;border:0;background:#f2efe6;font-size:18px;cursor:pointer}
+label{display:block;font-weight:600;margin:10px 0 4px;font-size:14px}
+.in{width:100%;padding:11px 12px;border:1.5px solid var(--line);border-radius:10px;background:#fff}textarea.in{min-height:96px;resize:vertical}
+.row{display:flex;gap:10px}.row>*{flex:1;min-width:0}
+.btn{display:inline-flex;align-items:center;justify-content:center;gap:6px;padding:12px 18px;border:0;border-radius:12px;font-weight:700;cursor:pointer;text-decoration:none;background:linear-gradient(135deg,#f0c14b,#d4a017);color:#0b1730}
+.btn.wa{background:#25d366;color:#fff}.btn.cl{background:var(--navy);color:var(--gold2)}.btn.gh{background:#f2efe6;color:var(--ink)}.btn.rd{background:#fdeceb;color:var(--red)}.btn.bl{width:100%}
+.btns{display:flex;gap:8px;flex-wrap:wrap;margin-top:12px}.btns .btn{flex:1}
+.msg{padding:10px 12px;border-radius:10px;margin:10px 0;font-size:14px}.msg.e{background:#fdeceb;color:#a8281a}.msg.o{background:#e6f4ea;color:#0f6a35}.msg.i{background:#fff6dc;color:#7a5606}
+.gal{aspect-ratio:4/3;background:#111 center/contain no-repeat;border-radius:14px}
+.ths{display:flex;gap:8px;margin:8px 0;overflow-x:auto}.ths div{width:60px;height:60px;flex:none;border-radius:8px;background:#ddd center/cover;cursor:pointer;border:2px solid transparent}.ths div.on{border-color:var(--gold)}
+.big{font-size:26px;font-weight:700;color:var(--gd)}
+.pill{display:inline-block;padding:3px 10px;border-radius:12px;font-size:12.5px;font-weight:600;background:#f2efe6}
+.pill.p{background:#fff1c7;color:#7a5606}.pill.a{background:#e0f5e8;color:#0f6a35}.pill.r{background:#fdeceb;color:#a8281a}.pill.s{background:#e4e9f5;color:#25407a}
+.mine{border:1.5px solid var(--line);border-radius:14px;padding:10px;margin:10px 0;display:flex;gap:10px}.mine .th{width:70px;height:70px;border-radius:10px;background:#ddd center/cover;flex:none}
+.pv{display:flex;gap:8px;flex-wrap:wrap;margin-top:6px}.pv div{width:74px;height:74px;border-radius:10px;background:#ddd center/cover;position:relative}.pv b{position:absolute;right:2px;top:2px;width:22px;height:22px;border-radius:50%;background:#000a;color:#fff;text-align:center;line-height:22px;cursor:pointer;font-size:13px}
+.note{font-size:12.5px;color:var(--mut)}
+.safe{background:#fff6dc;border:1.5px solid #ecd48a;border-radius:12px;padding:10px 12px;font-size:13px;margin:12px 0}
+</style>
+</head>
+<body>
+<div id="top">
+  <a class="ib" href="../" aria-label="দোকানে ফিরুন"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M15 18l-6-6 6-6"/></svg></a>
+  <img src="../icons/icon-192.png" alt="">
+  <div class="t"><b>সুপার মার্কেট</b><small>কম্পিউটার ও অ্যাক্সেসরি কেনাবেচা • বগুড়া</small></div>
+  <a class="ib" href="#" id="bAcc" aria-label="আমার অ্যাকাউন্ট"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><circle cx="12" cy="8" r="4"/><path d="M4 21c1-4 4.5-6 8-6s7 2 8 6"/></svg></a>
+</div>
+
+<div class="wrap">
+  <div class="search"><input id="q" type="search" placeholder="🔍 ল্যাপটপ, RAM, SSD, মনিটর খুঁজুন…"></div>
+  <div class="chips" id="cats"></div>
+  <div class="bar2">
+    <select id="fc"><option value="">সব অবস্থা</option><option>নতুন</option><option>ব্যবহৃত</option></select>
+    <select id="fs"><option value="n">নতুন আগে</option><option value="l">দাম কম আগে</option><option value="h">দাম বেশি আগে</option></select>
+    <select id="fa"><option value="">সব এলাকা</option></select>
+  </div>
+  <div id="list" class="grid"></div>
+  <div id="empty" class="empty" style="display:none"></div>
+  <p class="note" style="text-align:center;margin-top:22px">সুপার কম্পিউটার শপ শুধু প্ল্যাটফর্ম দেয়। কেনাবেচার দায়িত্ব ক্রেতা ও বিক্রেতার। দেখে-বুঝে কিনুন, অগ্রিম টাকা পাঠাবেন না।</p>
+</div>
+
+<div id="nav">
+  <button id="nHome"><span class="ic"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><path d="M3 11l9-8 9 8v9a1 1 0 0 1-1 1h-5v-6H9v6H4a1 1 0 0 1-1-1z"/></svg></span>হোম</button>
+  <button class="sell" id="nSell"><span class="ic"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round"><path d="M12 5v14M5 12h14"/></svg></span>বিক্রি করুন</button>
+  <button id="nMine"><span class="ic"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><path d="M4 6h16M4 12h16M4 18h10"/></svg></span>আমার পোস্ট</button>
+</div>
+
+<div class="md" id="mD"><div class="sheet" id="sD"></div></div>
+
+<script src="https://www.gstatic.com/firebasejs/10.12.2/firebase-app-compat.js"></script>
+<script src="https://www.gstatic.com/firebasejs/10.12.2/firebase-auth-compat.js"></script>
+<script src="https://www.gstatic.com/firebasejs/10.12.2/firebase-firestore-compat.js"></script>
+<script>
+(()=>{
+const FBC={apiKey:"AIzaSyCALif1Eso_UIVDII_hpsBwmyvFC4ALSvM",authDomain:"super-computer-shop.firebaseapp.com",projectId:"super-computer-shop",storageBucket:"super-computer-shop.firebasestorage.app",messagingSenderId:"712090906456",appId:"1:712090906456:web:20a854eca0f5a65fe2ff2d"};
+const CATS=['ল্যাপটপ','RAM','SSD/হার্ডডিস্ক','মনিটর','কিবোর্ড/মাউস','চার্জার/ব্যাটারি','ডেস্কটপ/পার্টস','মোবাইল/ট্যাব','অন্যান্য'];
+const $=s=>document.querySelector(s),esc=t=>String(t==null?'':t).replace(/[&<>"']/g,c=>({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;',"'":'&#39;'}[c]));
+const bn=n=>String(n).replace(/\d/g,d=>'০১২৩৪৫৬৭৮৯'[d]);const fm=n=>'৳'+bn(Number(n||0).toLocaleString('en-IN'));
+let DB,AUTH,ME=null,PROF=null,CFG={on:1,free:1,fee:50,pct:0,bk:'01316843984',note:''},POSTS=[],CAT='';
+try{firebase.initializeApp(FBC);AUTH=firebase.auth();DB=firebase.firestore()}catch(e){$('#list').innerHTML='<div class="empty">Firebase লোড হয়নি। ইন্টারনেট দেখে রিফ্রেশ করুন।</div>'}
+const ago=t=>{const d=(Date.now()-t)/6e4;if(d<60)return bn(Math.max(1,Math.round(d)))+' মিনিট আগে';if(d<1440)return bn(Math.round(d/60))+' ঘণ্টা আগে';return bn(Math.round(d/1440))+' দিন আগে'};
+const ph=p=>{p=String(p||'').replace(/\D/g,'');if(p.startsWith('880'))p=p.slice(2);if(p.length===10)p='0'+p;return p};
+const wa=p=>'88'+ph(p);
+function md(h){$('#sD').innerHTML=h;$('#mD').classList.add('on')}
+function cl(){$('#mD').classList.remove('on')}
+$('#mD').addEventListener('click',e=>{if(e.target.id==='mD')cl()});
+window.mpCl=cl;
+/* ---------- তালিকা ---------- */
+function drawCats(){$('#cats').innerHTML=['সব',...CATS].map(c=>`<button class="chip${(c==='সব'&&!CAT)||c===CAT?' on':''}" data-c="${esc(c)}">${esc(c)}</button>`).join('');
+  $('#cats').querySelectorAll('.chip').forEach(b=>b.onclick=()=>{CAT=b.dataset.c==='সব'?'':b.dataset.c;drawCats();draw()})}
+function draw(){
+  const q=$('#q').value.trim().toLowerCase(),fc=$('#fc').value,fs=$('#fs').value,fa=$('#fa').value;
+  let a=POSTS.filter(p=>(!CAT||p.cat===CAT)&&(!fc||p.cond===fc)&&(!fa||p.area===fa)&&(!q||(p.title+' '+p.desc+' '+p.cat).toLowerCase().includes(q)));
+  a.sort((x,y)=>fs==='l'?(x.price||1e12)-(y.price||1e12):fs==='h'?y.price-x.price:y.t-x.t);
+  $('#list').innerHTML=a.map(p=>`<div class="card" data-id="${p.id}"><div class="im" style="background-image:url('${p.th||''}')"><span class="tag">${esc(p.cond||'')}</span></div><div class="bd"><h3>${esc(p.title)}</h3><div class="pr">${p.price>0?fm(p.price):'আলোচনা সাপেক্ষ'}</div><div class="mt">${esc(p.area||'')} • ${ago(p.t)}</div></div></div>`).join('');
+  $('#list').querySelectorAll('.card').forEach(c=>c.onclick=()=>show(c.dataset.id));
+  const e=$('#empty');e.style.display=a.length?'none':'block';e.innerHTML=POSTS.length?'এই ফিল্টারে কিছু পাওয়া যায়নি।':'এখনও কোনো পোস্ট নেই। প্রথম পোস্টটা আপনিই করুন! <br><br><button class="btn" onclick="document.getElementById(\'nSell\').click()">＋ বিক্রি করুন</button>';
+}
+async function load(){
+  try{const c=await DB.collection('mp_cfg').doc('main').get();if(c.exists)CFG=Object.assign(CFG,c.data())}catch(e){}
+  try{const s=await DB.collection('mp_posts').where('status','==','approved').limit(300).get();POSTS=s.docs.map(d=>Object.assign({id:d.id},d.data()));
+    const ar=[...new Set(POSTS.map(p=>p.area).filter(Boolean))].sort();$('#fa').innerHTML='<option value="">সব এলাকা</option>'+ar.map(x=>`<option>${esc(x)}</option>`).join('')}
+  catch(e){$('#list').innerHTML='<div class="empty" style="grid-column:1/-1">পোস্ট লোড হয়নি: '+esc(e.message)+'</div>';return}
+  draw();
+}
+['q','fc','fs','fa'].forEach(i=>$('#'+i).addEventListener('input',draw));
+/* ---------- বিস্তারিত ---------- */
+async function show(id){
+  const p=POSTS.find(x=>x.id===id);if(!p)return;
+  md(`<button class="x" onclick="mpCl()">✕</button><h2>${esc(p.title)}</h2><div class="gal" id="gl" style="background-image:url('${p.th||''}')"></div><div class="ths" id="ths"></div>
+  <div class="big">${p.price>0?fm(p.price):'আলোচনা সাপেক্ষ'}</div>
+  <p><span class="pill">${esc(p.cat)}</span> <span class="pill">${esc(p.cond)}</span> <span class="pill">📍 ${esc(p.area||'')}</span> <span class="pill">${ago(p.t)}</span></p>
+  <p style="white-space:pre-wrap">${esc(p.desc||'')}</p>
+  <p><b>বিক্রেতা:</b> ${esc(p.sn||'')}</p>
+  <div class="btns"><a class="btn" href="tel:${ph(p.phone)}">📞 কল করুন</a><a class="btn wa" target="_blank" rel="noopener" href="https://wa.me/${wa(p.phone)}?text=${encodeURIComponent('আসসালামু আলাইকুম, সুপার মার্কেটে আপনার "'+p.title+'" পোস্টটি দেখলাম। এটা কি এখনও আছে?')}">WhatsApp</a></div>
+  <div class="safe">⚠️ আগে পণ্য হাতে দেখে, চালিয়ে বুঝে তারপর টাকা দিন। অগ্রিম টাকা পাঠাবেন না। সন্দেহ হলে রিপোর্ট করুন।</div>
+  <button class="btn rd bl" id="rp">🚩 এই পোস্ট রিপোর্ট করুন</button>`);
+  $('#rp').onclick=()=>report(p);
+  try{const d=await DB.collection('mp_img').doc(id).get();const im=(d.exists&&d.data().imgs)||[];if(im.length){let cur=0;const set=i=>{cur=i;$('#gl').style.backgroundImage=`url('${im[i]}')`;$('#ths').querySelectorAll('div').forEach((x,j)=>x.classList.toggle('on',j===i))};
+    $('#ths').innerHTML=im.map((s,i)=>`<div style="background-image:url('${s}')"></div>`).join('');$('#ths').querySelectorAll('div').forEach((x,i)=>x.onclick=()=>set(i));set(0)}}catch(e){}
+}
+async function report(p){
+  if(!ME)return auth('রিপোর্ট করতে আগে লগইন করুন');
+  const w=prompt('কী সমস্যা? (যেমন: ভুয়া পোস্ট, ভুল দাম, প্রতারণা)');if(!w)return;
+  try{await DB.collection('mp_reports').add({pid:p.id,pt:p.title,uid:ME.uid,why:w.slice(0,300),t:Date.now()});alert('রিপোর্ট পাঠানো হয়েছে। ধন্যবাদ, আমরা দেখব।')}catch(e){alert('পাঠানো যায়নি: '+e.message)}
+}
+/* ---------- অ্যাকাউন্ট ---------- */
+function auth(msg,then){
+  md(`<button class="x" onclick="mpCl()">✕</button><h2>🔐 লগইন / নতুন অ্যাকাউন্ট</h2>${msg?`<div class="msg i">${esc(msg)}</div>`:''}
+  <div class="row" style="margin-bottom:6px"><button class="btn gh" id="tL">লগইন</button><button class="btn gh" id="tR">নতুন অ্যাকাউন্ট</button></div><div id="af"></div><div id="ae"></div>`);
+  const form=reg=>{
+    $('#af').innerHTML=(reg?`<label>আপনার নাম</label><input class="in" id="an" autocomplete="name"><label>মোবাইল নম্বর (ক্রেতারা এই নম্বরে কল/WhatsApp করবে)</label><input class="in" id="ap" inputmode="tel" placeholder="01XXXXXXXXX" autocomplete="tel">`:'')+`<label>ইমেইল</label><input class="in" id="ae1" type="email" autocomplete="email"><label>পাসওয়ার্ড ${reg?'(কমপক্ষে ৬ অক্ষর)':''}</label><input class="in" id="apw" type="password" autocomplete="${reg?'new-password':'current-password'}">
+    <div class="btns"><button class="btn bl" id="go">${reg?'অ্যাকাউন্ট খুলুন':'লগইন'}</button></div>${reg?'':'<p style="text-align:center"><a href="#" id="fg">পাসওয়ার্ড ভুলে গেছেন?</a></p>'}`;
+    $('#tL').style.background=reg?'':'#f0c14b';$('#tR').style.background=reg?'#f0c14b':'';
+    const er=t=>{$('#ae').innerHTML='<div class="msg e">'+esc(t)+'</div>'};
+    $('#go').onclick=async()=>{
+      const em=$('#ae1').value.trim(),pw=$('#apw').value;if(!em||pw.length<6)return er('ইমেইল ও কমপক্ষে ৬ অক্ষরের পাসওয়ার্ড দিন');
+      $('#go').disabled=true;
+      try{
+        if(reg){const n=$('#an').value.trim(),p=ph($('#ap').value);if(n.length<2||!/^01\d{9}$/.test(p)){$('#go').disabled=false;return er('নাম ও সঠিক ১১ সংখ্যার মোবাইল নম্বর দিন')}
+          const c=await AUTH.createUserWithEmailAndPassword(em,pw);await c.user.updateProfile({displayName:n});
+          await DB.collection('mp_users').doc(c.user.uid).set({name:n,phone:p,email:em,t:Date.now()});PROF={name:n,phone:p}}
+        else await AUTH.signInWithEmailAndPassword(em,pw);
+        cl();if(then)setTimeout(then,300);
+      }catch(e){$('#go').disabled=false;er(({'auth/email-already-in-use':'এই ইমেইলে আগেই অ্যাকাউন্ট আছে, লগইন করুন','auth/invalid-credential':'ইমেইল বা পাসওয়ার্ড ভুল','auth/wrong-password':'পাসওয়ার্ড ভুল','auth/user-not-found':'এই ইমেইলে অ্যাকাউন্ট নেই','auth/invalid-email':'ইমেইল ঠিক নয়','auth/weak-password':'পাসওয়ার্ড দুর্বল'})[e.code]||e.message)}
+    };
+    const fg=$('#fg');if(fg)fg.onclick=async ev=>{ev.preventDefault();const em=$('#ae1').value.trim();if(!em)return er('আগে ইমেইল লিখুন');try{await AUTH.sendPasswordResetEmail(em);$('#ae').innerHTML='<div class="msg o">রিসেট লিংক পাঠানো হয়েছে। ইমেইলের Inbox ও Spam দেখুন।</div>'}catch(e){er(e.message)}};
+  };
+  $('#tL').onclick=()=>form(false);$('#tR').onclick=()=>form(true);form(true);
+}
+async function prof(){if(!ME)return null;if(PROF)return PROF;try{const d=await DB.collection('mp_users').doc(ME.uid).get();PROF=d.exists?d.data():{name:ME.displayName||'',phone:''}}catch(e){PROF={name:ME.displayName||'',phone:''}}return PROF}
+AUTH&&AUTH.onAuthStateChanged(u=>{ME=u;PROF=null});
+$('#bAcc').onclick=e=>{e.preventDefault();if(!ME)return auth();md(`<button class="x" onclick="mpCl()">✕</button><h2>আমার অ্যাকাউন্ট</h2><p>${esc(ME.displayName||'')}<br><span class="note">${esc(ME.email)}</span></p><div class="btns"><button class="btn" id="m1">আমার পোস্ট</button><button class="btn gh" id="m2">লগআউট</button></div>`);$('#m1').onclick=()=>{cl();mine()};$('#m2').onclick=async()=>{await AUTH.signOut();cl()}};
+/* ---------- পোস্ট করা ---------- */
+function rs(file,max,q){return new Promise((ok,no)=>{const r=new FileReader();r.onerror=no;r.onload=()=>{const im=new Image();im.onerror=no;im.onload=()=>{let w=im.width,h=im.height,s=Math.min(1,max/Math.max(w,h));w=Math.round(w*s);h=Math.round(h*s);const c=document.createElement('canvas');c.width=w;c.height=h;const x=c.getContext('2d');x.fillStyle='#fff';x.fillRect(0,0,w,h);x.drawImage(im,0,0,w,h);ok(c.toDataURL('image/jpeg',q))};im.src=r.result};r.readAsDataURL(file)})}
+async function sell(){
+  if(!CFG.on)return md(`<button class="x" onclick="mpCl()">✕</button><h2>পোস্ট বন্ধ আছে</h2><p>এই মুহূর্তে নতুন পোস্ট নেওয়া বন্ধ আছে। পরে চেষ্টা করুন।</p>`);
+  if(!ME)return auth('পোস্ট করতে আগে অ্যাকাউন্ট দরকার',sell);
+  const pf=await prof();let n=0;
+  try{const s=await DB.collection('mp_posts').where('uid','==',ME.uid).get();n=s.docs.filter(d=>d.data().status!=='rejected').length}catch(e){}
+  const fee=n>=Number(CFG.free||0)&&Number(CFG.fee||0)>0;
+  let IM=[];
+  md(`<button class="x" onclick="mpCl()">✕</button><h2>＋ নতুন পোস্ট</h2>
+  <div class="msg i">${fee?`আপনার ফ্রি পোস্ট শেষ। এই পোস্টের জন্য <b>${fm(CFG.fee)}</b> ফি লাগবে।`:`আপনার এই পোস্টটি <b>ফ্রি</b>। (ফ্রি পোস্ট: ${bn(CFG.free)}টি)`} পোস্ট আমরা দেখে অনুমোদন দিলে তবেই ছাপা হবে।</div>
+  <label>পণ্যের নাম *</label><input class="in" id="pt" maxlength="80" placeholder="যেমন: HP EliteBook 840 G5, i5 8th gen, 8GB, 256GB">
+  <div class="row"><div><label>ধরন *</label><select class="in" id="pc">${CATS.map(c=>`<option>${c}</option>`).join('')}</select></div><div><label>অবস্থা *</label><select class="in" id="pd"><option>ব্যবহৃত</option><option>নতুন</option></select></div></div>
+  <div class="row"><div><label>দাম (৳) — ০ দিলে "আলোচনা"</label><input class="in" id="pp" inputmode="numeric" placeholder="0"></div><div><label>এলাকা *</label><input class="in" id="pa" placeholder="যেমন: বগুড়া সদর" maxlength="40"></div></div>
+  <label>বিস্তারিত বিবরণ *</label><textarea class="in" id="px" maxlength="1200" placeholder="স্পেসিফিকেশন, কত দিন ব্যবহার, সমস্যা থাকলে সেটাও লিখুন। সৎভাবে লিখলে দ্রুত বিক্রি হয়।"></textarea>
+  <label>যোগাযোগের নম্বর *</label><input class="in" id="pn" inputmode="tel" value="${esc(pf&&pf.phone||'')}">
+  <label>ছবি (সর্বোচ্চ ৪টি, প্রথমটা মূল ছবি) *</label><input type="file" id="pf" accept="image/*" multiple><div class="pv" id="pv"></div>
+  ${fee?`<div class="safe"><b>ফি পাঠানোর নিয়ম:</b><br>bKash Send Money: <b>${esc(CFG.bk||'')}</b> নম্বরে <b>${fm(CFG.fee)}</b> পাঠান, তারপর নিচে TrxID লিখুন।</div><label>bKash TrxID *</label><input class="in" id="ptx" maxlength="20" placeholder="যেমন: 9K3A7B2XYZ">`:''}
+  <p class="note">পোস্ট করলে আপনি সম্মত হচ্ছেন: শুধু নিজের পণ্য, সঠিক তথ্য ও ছবি দেবেন। ভুয়া/চোরাই/নিষিদ্ধ পণ্য পোস্ট করলে অ্যাকাউন্ট বন্ধ হবে।${Number(CFG.pct)>0?` পণ্য বিক্রি হলে বিক্রয়মূল্যের ${bn(CFG.pct)}% কমিশন প্রযোজ্য।`:''} ${esc(CFG.note||'')}</p>
+  <div id="pe"></div><button class="btn bl" id="ps">পোস্ট জমা দিন</button>`);
+  const pv=()=>{$('#pv').innerHTML=IM.map((x,i)=>`<div style="background-image:url('${x.th}')"><b data-i="${i}">✕</b></div>`).join('');$('#pv').querySelectorAll('b').forEach(b=>b.onclick=()=>{IM.splice(+b.dataset.i,1);pv()})};
+  $('#pf').onchange=async e=>{const fs=[...e.target.files].slice(0,4-IM.length);for(const f of fs){try{IM.push({full:await rs(f,900,.7),th:await rs(f,360,.7)})}catch(x){}}e.target.value='';pv()};
+  const er=t=>{$('#pe').innerHTML='<div class="msg e">'+esc(t)+'</div>'};
+  $('#ps').onclick=async()=>{
+    const t=$('#pt').value.trim(),a=$('#pa').value.trim(),x=$('#px').value.trim(),p=ph($('#pn').value),pr=Math.max(0,Math.round(Number($('#pp').value.replace(/[^\d.]/g,''))||0)),tx=fee?$('#ptx').value.trim():'';
+    if(t.length<4)return er('পণ্যের নাম লিখুন');if(!a)return er('এলাকা লিখুন');if(x.length<15)return er('বিবরণ আরেকটু বিস্তারিত লিখুন');if(!/^01\d{9}$/.test(p))return er('সঠিক ১১ সংখ্যার মোবাইল নম্বর দিন');if(!IM.length)return er('কমপক্ষে ১টি ছবি দিন');if(fee&&tx.length<6)return er('bKash TrxID লিখুন');
+    $('#ps').disabled=true;$('#ps').textContent='জমা হচ্ছে…';
+    try{const id=DB.collection('mp_posts').doc().id;
+      await DB.collection('mp_img').doc(id).set({uid:ME.uid,imgs:IM.map(i=>i.full)});
+      await DB.collection('mp_posts').doc(id).set({uid:ME.uid,sn:(pf&&pf.name)||ME.displayName||'',title:t,cat:$('#pc').value,cond:$('#pd').value,price:pr,area:a,desc:x,phone:p,th:IM[0].th,n:IM.length,status:'pending',fee:fee?Number(CFG.fee):0,trx:tx,t:Date.now()});
+      md(`<button class="x" onclick="mpCl()">✕</button><h2>✅ জমা হয়েছে</h2><p>আপনার পোস্ট আমরা দেখে অনুমোদন দিলে মার্কেটে দেখা যাবে। "আমার পোস্ট" থেকে অবস্থা দেখতে পারবেন।</p><div class="btns"><button class="btn" id="z1">আমার পোস্ট দেখুন</button></div>`);$('#z1').onclick=()=>{cl();mine()};
+    }catch(e){$('#ps').disabled=false;$('#ps').textContent='পোস্ট জমা দিন';er('জমা হয়নি: '+e.message)}
+  };
+}
+/* ---------- আমার পোস্ট ---------- */
+async function mine(){
+  if(!ME)return auth('আপনার পোস্ট দেখতে লগইন করুন',mine);
+  md(`<button class="x" onclick="mpCl()">✕</button><h2>আমার পোস্ট</h2><div id="ml">লোড হচ্ছে…</div>`);
+  try{const s=await DB.collection('mp_posts').where('uid','==',ME.uid).get();const a=s.docs.map(d=>Object.assign({id:d.id},d.data())).filter(p=>p.status!=='deleted').sort((x,y)=>y.t-x.t);
+    const L={pending:['অনুমোদনের অপেক্ষায়','p'],approved:['চালু আছে','a'],rejected:['বাতিল','r'],sold:['বিক্রি হয়েছে','s'],hidden:['লুকানো','r']};
+    $('#ml').innerHTML=a.length?a.map(p=>`<div class="mine"><div class="th" style="background-image:url('${p.th||''}')"></div><div style="flex:1;min-width:0"><b>${esc(p.title)}</b><div>${p.price>0?fm(p.price):'আলোচনা'} • <span class="pill ${L[p.status]?L[p.status][1]:''}">${L[p.status]?L[p.status][0]:p.status}</span></div>${p.status==='rejected'&&p.why?`<div class="note">কারণ: ${esc(p.why)}</div>`:''}<div class="btns" style="margin-top:6px">${p.status==='approved'?`<button class="btn gh" data-s="${p.id}">বিক্রি হয়েছে</button>`:''}<button class="btn rd" data-d="${p.id}">মুছুন</button></div></div></div>`).join(''):'<div class="empty">কোনো পোস্ট নেই।</div>';
+    $('#ml').querySelectorAll('[data-s]').forEach(b=>b.onclick=async()=>{const v=prompt('কত টাকায় বিক্রি হলো? (না বললেও চলবে)','');if(v===null)return;try{await DB.collection('mp_posts').doc(b.dataset.s).update({status:'sold',sp:Math.round(Number(String(v).replace(/\D/g,''))||0),st:Date.now()});mine();load()}catch(e){alert(e.message)}});
+    $('#ml').querySelectorAll('[data-d]').forEach(b=>b.onclick=async()=>{if(!confirm('পোস্টটি মুছবেন?'))return;try{await DB.collection('mp_posts').doc(b.dataset.d).update({status:'deleted'});mine();load()}catch(e){alert(e.message)}});
+  }catch(e){$('#ml').innerHTML='<div class="msg e">লোড হয়নি: '+esc(e.message)+'</div>'}
+}
+$('#nSell').onclick=sell;$('#nMine').onclick=mine;$('#nHome').onclick=()=>{cl();scrollTo({top:0,behavior:'smooth'})};
+drawCats();AUTH&&load();
+})();
+</script>
+</body>
+</html>

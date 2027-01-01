@@ -1852,6 +1852,76 @@ function bnDraftCard(){if(!BNS)return '';const d=BNS.filter(b=>b.st==='draft');i
 {const b0=V.bnr;V.bnr=()=>{let h=b0();if(!BNS)return h;const d=BNS.filter(b=>b.st==='draft');
   const card=d.length?`<div class='card' style='border:2px solid #d4a017'><h2>✨ অ্যাপ্রুভের অপেক্ষায় (${bnd(d.length)}টি)</h2><p class='mut'>সফটওয়্যার আপনার স্টক দেখে এগুলো বানিয়েছে। অ্যাপ্রুভ করলেই ওয়েবসাইটে যাবে।</p>${d.map(b=>`<div style='display:flex;gap:10px;align-items:center;flex-wrap:wrap;padding:8px 0;border-top:1px solid #8883'>${bnPrev(b)}<div style='flex:1;min-width:150px'>${b.tg?`<small class='mut'>${esc(b.tg)}${b.auto==='occ'?' · '+esc(b.note||''):''}</small><br>`:''}<b>${esc(b.t)}</b><div class='mut'>${esc(b.s||'')}</div></div><div style='display:flex;gap:6px;flex-wrap:wrap'><button class='b' onclick="bnApprove('${b.id}')">✅ অ্যাপ্রুভ</button><button class='g' onclick="bnForm('${b.id}')">✏️</button><button class='g' onclick="bnReject('${b.id}')">✖ বাদ</button></div></div>`).join('')}</div>`:`<div class='card'><p class='mut'>✨ এখন অ্যাপ্রুভের অপেক্ষায় কোনো অটো ব্যানার নেই। প্রতি ৩ দিনে আর বিশেষ দিনের আগে নতুন ব্যানার নিজে তৈরি হবে।</p></div>`;
   return h.replace("<div class='card'><h2>আপনার ব্যানার</h2>",card+"<div class='card'><h2>আপনার ব্যানার (চালু)</h2>")}}
+
+
+{const ar13=applyRole;applyRole=function(u){ar13(u);if(ROLE!=='owner'&&DB){DB.collection('mp_users').doc(u.uid).get().then(d=>{if(d&&d.exists){alert('এটা মার্কেটের বিক্রেতা অ্যাকাউন্ট। সফটওয়্যারে ঢোকা যাবে না।');AUTH.signOut()}}).catch(()=>{})}}}
+/* ---- মার্কেটপ্লেস অ্যাডমিন (শুধু মালিক) ---- */
+PIC.mkt="<path d='M3 9l1.5-5h15L21 9'/><path d='M4 9v11h16V9'/><path d='M9 20v-6h6v6'/><path d='M3 9a3 3 0 0 0 6 0 3 3 0 0 0 6 0 3 3 0 0 0 6 0'/>";
+if(!M.some(m=>m[0]==='mkt')){const i=M.findIndex(m=>m[0]==='bnr');M.splice(i>=0?i+1:M.length-1,0,['mkt','🛒','মার্কেটপ্লেস'])}
+let MK=null,MKT='p',MKC={on:1,free:1,fee:50,pct:5,bk:'',note:''};
+async function mkLoad(){
+  const P=await DB.collection('mp_posts').limit(500).get();
+  let C=null;try{C=await DB.collection('mp_cfg').doc('main').get()}catch(e){}
+  if(C&&C.exists)MKC=Object.assign(MKC,C.data());
+  let RP=[];try{RP=(await DB.collection('mp_reports').limit(200).get()).docs.map(d=>Object.assign({id:d.id},d.data()))}catch(e){}
+  MK={posts:P.docs.map(d=>Object.assign({id:d.id},d.data())).sort((a,b)=>b.t-a.t),rp:RP.sort((a,b)=>b.t-a.t)};
+}
+const mkBn=n=>String(n).replace(/\d/g,d=>'০১২৩৪৫৬৭৮৯'[d]);
+function mkRow(p,mode){
+  const st={pending:'অপেক্ষায়',approved:'চালু',rejected:'বাতিল',sold:'বিক্রি হয়েছে',hidden:'লুকানো',deleted:'মুছে ফেলেছে'}[p.status]||p.status;
+  return `<div style='display:flex;gap:10px;padding:10px 0;border-top:1px solid #8883'><div style="width:78px;height:78px;border-radius:10px;background:#8883 center/cover url('${esc(p.th||'')}');flex:none"></div>
+  <div style='flex:1;min-width:0'><b>${esc(p.title)}</b> <span class='mut'>(${esc(p.status==='pending'&&p.fee?'ফি দিয়েছে':st)})</span>
+  <div>${p.price>0?fm(p.price):'আলোচনা'} • ${esc(p.cat||'')} • ${esc(p.cond||'')} • ${esc(p.area||'')}</div>
+  <div class='mut'>${esc(p.sn||'')} • ${esc(p.phone||'')} • ${dhk(p.t)}${p.fee?` • <b>ফি ৳${p.fee}</b> TrxID: ${esc(p.trx||'-')}`:' • ফ্রি পোস্ট'}${p.sp?` • বিক্রয়মূল্য ${fm(p.sp)}`:''}</div>
+  <div class='mut' style='white-space:pre-wrap'>${esc((p.desc||'').slice(0,220))}</div>
+  <div style='display:flex;gap:6px;flex-wrap:wrap;margin-top:6px'>
+  ${p.status==='pending'?`<button class='b' onclick="mkSet('${p.id}','approved')">✅ অনুমোদন</button><button class='g' onclick="mkRej('${p.id}')">✖ বাতিল</button>`:''}
+  ${p.status==='approved'?`<button class='g' onclick="mkSet('${p.id}','hidden')">🙈 লুকান</button>`:''}${p.status==='hidden'?`<button class='b' onclick="mkSet('${p.id}','approved')">আবার চালু</button>`:''}
+  <button class='g' onclick="mkImgs('${p.id}')">🖼 ছবি দেখুন</button><button class='g' onclick="mkDel('${p.id}')">🗑 মুছুন</button></div></div></div>`;
+}
+V.mkt=()=>{
+  if(!DB)return `<div class='card'><h2>🛒 মার্কেটপ্লেস</h2><p class='mut'>অনলাইন (Firebase) সংযোগ লাগবে।</p></div>`;
+  if(ROLE!=='owner')return `<div class='card'>শুধু মালিক দেখতে পারবেন।</div>`;
+  if(!MK){mkLoad().then(R).catch(e=>{MK={posts:[],rp:[],err:e.message};R()});return `<div class='card'>লোড হচ্ছে…</div>`}
+  const P=MK.posts,cnt=s=>P.filter(p=>p.status===s).length;
+  const tabs=[['p','অপেক্ষায়',cnt('pending')],['a','চালু',cnt('approved')],['s','বিক্রি হয়েছে',cnt('sold')],['r','রিপোর্ট',MK.rp.length],['c','সেটিং & হিসাব','']];
+  let body='';
+  const list=f=>{const a=P.filter(f);return a.length?a.map(p=>mkRow(p)).join(''):`<p class='mut'>কিছু নেই।</p>`};
+  if(MKT==='p')body=`<h2>অনুমোদনের অপেক্ষায়</h2>${list(p=>p.status==='pending')}`;
+  if(MKT==='a')body=`<h2>চালু পোস্ট</h2>${list(p=>p.status==='approved'||p.status==='hidden')}`;
+  if(MKT==='s')body=`<h2>বিক্রি হয়েছে</h2>${list(p=>p.status==='sold')}`;
+  if(MKT==='r')body=`<h2>রিপোর্ট</h2>${MK.rp.length?MK.rp.map(r=>`<div style='padding:8px 0;border-top:1px solid #8883'><b>${esc(r.pt||'')}</b><div>${esc(r.why)}</div><div class='mut'>${dhk(r.t)}</div><div style='display:flex;gap:6px;margin-top:4px'><button class='g' onclick="mkSet('${esc(r.pid)}','hidden')">🙈 পোস্ট লুকান</button><button class='g' onclick="mkRpDel('${r.id}')">✔ দেখেছি</button></div></div>`).join(''):`<p class='mut'>কোনো রিপোর্ট নেই।</p>`}`;
+  if(MKT==='c'){
+    const fees=P.filter(p=>p.fee&&p.status!=='rejected'),feeSum=fees.reduce((a,p)=>a+p.fee,0);
+    const sold=P.filter(p=>p.status==='sold'&&p.sp),soldSum=sold.reduce((a,p)=>a+p.sp,0),com=Math.round(soldSum*Number(MKC.pct||0)/100);
+    body=`<h2>হিসাব</h2><div class='grid'><div class='card'><div class='mut'>পোস্ট ফি (ঘোষিত)</div><b style='font-size:20px'>${fm(feeSum)}</b><div class='mut'>${mkBn(fees.length)}টি পোস্ট</div></div>
+    <div class='card'><div class='mut'>বিক্রয়মূল্য (বিক্রেতার দেওয়া)</div><b style='font-size:20px'>${fm(soldSum)}</b></div>
+    <div class='card'><div class='mut'>আনুমানিক কমিশন (${mkBn(MKC.pct||0)}%)</div><b style='font-size:20px'>${fm(com)}</b><div class='mut'>বিক্রেতা নিজে যা বলেছে তার ভিত্তিতে, আদায় আপনাকে নিজে করতে হবে।</div></div></div>
+    <h2 style='margin-top:14px'>সেটিং</h2><div class='f'>
+    <div><label><input type='checkbox' id='mk_on' ${MKC.on?'checked':''} style='width:auto'> নতুন পোস্ট নেওয়া চালু</label></div>
+    <div><label>প্রতিজন বিক্রেতার ফ্রি পোস্ট কয়টা</label><input id='mk_free' type='number' min='0' value='${MKC.free}'></div>
+    <div><label>ফ্রির পরের প্রতি পোস্টের ফি (৳) — ০ হলে ফি নেই</label><input id='mk_fee' type='number' min='0' value='${MKC.fee}'></div>
+    <div><label>বিক্রি হলে কমিশন % (শুধু নিয়ম হিসেবে দেখানো হয়)</label><input id='mk_pct' type='number' min='0' max='50' step='0.5' value='${MKC.pct}'></div>
+    <div><label>আপনার bKash নম্বর (ফি এখানে আসবে)</label><input id='mk_bk' value='${esc(MKC.bk||'')}' placeholder='01XXXXXXXXX'></div>
+    <div><label>বিক্রেতাদের জন্য অতিরিক্ত নিয়ম/নোট (ইচ্ছা হলে)</label><input id='mk_note' value='${esc(MKC.note||'')}'></div>
+    <button class='b' onclick='mkCfg()'>সেভ করুন</button></div>
+    <p class='mut'>মার্কেটের লিংক: <b>${esc(location.origin+location.pathname.replace(/[^\/]*$/,'')+'market/')}</b></p>`;
+  }
+  return `<div class='card hd'><h2 style='margin:0'>🛒 মার্কেটপ্লেস</h2><div class='mut'>বিক্রেতারা যা পোস্ট করে এখানে আসে। আপনি অনুমোদন দিলে তবেই পাবলিক মার্কেটে দেখা যায়।</div>
+  ${MK.err?`<div class='mut' style='color:#e11d48'>ডেটা আনতে সমস্যা: ${esc(MK.err)} — Firebase Rules বসানো হয়েছে কিনা দেখুন।</div>`:''}
+  <div style='display:flex;gap:6px;flex-wrap:wrap;margin-top:10px'>${tabs.map(t=>`<button class='${MKT===t[0]?'b':'g'}' onclick="MKT='${t[0]}';R()">${t[1]}${t[2]!==''?' ('+mkBn(t[2])+')':''}</button>`).join('')}<button class='g' onclick="MK=null;R()">↻</button></div></div><div class='card'>${body}</div>`;
+};
+async function mkSet(id,st){try{const u={status:st};if(st==='approved')u.at=Date.now();await DB.collection('mp_posts').doc(id).update(u);const p=MK.posts.find(x=>x.id===id);if(p)Object.assign(p,u);R()}catch(e){alert('হয়নি: '+e.message)}}
+async function mkRej(id){const w=prompt('বাতিলের কারণ (বিক্রেতা দেখতে পাবে):','ছবি/তথ্য পরিষ্কার নয়');if(w===null)return;try{await DB.collection('mp_posts').doc(id).update({status:'rejected',why:w});const p=MK.posts.find(x=>x.id===id);if(p){p.status='rejected';p.why=w}R()}catch(e){alert('হয়নি: '+e.message)}}
+async function mkDel(id){if(!confirm('পোস্টটি চিরতরে মুছবেন?'))return;try{await DB.collection('mp_posts').doc(id).delete();try{await DB.collection('mp_img').doc(id).delete()}catch(e){}MK.posts=MK.posts.filter(x=>x.id!==id);R()}catch(e){alert('হয়নি: '+e.message)}}
+async function mkRpDel(id){try{await DB.collection('mp_reports').doc(id).delete();MK.rp=MK.rp.filter(x=>x.id!==id);R()}catch(e){alert(e.message)}}
+async function mkImgs(id){try{const d=await DB.collection('mp_img').doc(id).get();const a=(d.exists&&d.data().imgs)||[];shw('m dk',`<h2>ছবি</h2>${a.map(s=>`<img src="${s}" style='width:100%;border-radius:10px;margin-bottom:8px'>`).join('')||'<p class="mut">ছবি নেই</p>'}<button class='g' onclick='cm()'>বন্ধ</button>`)}catch(e){alert(e.message)}}
+async function mkCfg(){
+  const g=i=>document.getElementById(i);
+  const c={on:g('mk_on').checked?1:0,free:Math.max(0,Math.round(Number(g('mk_free').value)||0)),fee:Math.max(0,Math.round(Number(g('mk_fee').value)||0)),pct:Math.max(0,Math.min(50,Number(g('mk_pct').value)||0)),bk:g('mk_bk').value.trim(),note:g('mk_note').value.trim().slice(0,200)};
+  if(c.fee>0&&!/^01\d{9}$/.test(c.bk)){alert('ফি নিতে চাইলে সঠিক bKash নম্বর (১১ সংখ্যা) দিন');return}
+  try{await DB.collection('mp_cfg').doc('main').set(c);MKC=c;alert('সেভ হয়েছে ✅');R()}catch(e){alert('সেভ হয়নি: '+e.message)}
+}
 /* ---- একাধিক ভালো মানের ছবি (সর্বোচ্চ ৩টা) ---- */
 let PG=[],PGd=false;
 const pgLoad=f=>new Promise((res,rej)=>{const r=new FileReader();r.onload=()=>{const im=new Image();im.onload=()=>res(im);im.onerror=rej;im.src=r.result};r.onerror=rej;r.readAsDataURL(f)});

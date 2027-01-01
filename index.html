@@ -1770,8 +1770,8 @@ V.bnr=()=>{
   if(!DB)return `<div class='card'><h2>🖼 Website Banner</h2><p class='mut'>এই পেজ চালাতে অনলাইন (Firebase) সংযোগ লাগবে।</p></div>`;
   if(!BNS){bnLoad().then(R);return `<div class='card'>লোড হচ্ছে…</div>`}
   return `<div class='card hd'><h2 style='margin:0'>🖼 Website Banner</h2><div class='mut'>ওয়েবসাইটের ওপরের স্লাইডারের ব্যানার এখান থেকে যোগ, বদল বা বন্ধ করুন। (সর্বোচ্চ ৮টা)</div>
-  <div style='margin-top:10px'>${BNS.length<8?`<button class='b' onclick='bnForm()'>＋ নতুন ব্যানার</button>`:`<span class='mut'>৮টা হয়ে গেছে, আগে একটা মুছুন।</span>`}</div></div>
-  <div class='card'><h2>আপনার ব্যানার</h2>${BNS.length?BNS.map((b,i)=>`<div style='display:flex;gap:10px;align-items:center;flex-wrap:wrap;padding:8px 0;border-top:1px solid #8883'>${bnPrev(b)}<div style='flex:1;min-width:140px'><b>${esc(b.t||'(ছবি ব্যানার)')}</b><div class='mut'>${esc(b.s||'')}</div><div>${b.on?'🟢 চালু':'⚪ বন্ধ'}</div></div>
+  <div style='margin-top:10px'>${BNS.filter(b=>b.st!=='draft').length<8?`<button class='b' onclick='bnForm()'>＋ নতুন ব্যানার</button>`:`<span class='mut'>৮টা হয়ে গেছে, আগে একটা মুছুন।</span>`}</div></div>
+  <div class='card'><h2>আপনার ব্যানার</h2>${BNS.filter(b=>b.st!=='draft').length?BNS.filter(b=>b.st!=='draft').map((b,i)=>`<div style='display:flex;gap:10px;align-items:center;flex-wrap:wrap;padding:8px 0;border-top:1px solid #8883'>${bnPrev(b)}<div style='flex:1;min-width:140px'><b>${esc(b.t||'(ছবি ব্যানার)')}</b><div class='mut'>${esc(b.s||'')}</div><div>${b.on?'🟢 চালু':'⚪ বন্ধ'}</div></div>
    <div style='display:flex;gap:6px;flex-wrap:wrap'><button class='g' onclick="bnMove('${b.id}',-1)" ${i?'':'disabled'}>⬆</button><button class='g' onclick="bnMove('${b.id}',1)" ${i<BNS.length-1?'':'disabled'}>⬇</button><button class='g' onclick="bnTog('${b.id}')">${b.on?'বন্ধ করুন':'চালু করুন'}</button><button class='g' onclick="bnForm('${b.id}')">✏️ বদলান</button><button class='g' onclick="bnDel('${b.id}')">🗑</button></div></div>`).join(''):`<p class='mut'>এখনও নিজের কোনো ব্যানার নেই। ওয়েবসাইটে আগের ডিফল্ট ব্যানার দেখাচ্ছে।</p>`}</div>
   <div class='card'><h2>স্লাইডারের সেটিং</h2><div class='f'><div><label>কত সেকেন্ড পরপর বদলাবে (০ = নিজে নিজে বদলাবে না)</label><input id='bnsec' type='number' min='0' max='30' value='${BNC.sec}'></div>
   <div><label><input type='checkbox' id='bndef' ${BNC.defs!==false?'checked':''} style='width:auto'> আগের ৩টা ডিফল্ট ব্যানারও দেখান</label></div><button class='b' onclick='bnCfg()'>সেভ করুন</button></div></div>`};
@@ -1791,9 +1791,67 @@ async function bnSave(e,id){e.preventDefault();const g=k=>$('#bn_'+k).value.trim
   if(d.im.length>800000)return alert('ছবিটা বেশি বড়। ছোট ছবি দিন।');
   try{if(id)Object.assign(BNS.find(x=>x.id===id),d);else BNS.push(Object.assign({id:uid(),on:1},d));await bnPut();cm();R()}catch(er){alert('সেভ হয়নি: '+(er.message||er))}}
 async function bnTog(id){const b=BNS.find(x=>x.id===id);b.on=b.on?0:1;try{await bnPut();R()}catch(er){alert('সেভ হয়নি: '+(er.message||er))}}
-async function bnMove(id,dir){const i=BNS.findIndex(x=>x.id===id),j=i+dir;if(j<0||j>=BNS.length)return;[BNS[i],BNS[j]]=[BNS[j],BNS[i]];try{await bnPut();R()}catch(er){alert('সেভ হয়নি: '+(er.message||er))}}
+async function bnMove(id,dir){const i=BNS.findIndex(x=>x.id===id),j=i+dir;if(j<0||j>=BNS.length||BNS[j].st==='draft')return;[BNS[i],BNS[j]]=[BNS[j],BNS[i]];try{await bnPut();R()}catch(er){alert('সেভ হয়নি: '+(er.message||er))}}
 async function bnDel(id){if(!confirm('এই ব্যানার মুছবেন?'))return;BNS=BNS.filter(x=>x.id!==id);try{await DB.collection('catalog').doc('_bn_'+id).delete();await bnPut();R()}catch(er){alert('মোছা যায়নি: '+(er.message||er))}}
 async function bnCfg(){BNC.sec=Math.max(0,Math.min(30,Math.floor(num($('#bnsec').value))||0));BNC.defs=$('#bndef').checked;try{await bnPut();alert('✅ সেভ হয়েছে');R()}catch(er){alert('সেভ হয়নি: '+(er.message||er))}}
+/* ---- অটো ব্যানার (ড্রাফট → অ্যাপ্রুভ) ---- */
+const bnd=n=>String(n).replace(/\d/g,d=>'০১২৩৪৫৬৭৮৯'[d]),ymdD=d=>d.getFullYear()+'-'+String(d.getMonth()+1).padStart(2,'0')+'-'+String(d.getDate()).padStart(2,'0'),addD=(d,n)=>{const x=new Date(d.getFullYear(),d.getMonth(),d.getDate()+n);return x};
+function hijriDate(hm,hd,gy){try{const f=new Intl.DateTimeFormat('en-u-ca-islamic-umalqura',{day:'numeric',month:'numeric',year:'numeric'});
+  for(let d=new Date(gy,0,1);d.getFullYear()===gy;d=addD(d,1)){const p={};f.formatToParts(d).forEach(x=>p[x.type]=x.value);if(+p.month===hm&&+p.day===hd)return addD(d,1)}}catch(e){}return null}
+function bnOccs(now){const out=[],y=now.getFullYear();
+  for(const gy of [y,y+1]){const F=(id,m,d,t,s,c,lead,after)=>out.push({id,key:'o-'+id+'-'+gy,date:new Date(gy,m-1,d),t,s,c,lead,after});
+    F('ye',12,31,'বছরের শেষ দিন — ধন্যবাদ!','আপনার ভরসায় আমরা এগিয়েছি। নতুন বছরেও পাশে থাকব','navy',2,0);
+    F('ny',1,1,'শুভ নববর্ষ '+bnd(gy),'সুপার কম্পিউটার শপের পক্ষ থেকে নতুন বছরের শুভেচ্ছা','gold',3,1);
+    F('lang',2,21,'শহীদ দিবস ও আন্তর্জাতিক মাতৃভাষা দিবস','ভাষা শহীদদের প্রতি গভীর শ্রদ্ধা','teal',1,0);
+    F('ind',3,26,'মহান স্বাধীনতা দিবস','স্বাধীনতার শুভেচ্ছা — সুপার কম্পিউটার শপ','green',2,0);
+    F('pb',4,14,'শুভ নববর্ষ '+bnd(gy-593),'পহেলা বৈশাখের শুভেচ্ছা — সুপার কম্পিউটার শপ','red',3,0);
+    F('vij',12,16,'মহান বিজয় দিবস','বিজয়ের শুভেচ্ছা — সুপার কম্পিউটার শপ','red',2,0);
+    const H=(id,hm,hd,t,s,c,lead,after)=>{const d=hijriDate(hm,hd,gy);if(d)out.push({id,key:'o-'+id+'-'+gy,date:d,t,s,c,lead,after})};
+    H('ram',9,1,'রমজান মোবারক','সবাইকে পবিত্র মাহে রমজানের শুভেচ্ছা','teal',3,0);
+    H('fitr',10,1,'ঈদ মোবারক','সুপার কম্পিউটার শপের পক্ষ থেকে ঈদের শুভেচ্ছা','gold',5,3);
+    H('adha',12,10,'ঈদুল আযহা মোবারক','সুপার কম্পিউটার শপের পক্ষ থেকে ঈদের শুভেচ্ছা','gold',5,3)}
+  return out}
+function bnStock(){return S.p.filter(p=>p.qty>0&&p.price>0&&p.pub)}
+function bnTpl(n){const L=bnStock(),lap=L.filter(p=>ptype(p)==='ল্যাপটপ'),pk=(a,i)=>a.length?a[i%a.length]:null,T=[];
+  const nm=p=>String(p.name||'').trim(),sp=p=>[p.cpu,p.ram,p.ssd||p.hdd].filter(Boolean).join(' · '),cols=['navy','gold','teal','green'];
+  const byNew=[...lap].sort((a,b)=>String(b.date||'').localeCompare(String(a.date||''))),byPrice=[...lap].sort((a,b)=>a.price-b.price);
+  let p=pk(byNew.slice(0,6),n);if(p)T.push({tg:'নতুন এসেছে',t:nm(p),s:(sp(p)?sp(p)+' — ':'')+'মাত্র '+fm(p.price),bt:'দেখুন',pid:p.id});
+  p=pk(byPrice.slice(0,6),n);if(p)T.push({tg:'সাশ্রয়ী দামে',t:'মাত্র '+fm(p.price)+'-এ ল্যাপটপ',s:nm(p),bt:'দেখুন',pid:p.id});
+  const fam=['i5','i7','i3'][n%3],fp=byPrice.filter(x=>new RegExp('\\b'+fam+'\\b','i').test(String(x.cpu||x.name)));
+  if(fp.length)T.push({tg:fam.toUpperCase()+' ল্যাপটপ',t:fam.toUpperCase()+' ল্যাপটপ '+fm(fp[0].price)+' থেকে',s:'স্টকে আছে '+bnd(fp.length)+'টি',bt:'দেখুন',pid:fp[0].id});
+  const br={};lap.forEach(x=>{const b=String(x.brand||'').trim();if(b)(br[b]=br[b]||[]).push(x)});const bl=Object.keys(br).sort((a,b)=>br[b].length-br[a].length);
+  if(bl.length){const b=pk(bl,n);T.push({tg:'ব্র্যান্ড স্পটলাইট',t:b+' ল্যাপটপ',s:'স্টকে '+bnd(br[b].length)+'টি — ১ বছর সার্ভিসিং ওয়ারেন্টি',bt:'দেখুন',pid:br[b][0].id})}
+  const ac=L.filter(x=>ptype(x)!=='ল্যাপটপ');if(ac.length){const a=pk(ac,n);T.push({tg:ptype(a),t:nm(a),s:'মাত্র '+fm(a.price),bt:'দেখুন',pid:a.id})}
+  T.push({tg:'নিশ্চিন্তে কিনুন',t:'১ বছর সার্ভিসিং ওয়ারেন্টি',s:'যাচাই করা ল্যাপটপ — সুপার কম্পিউটার শপ, বগুড়া',bt:'এখনই দেখুন'});
+  return T.map((t,i)=>Object.assign({bl:'#stock',c:cols[(i+n)%4]},t))}
+async function bnAuto(){if(!DB||ROLE!=='owner'||!BNS)return;
+  const now=new Date(),td=ymdD(now),gen=String(BNC.gen||'').split(',').filter(Boolean);let ch=false;
+  // পুরনো ড্রাফট / মেয়াদ শেষ ব্যানার সাফ
+  for(const b of [...BNS]){if(b.exp&&td>b.exp){BNS=BNS.filter(x=>x.id!==b.id);try{await DB.collection('catalog').doc('_bn_'+b.id).delete()}catch(e){}ch=true}}
+  const drafts=()=>BNS.filter(b=>b.st==='draft');
+  // বিশেষ দিন
+  for(const o of bnOccs(now)){const from=addD(o.date,-o.lead),to=addD(o.date,o.after);
+    if(td>=ymdD(from)&&td<=ymdD(to)&&!gen.includes(o.key)&&drafts().length<6){
+      BNS.push({id:uid(),on:0,st:'draft',auto:'occ',occ:o.id,key:o.key,tg:'বিশেষ দিন',t:o.t,s:o.s,bt:'',bl:'#stock',c:o.c,exp:ymdD(to),note:ymdD(o.date)+(['ram','fitr','adha'].includes(o.id)?' (আনুমানিক, চাঁদ দেখার পর বদলাতে পারে)':'')});gen.push(o.key);ch=true}}
+  // প্রতি ৩ দিনের ব্যাচ
+  const n=Math.floor(Date.UTC(now.getFullYear(),now.getMonth(),now.getDate())/864e5/3),bk='b'+n;
+  if(!gen.includes(bk)&&bnStock().length){
+    BNS=BNS.filter(b=>!(b.st==='draft'&&b.auto==='rot'));
+    bnTpl(n).slice(0,3).forEach(t=>BNS.push(Object.assign({id:uid(),on:0,st:'draft',auto:'rot',batch:n,key:bk},t)));gen.push(bk);ch=true}
+  if(ch){BNC.gen=gen.slice(-40).join(',');try{await bnPut()}catch(e){console.warn(e)}}}
+function bnApprove(id){const b=BNS.find(x=>x.id===id);if(!b)return;
+  if(BNS.filter(x=>x.st!=='draft').length>=8)return alert('লাইভ ব্যানার ৮টা হয়ে গেছে, আগে একটা মুছুন।');
+  b.on=1;b.st='live';
+  if(b.auto==='rot'){const old=BNS.filter(x=>x.auto==='rot'&&x.st!=='draft'&&x.batch!==b.batch&&x.id!==id);old.forEach(x=>DB.collection('catalog').doc('_bn_'+x.id).delete().catch(()=>{}));BNS=BNS.filter(x=>!old.includes(x))}
+  bnPut().then(()=>{alert('✅ অ্যাপ্রুভ হয়েছে, ওয়েবসাইটে চলে গেছে।');R()}).catch(er=>alert('সেভ হয়নি: '+(er.message||er)))}
+function bnReject(id){if(!confirm('এই ব্যানার বাদ দেবেন?'))return;BNS=BNS.filter(x=>x.id!==id);DB.collection('catalog').doc('_bn_'+id).delete().then(()=>bnPut()).then(R).catch(er=>alert('সেভ হয়নি: '+(er.message||er)))}
+function bnDraftCard(){if(!BNS)return '';const d=BNS.filter(b=>b.st==='draft');if(!d.length)return '';
+  return `<div class='card' style='border:2px solid #d4a017'><h2>🖼 ${bnd(d.length)}টি নতুন ব্যানার অ্যাপ্রুভের অপেক্ষায়</h2><p class='mut'>অ্যাপ্রুভ না করলে ওয়েবসাইটে যাবে না।</p><button class='b' onclick="go('bnr')">দেখুন ও অ্যাপ্রুভ করুন</button></div>`}
+{const d0=V.dash;V.dash=()=>{let h=d0();if(DB&&ROLE==='owner'&&!window.__bnb){window.__bnb=1;bnLoad().then(bnAuto).then(()=>{if(tab==='dash')R()}).catch(()=>{})}
+  const c=bnDraftCard();return c?h.replace("<div class='grid'>",c+"<div class='grid'>"):h}}
+{const b0=V.bnr;V.bnr=()=>{let h=b0();if(!BNS)return h;const d=BNS.filter(b=>b.st==='draft');
+  const card=d.length?`<div class='card' style='border:2px solid #d4a017'><h2>✨ অ্যাপ্রুভের অপেক্ষায় (${bnd(d.length)}টি)</h2><p class='mut'>সফটওয়্যার আপনার স্টক দেখে এগুলো বানিয়েছে। অ্যাপ্রুভ করলেই ওয়েবসাইটে যাবে।</p>${d.map(b=>`<div style='display:flex;gap:10px;align-items:center;flex-wrap:wrap;padding:8px 0;border-top:1px solid #8883'>${bnPrev(b)}<div style='flex:1;min-width:150px'>${b.tg?`<small class='mut'>${esc(b.tg)}${b.auto==='occ'?' · '+esc(b.note||''):''}</small><br>`:''}<b>${esc(b.t)}</b><div class='mut'>${esc(b.s||'')}</div></div><div style='display:flex;gap:6px;flex-wrap:wrap'><button class='b' onclick="bnApprove('${b.id}')">✅ অ্যাপ্রুভ</button><button class='g' onclick="bnForm('${b.id}')">✏️</button><button class='g' onclick="bnReject('${b.id}')">✖ বাদ</button></div></div>`).join('')}</div>`:`<div class='card'><p class='mut'>✨ এখন অ্যাপ্রুভের অপেক্ষায় কোনো অটো ব্যানার নেই। প্রতি ৩ দিনে আর বিশেষ দিনের আগে নতুন ব্যানার নিজে তৈরি হবে।</p></div>`;
+  return h.replace("<div class='card'><h2>আপনার ব্যানার</h2>",card+"<div class='card'><h2>আপনার ব্যানার (চালু)</h2>")}}
 /* ---- একাধিক ভালো মানের ছবি (সর্বোচ্চ ৩টা) ---- */
 let PG=[],PGd=false;
 const pgLoad=f=>new Promise((res,rej)=>{const r=new FileReader();r.onload=()=>{const im=new Image();im.onload=()=>res(im);im.onerror=rej;im.src=r.result};r.onerror=rej;r.readAsDataURL(f)});

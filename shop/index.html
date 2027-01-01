@@ -28,7 +28,7 @@
 html{scroll-behavior:smooth}
 body{margin:0;background:var(--bg);color:var(--ink);font:16px/1.65 'Hind Siliguri','Noto Sans Bengali',system-ui,sans-serif}
 a{color:inherit}
-.wrap{max-width:980px;margin:0 auto;padding:0 16px}
+.wrap{max-width:1320px;margin:0 auto;padding:0 16px}
 header.hero{background:radial-gradient(1200px 500px at 80% -10%,#1b3a73 0,transparent 60%),var(--navy);color:#fff;padding:44px 0 56px;text-align:center}
 .hero img{width:112px;height:112px;border-radius:50%;box-shadow:0 0 0 3px var(--gold),0 10px 30px rgba(0,0,0,.45)}
 .hero h1{margin:18px 0 4px;font-size:clamp(26px,5vw,40px);letter-spacing:.5px;line-height:1.2}
@@ -63,7 +63,7 @@ svg{width:22px;height:22px;flex:none}
 .chips{display:flex;gap:8px;overflow-x:auto;padding:2px 0 12px;scrollbar-width:thin}
 .chip{flex:none;border:1px solid var(--line);background:var(--card);color:var(--ink);border-radius:999px;padding:7px 16px;font:inherit;cursor:pointer;min-height:40px}
 .chip[aria-pressed=true]{background:var(--navy);color:#fff;border-color:var(--navy)}
-.pg{display:grid;gap:10px;grid-template-columns:repeat(auto-fill,minmax(150px,1fr))}@media(min-width:700px){.pg{gap:14px;grid-template-columns:repeat(auto-fill,minmax(210px,1fr))}}@media(max-width:520px){.pcard h3{font-size:14.5px}.pcard .pr b{font-size:18px}.pcard .bd{padding:10px}.b1,.b2{font-size:14px;padding:9px 6px}}
+.pg{display:grid;gap:10px;grid-template-columns:repeat(auto-fill,minmax(150px,1fr))}@media(min-width:700px){.pg{gap:14px;grid-template-columns:repeat(auto-fill,minmax(230px,1fr))}}@media(max-width:520px){.pcard h3{font-size:14.5px}.pcard .pr b{font-size:18px}.pcard .bd{padding:10px}.b1,.b2{font-size:14px;padding:9px 6px}}
 .pcard{background:var(--card);border:1px solid var(--line);border-radius:14px;overflow:hidden;display:flex;flex-direction:column;position:relative}
 .pcard .im{aspect-ratio:4/3;background:rgba(127,127,127,.08);display:grid;place-items:center;cursor:pointer;border:0;padding:0;width:100%;font-size:44px;color:var(--mut)}
 .pcard .im img{width:100%;height:100%;object-fit:contain}
@@ -218,7 +218,7 @@ header.hero{padding:16px 0 18px}.hero img{display:none}.hero h1,.hero p{position
 .pcard{border-radius:18px!important;box-shadow:0 8px 24px rgba(10,20,40,.10);transition:transform .25s,box-shadow .25s}
 .pcard:hover{transform:translateY(-4px);box-shadow:0 14px 34px rgba(10,20,40,.18)}
 #bnav{display:none}
-@media(max-width:700px),(hover:none) and (pointer:coarse){
+@media all{
  #bnav{display:flex;position:fixed;left:0;right:0;bottom:0;z-index:70;justify-content:space-around;padding:6px 6px calc(6px + env(safe-area-inset-bottom));background:linear-gradient(180deg,#14284f,#0b1730);border-top:2px solid var(--gold);border-radius:18px 18px 0 0;box-shadow:0 -8px 24px rgba(0,0,0,.3)}
  #bnav button,#bnav a{flex:1;background:none;border:0;color:#cfd9f2;font-family:inherit;font-weight:600;font-size:11.5px;line-height:1.2;display:flex;flex-direction:column;justify-content:flex-start;align-items:center;gap:3px;text-decoration:none;padding:4px 0;position:relative;cursor:pointer}
  #bnav .ic{font-size:21px;line-height:1;height:24px;display:block}
@@ -258,12 +258,19 @@ header.hero{padding:16px 0 18px}.hero img{display:none}.hero h1,.hero p{position
 #tb a:active,#tb a:hover{background:rgba(240,193,75,.18)!important}
 #tb a svg{width:21px;height:21px}
 .tile .ph svg{width:44px;height:44px;color:#b8860b}
-@media(max-width:700px),(hover:none) and (pointer:coarse){
+@media all{
  #bnav .ic{height:26px;display:grid;place-items:center}
  #bnav .ic svg{width:24px;height:24px}
  #bnav a,#bnav button{color:#a9b8d6}
  #bnav a:active,#bnav button:active,#bnav .on{color:#f0c14b}
  #bnav i{top:-2px}
+}
+@media(min-width:1200px){.pg{grid-template-columns:repeat(5,minmax(0,1fr))}}
+@media(min-width:701px) and (hover:hover){
+ #bnav{left:50%;right:auto;width:min(720px,92vw);transform:translateX(-50%);border-radius:20px 20px 0 0}
+ #bnav button,#bnav a,#bnav a.wa{font-size:12px}
+ #bn .sl{min-height:330px;padding:44px 56px 52px}
+ #bn .vis{max-width:300px}#bn .vis img.lg{max-width:240px}
 }
 </style>
 </head>

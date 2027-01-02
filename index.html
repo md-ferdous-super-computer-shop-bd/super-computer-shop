@@ -255,7 +255,7 @@ async function init(){
     applyRole(u);R();
     await load(true);
     {const L=S.lg.filter(l=>l.u===window.ME&&l.a==='লগইন').sort((x,y)=>y.t-x.t)[0];if(!L||Date.now()-L.t>1800000){logA('লগইন','');save()}}
-    if(!started){started=true;document.addEventListener('visibilitychange',()=>{if(!document.hidden&&DB&&!busy&&!document.querySelector('input:focus'))load(false)})}
+    if(!started){started=true;document.addEventListener('visibilitychange',()=>{if(document.hidden){window.__hid=Date.now();return}if(DB&&!busy&&!document.querySelector('input:focus')&&Date.now()-(window.__hid||0)>90000&&Date.now()-(window.__lld||0)>60000){window.__lld=Date.now();load(false)}})}
   });
 }
 const $=s=>document.querySelector(s);
@@ -1842,6 +1842,7 @@ async function bnAuto(){if(!DB||ROLE!=='owner'||!BNS)return;
 function bnApprove(id){const b=BNS.find(x=>x.id===id);if(!b)return;
   if(BNS.filter(x=>x.st!=='draft').length>=8)return alert('লাইভ ব্যানার ৮টা হয়ে গেছে, আগে একটা মুছুন।');
   b.on=1;b.st='live';
+  if(b.auto){b.exp=ymdD(new Date(Date.now()+3*864e5));b.ap=ymdD(new Date())}
   if(b.auto==='rot'){const old=BNS.filter(x=>x.auto==='rot'&&x.st!=='draft'&&x.batch!==b.batch&&x.id!==id);old.forEach(x=>DB.collection('catalog').doc('_bn_'+x.id).delete().catch(()=>{}));BNS=BNS.filter(x=>!old.includes(x))}
   bnPut().then(()=>{alert('✅ অ্যাপ্রুভ হয়েছে, ওয়েবসাইটে চলে গেছে।');R()}).catch(er=>alert('সেভ হয়নি: '+(er.message||er)))}
 function bnReject(id){if(!confirm('এই ব্যানার বাদ দেবেন?'))return;BNS=BNS.filter(x=>x.id!==id);DB.collection('catalog').doc('_bn_'+id).delete().then(()=>bnPut()).then(R).catch(er=>alert('সেভ হয়নি: '+(er.message||er)))}

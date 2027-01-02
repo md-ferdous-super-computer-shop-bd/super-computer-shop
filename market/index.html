@@ -4,7 +4,7 @@
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover">
 <title>সুপার মার্কেট — কম্পিউটার ও অ্যাক্সেসরি কেনাবেচা, বগুড়া</title>
-<meta name="description" content="ল্যাপটপ, RAM, SSD, মনিটর ও কম্পিউটার অ্যাক্সেসরি কেনাবেচার মার্কেটপ্লেস — সুপার কম্পিউটার শপ, বগুড়া">
+<meta name="description" content="ল্যাপটপ, RAM, SSD, মনিটর ও কম্পিউটার অ্যাক্সেসরি কেনাবেচার মার্কেটপ্লেস — সারা বাংলাদেশ, সুপার কম্পিউটার শপ">
 <link rel="icon" href="../icons/favicon-32.png">
 <link rel="preconnect" href="https://fonts.googleapis.com">
 <link href="https://fonts.googleapis.com/css2?family=Hind+Siliguri:wght@400;500;600;700&display=swap" rel="stylesheet">
@@ -35,6 +35,13 @@ a{color:inherit}
 .card .bd{padding:10px 11px 12px}.card h3{margin:0 0 4px;font-size:15px;line-height:1.3;display:-webkit-box;-webkit-line-clamp:2;-webkit-box-orient:vertical;overflow:hidden}
 .card .pr{font-weight:700;color:var(--gd);font-size:18px}.card .mt{color:var(--mut);font-size:12.5px;margin-top:3px}
 .tag{position:absolute;left:8px;top:8px;background:rgba(11,23,48,.85);color:var(--gold2);font-size:11.5px;font-weight:600;padding:3px 9px;border-radius:10px}
+.tiles{display:flex;gap:10px;overflow-x:auto;padding:2px 0 10px;scrollbar-width:none}.tiles::-webkit-scrollbar{display:none}
+.tile{flex:none;width:92px;padding:10px 4px 8px;border-radius:16px;border:1.5px solid var(--line);background:#fff;text-align:center;cursor:pointer;font-weight:600;font-size:12.5px;line-height:1.25;color:var(--ink)}
+.tile i{display:block;font-style:normal;font-size:30px;margin-bottom:4px}.tile.on{border-color:var(--gold);background:#fff6dc;box-shadow:0 3px 10px rgba(212,160,23,.3)}
+.fl{display:flex;gap:8px;overflow-x:auto;margin-bottom:10px;scrollbar-width:none}.fl::-webkit-scrollbar{display:none}
+.fl select,.fl button{flex:none;padding:10px 12px;border:1.5px solid var(--line);border-radius:12px;background:#fff;font-weight:600;color:var(--ink)}
+.fl .on{background:#e4f7ec;border-color:#7ac79a}
+.hb{position:absolute;right:8px;top:8px;width:34px;height:34px;border-radius:50%;border:0;background:rgba(255,255,255,.92);display:grid;place-items:center;cursor:pointer;box-shadow:0 2px 8px #0003;font-size:18px;line-height:1}
 .empty{text-align:center;color:var(--mut);padding:40px 10px}
 #nav{position:fixed;left:0;right:0;bottom:0;z-index:60;background:#fff;border-top:1.5px solid #e6cf8a;box-shadow:0 -6px 22px rgba(11,23,48,.12);border-radius:22px 22px 0 0;display:flex;justify-content:space-around;padding:8px 8px calc(8px + env(safe-area-inset-bottom))}
 #nav button,#nav a{flex:1;background:none;border:0;display:flex;flex-direction:column;align-items:center;gap:3px;font-weight:600;font-size:12.5px;color:#33425f;text-decoration:none;cursor:pointer}
@@ -67,27 +74,29 @@ label{display:block;font-weight:600;margin:10px 0 4px;font-size:14px}
 <div id="top">
   <a class="ib" href="../" aria-label="দোকানে ফিরুন"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M15 18l-6-6 6-6"/></svg></a>
   <img src="../icons/icon-192.png" alt="">
-  <div class="t"><b>সুপার মার্কেট</b><small>কম্পিউটার ও অ্যাক্সেসরি কেনাবেচা • বগুড়া</small></div>
+  <div class="t"><b>সুপার মার্কেট</b><small>কম্পিউটার ও অ্যাক্সেসরি কেনাবেচা • সারা বাংলাদেশ</small></div>
   <a class="ib" href="#" id="bAcc" aria-label="আমার অ্যাকাউন্ট"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><circle cx="12" cy="8" r="4"/><path d="M4 21c1-4 4.5-6 8-6s7 2 8 6"/></svg></a>
 </div>
 
 <div class="wrap">
   <div class="search"><input id="q" type="search" placeholder="🔍 ল্যাপটপ, RAM, SSD, মনিটর খুঁজুন…"></div>
-  <div class="chips" id="cats"></div>
-  <div class="bar2">
+  <div class="tiles" id="cats"></div>
+  <div class="fl">
+    <select id="fa"><option value="">📍 সব জেলা</option></select>
+    <button id="fp">💰 দাম</button>
     <select id="fc"><option value="">সব অবস্থা</option><option>নতুন</option><option>ব্যবহৃত</option></select>
     <select id="fs"><option value="n">নতুন আগে</option><option value="l">দাম কম আগে</option><option value="h">দাম বেশি আগে</option></select>
-    <select id="fa"><option value="">সব এলাকা</option></select>
   </div>
   <div id="list" class="grid"></div>
   <div id="empty" class="empty" style="display:none"></div>
-  <p class="note" style="text-align:center;margin-top:22px">সুপার কম্পিউটার শপ শুধু প্ল্যাটফর্ম দেয়। কেনাবেচার দায়িত্ব ক্রেতা ও বিক্রেতার। দেখে-বুঝে কিনুন, অগ্রিম টাকা পাঠাবেন না।</p>
+  <p class="note" style="text-align:center;margin-top:22px">সুপার কম্পিউটার শপ শুধু প্ল্যাটফর্ম দেয়। কেনাবেচার দায়িত্ব ক্রেতা ও বিক্রেতার। দেখে-বুঝে কিনুন, অগ্রিম টাকা পাঠাবেন না। <a href="privacy.html">গোপনীয়তা নীতি ও শর্ত</a></p>
 </div>
 
 <div id="nav">
   <button id="nHome"><span class="ic"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><path d="M3 11l9-8 9 8v9a1 1 0 0 1-1 1h-5v-6H9v6H4a1 1 0 0 1-1-1z"/></svg></span>হোম</button>
+  <button id="nSaved"><span class="ic"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><path d="M6 3h12v18l-6-4-6 4z"/></svg></span>সেভ করা</button>
   <button class="sell" id="nSell"><span class="ic"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round"><path d="M12 5v14M5 12h14"/></svg></span>বিক্রি করুন</button>
-  <button id="nMine"><span class="ic"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><path d="M4 6h16M4 12h16M4 18h10"/></svg></span>আমার পোস্ট</button>
+  <button id="nMine"><span class="ic"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><circle cx="12" cy="8" r="4"/><path d="M4 21c1-4 4.5-6 8-6s7 2 8 6"/></svg></span>প্রোফাইল</button>
 </div>
 
 <div class="md" id="mD"><div class="sheet" id="sD"></div></div>
@@ -98,6 +107,9 @@ label{display:block;font-weight:600;margin:10px 0 4px;font-size:14px}
 <script>
 (()=>{
 const FBC={apiKey:"AIzaSyCALif1Eso_UIVDII_hpsBwmyvFC4ALSvM",authDomain:"super-computer-shop.firebaseapp.com",projectId:"super-computer-shop",storageBucket:"super-computer-shop.firebasestorage.app",messagingSenderId:"712090906456",appId:"1:712090906456:web:20a854eca0f5a65fe2ff2d"};
+const DIST=['ঢাকা','গাজীপুর','নারায়ণগঞ্জ','নরসিংদী','মানিকগঞ্জ','মুন্সিগঞ্জ','টাঙ্গাইল','কিশোরগঞ্জ','ফরিদপুর','গোপালগঞ্জ','মাদারীপুর','রাজবাড়ী','শরীয়তপুর','চট্টগ্রাম','কক্সবাজার','কুমিল্লা','ব্রাহ্মণবাড়িয়া','চাঁদপুর','নোয়াখালী','ফেনী','লক্ষ্মীপুর','খাগড়াছড়ি','রাঙ্গামাটি','বান্দরবান','রাজশাহী','বগুড়া','নওগাঁ','নাটোর','চাঁপাইনবাবগঞ্জ','জয়পুরহাট','পাবনা','সিরাজগঞ্জ','খুলনা','যশোর','সাতক্ষীরা','বাগেরহাট','নড়াইল','মাগুরা','ঝিনাইদহ','কুষ্টিয়া','চুয়াডাঙ্গা','মেহেরপুর','বরিশাল','পটুয়াখালী','ভোলা','পিরোজপুর','ঝালকাঠি','বরগুনা','সিলেট','মৌলভীবাজার','হবিগঞ্জ','সুনামগঞ্জ','রংপুর','দিনাজপুর','গাইবান্ধা','কুড়িগ্রাম','লালমনিরহাট','নীলফামারী','পঞ্চগড়','ঠাকুরগাঁও','ময়মনসিংহ','জামালপুর','শেরপুর','নেত্রকোণা'];
+const ICON={'ল্যাপটপ':'💻','RAM':'🧩','SSD/হার্ডডিস্ক':'💽','মনিটর':'🖥️','কিবোর্ড/মাউস':'⌨️','চার্জার/ব্যাটারি':'🔋','ডেস্কটপ/পার্টস':'🗄️','মোবাইল/ট্যাব':'📱','অন্যান্য':'➕','সব':'🏪'};
+let SAVED=[];try{SAVED=JSON.parse(localStorage.getItem('mp_saved')||'[]')}catch(e){}let SHOWSAVED=false,PMIN=0,PMAX=0;
 const CATS=['ল্যাপটপ','RAM','SSD/হার্ডডিস্ক','মনিটর','কিবোর্ড/মাউস','চার্জার/ব্যাটারি','ডেস্কটপ/পার্টস','মোবাইল/ট্যাব','অন্যান্য'];
 const $=s=>document.querySelector(s),esc=t=>String(t==null?'':t).replace(/[&<>"']/g,c=>({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;',"'":'&#39;'}[c]));
 const bn=n=>String(n).replace(/\d/g,d=>'০১২৩৪৫৬৭৮৯'[d]);const fm=n=>'৳'+bn(Number(n||0).toLocaleString('en-IN'));
@@ -111,20 +123,21 @@ function cl(){$('#mD').classList.remove('on')}
 $('#mD').addEventListener('click',e=>{if(e.target.id==='mD')cl()});
 window.mpCl=cl;
 /* ---------- তালিকা ---------- */
-function drawCats(){$('#cats').innerHTML=['সব',...CATS].map(c=>`<button class="chip${(c==='সব'&&!CAT)||c===CAT?' on':''}" data-c="${esc(c)}">${esc(c)}</button>`).join('');
+function drawCats(){$('#cats').innerHTML=['সব',...CATS].map(c=>`<div class="tile${(c==='সব'&&!CAT)||c===CAT?' on':''}" data-c="${esc(c)}"><i>${ICON[c]||'📦'}</i>${esc(c)}</div>`).join('');$('#cats').querySelectorAll('.tile').forEach(b=>b.onclick=()=>{SHOWSAVED=false;CAT=b.dataset.c==='সব'?'':b.dataset.c;drawCats();draw()});return;$('#cats').innerHTML=['সব',...CATS].map(c=>`<button class="chip${(c==='সব'&&!CAT)||c===CAT?' on':''}" data-c="${esc(c)}">${esc(c)}</button>`).join('');
   $('#cats').querySelectorAll('.chip').forEach(b=>b.onclick=()=>{CAT=b.dataset.c==='সব'?'':b.dataset.c;drawCats();draw()})}
 function draw(){
   const q=$('#q').value.trim().toLowerCase(),fc=$('#fc').value,fs=$('#fs').value,fa=$('#fa').value;
-  let a=POSTS.filter(p=>(!CAT||p.cat===CAT)&&(!fc||p.cond===fc)&&(!fa||p.area===fa)&&(!q||(p.title+' '+p.desc+' '+p.cat).toLowerCase().includes(q)));
+  let a=POSTS.filter(p=>(!SHOWSAVED||SAVED.includes(p.id))&&(!CAT||p.cat===CAT)&&(!fc||p.cond===fc)&&(!fa||String(p.area||'').split(',')[0].trim()===fa)&&(!PMIN||p.price>=PMIN)&&(!PMAX||(p.price>0&&p.price<=PMAX))&&(!q||(p.title+' '+p.desc+' '+p.cat).toLowerCase().includes(q)));
   a.sort((x,y)=>fs==='l'?(x.price||1e12)-(y.price||1e12):fs==='h'?y.price-x.price:y.t-x.t);
-  $('#list').innerHTML=a.map(p=>`<div class="card" data-id="${p.id}"><div class="im" style="background-image:url('${p.th||''}')"><span class="tag">${esc(p.cond||'')}</span></div><div class="bd"><h3>${esc(p.title)}</h3><div class="pr">${p.price>0?fm(p.price):'আলোচনা সাপেক্ষ'}</div><div class="mt">${esc(p.area||'')} • ${ago(p.t)}</div></div></div>`).join('');
+  $('#list').innerHTML=a.map(p=>`<div class="card" data-id="${p.id}"><div class="im" style="background-image:url('${p.th||''}')"><span class="tag">${esc(p.cond||'')}</span><button class="hb" data-h="${p.id}" aria-label="সেভ">${SAVED.includes(p.id)?'❤️':'🤍'}</button></div><div class="bd"><h3>${esc(p.title)}</h3><div class="pr">${p.price>0?fm(p.price):'আলোচনা সাপেক্ষ'}</div><div class="mt">${esc(p.area||'')} • ${ago(p.t)}</div></div></div>`).join('');
   $('#list').querySelectorAll('.card').forEach(c=>c.onclick=()=>show(c.dataset.id));
-  const e=$('#empty');e.style.display=a.length?'none':'block';e.innerHTML=POSTS.length?'এই ফিল্টারে কিছু পাওয়া যায়নি।':'এখনও কোনো পোস্ট নেই। প্রথম পোস্টটা আপনিই করুন! <br><br><button class="btn" onclick="document.getElementById(\'nSell\').click()">＋ বিক্রি করুন</button>';
+  $('#list').querySelectorAll('.hb').forEach(b=>b.onclick=e=>{e.stopPropagation();const id=b.dataset.h;SAVED=SAVED.includes(id)?SAVED.filter(x=>x!==id):[id,...SAVED];try{localStorage.setItem('mp_saved',JSON.stringify(SAVED))}catch(x){}b.textContent=SAVED.includes(id)?'❤️':'🤍';if(SHOWSAVED)draw()});
+  const e=$('#empty');e.style.display=a.length?'none':'block';e.innerHTML=SHOWSAVED?'এখনও কিছু সেভ করেননি। পছন্দের পোস্টে 🤍 চাপুন।':POSTS.length?'এই ফিল্টারে কিছু পাওয়া যায়নি।':'এখনও কোনো পোস্ট নেই। প্রথম পোস্টটা আপনিই করুন! <br><br><button class="btn" onclick="document.getElementById(\'nSell\').click()">＋ বিক্রি করুন</button>';
 }
 async function load(){
   try{const c=await DB.collection('mp_cfg').doc('main').get();if(c.exists)CFG=Object.assign(CFG,c.data())}catch(e){}
   try{const s=await DB.collection('mp_posts').where('status','==','approved').limit(300).get();POSTS=s.docs.map(d=>Object.assign({id:d.id},d.data()));
-    const ar=[...new Set(POSTS.map(p=>p.area).filter(Boolean))].sort();$('#fa').innerHTML='<option value="">সব এলাকা</option>'+ar.map(x=>`<option>${esc(x)}</option>`).join('')}
+    $('#fa').innerHTML='<option value="">📍 সব জেলা</option>'+DIST.map(x=>`<option>${x}</option>`).join('')}
   catch(e){$('#list').innerHTML='<div class="empty" style="grid-column:1/-1">পোস্ট লোড হয়নি: '+esc(e.message)+'</div>';return}
   draw();
 }
@@ -189,7 +202,7 @@ async function sell(){
   <div class="msg i">${fee?`আপনার ফ্রি পোস্ট শেষ। এই পোস্টের জন্য <b>${fm(CFG.fee)}</b> ফি লাগবে।`:`আপনার এই পোস্টটি <b>ফ্রি</b>। (ফ্রি পোস্ট: ${bn(CFG.free)}টি)`} পোস্ট আমরা দেখে অনুমোদন দিলে তবেই ছাপা হবে।</div>
   <label>পণ্যের নাম *</label><input class="in" id="pt" maxlength="80" placeholder="যেমন: HP EliteBook 840 G5, i5 8th gen, 8GB, 256GB">
   <div class="row"><div><label>ধরন *</label><select class="in" id="pc">${CATS.map(c=>`<option>${c}</option>`).join('')}</select></div><div><label>অবস্থা *</label><select class="in" id="pd"><option>ব্যবহৃত</option><option>নতুন</option></select></div></div>
-  <div class="row"><div><label>দাম (৳) — ০ দিলে "আলোচনা"</label><input class="in" id="pp" inputmode="numeric" placeholder="0"></div><div><label>এলাকা *</label><input class="in" id="pa" placeholder="যেমন: বগুড়া সদর" maxlength="40"></div></div>
+  <div class="row"><div><label>দাম (৳) — ০ দিলে "আলোচনা"</label><input class="in" id="pp" inputmode="numeric" placeholder="0"></div><div><label>জেলা *</label><select class="in" id="pj"><option value="">বাছাই করুন</option>${DIST.map(d=>`<option>${d}</option>`).join('')}</select></div></div><label>থানা / এলাকা (ইচ্ছা হলে)</label><input class="in" id="pa" placeholder="যেমন: কাজীবাড়ি, সদর" maxlength="40">
   <label>বিস্তারিত বিবরণ *</label><textarea class="in" id="px" maxlength="1200" placeholder="স্পেসিফিকেশন, কত দিন ব্যবহার, সমস্যা থাকলে সেটাও লিখুন। সৎভাবে লিখলে দ্রুত বিক্রি হয়।"></textarea>
   <label>যোগাযোগের নম্বর *</label><input class="in" id="pn" inputmode="tel" value="${esc(pf&&pf.phone||'')}">
   <label>ছবি (সর্বোচ্চ ৪টি, প্রথমটা মূল ছবি) *</label><input type="file" id="pf" accept="image/*" multiple><div class="pv" id="pv"></div>
@@ -200,8 +213,8 @@ async function sell(){
   $('#pf').onchange=async e=>{const fs=[...e.target.files].slice(0,4-IM.length);for(const f of fs){try{IM.push({full:await rs(f,900,.7),th:await rs(f,360,.7)})}catch(x){}}e.target.value='';pv()};
   const er=t=>{$('#pe').innerHTML='<div class="msg e">'+esc(t)+'</div>'};
   $('#ps').onclick=async()=>{
-    const t=$('#pt').value.trim(),a=$('#pa').value.trim(),x=$('#px').value.trim(),p=ph($('#pn').value),pr=Math.max(0,Math.round(Number($('#pp').value.replace(/[^\d.]/g,''))||0)),tx=fee?$('#ptx').value.trim():'';
-    if(t.length<4)return er('পণ্যের নাম লিখুন');if(!a)return er('এলাকা লিখুন');if(x.length<15)return er('বিবরণ আরেকটু বিস্তারিত লিখুন');if(!/^01\d{9}$/.test(p))return er('সঠিক ১১ সংখ্যার মোবাইল নম্বর দিন');if(!IM.length)return er('কমপক্ষে ১টি ছবি দিন');if(fee&&tx.length<6)return er('bKash TrxID লিখুন');
+    const t=$('#pt').value.trim(),dj=$('#pj').value,a=dj?(dj+($('#pa').value.trim()?', '+$('#pa').value.trim():'')):'',x=$('#px').value.trim(),p=ph($('#pn').value),pr=Math.max(0,Math.round(Number($('#pp').value.replace(/[^\d.]/g,''))||0)),tx=fee?$('#ptx').value.trim():'';
+    if(t.length<4)return er('পণ্যের নাম লিখুন');if(!dj)return er('জেলা বাছাই করুন');if(x.length<15)return er('বিবরণ আরেকটু বিস্তারিত লিখুন');if(!/^01\d{9}$/.test(p))return er('সঠিক ১১ সংখ্যার মোবাইল নম্বর দিন');if(!IM.length)return er('কমপক্ষে ১টি ছবি দিন');if(fee&&tx.length<6)return er('bKash TrxID লিখুন');
     $('#ps').disabled=true;$('#ps').textContent='জমা হচ্ছে…';
     try{const id=DB.collection('mp_posts').doc().id;
       await DB.collection('mp_img').doc(id).set({uid:ME.uid,imgs:IM.map(i=>i.full)});
@@ -221,7 +234,9 @@ async function mine(){
     $('#ml').querySelectorAll('[data-d]').forEach(b=>b.onclick=async()=>{if(!confirm('পোস্টটি মুছবেন?'))return;try{await DB.collection('mp_posts').doc(b.dataset.d).update({status:'deleted'});mine();load()}catch(e){alert(e.message)}});
   }catch(e){$('#ml').innerHTML='<div class="msg e">লোড হয়নি: '+esc(e.message)+'</div>'}
 }
-$('#nSell').onclick=sell;$('#nMine').onclick=mine;$('#nHome').onclick=()=>{cl();scrollTo({top:0,behavior:'smooth'})};
+$('#fp').onclick=()=>{md(`<button class="x" onclick="mpCl()">✕</button><h2>💰 দামের সীমা</h2><div class="row"><div><label>সর্বনিম্ন (৳)</label><input class="in" id="p1" inputmode="numeric" value="${PMIN||''}"></div><div><label>সর্বোচ্চ (৳)</label><input class="in" id="p2" inputmode="numeric" value="${PMAX||''}"></div></div><div class="btns"><button class="btn gh" id="p0">মুছুন</button><button class="btn" id="p3">প্রয়োগ করুন</button></div>`);$('#p3').onclick=()=>{PMIN=Number($('#p1').value.replace(/\D/g,''))||0;PMAX=Number($('#p2').value.replace(/\D/g,''))||0;$('#fp').classList.toggle('on',!!(PMIN||PMAX));cl();draw()};$('#p0').onclick=()=>{PMIN=PMAX=0;$('#fp').classList.remove('on');cl();draw()}};
+$('#nSaved').onclick=()=>{SHOWSAVED=!SHOWSAVED;$('#nSaved').style.color=SHOWSAVED?'#d4a017':'';draw();scrollTo({top:0,behavior:'smooth'})};
+$('#nSell').onclick=sell;$('#nMine').onclick=()=>$('#bAcc').click();$('#nHome').onclick=()=>{SHOWSAVED=false;CAT='';drawCats();draw();$('#nSaved').style.color='';cl();scrollTo({top:0,behavior:'smooth'})};
 drawCats();AUTH&&load();
 })();
 </script>

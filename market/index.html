@@ -147,7 +147,7 @@ async function show(id){
   const p=POSTS.find(x=>x.id===id);if(!p)return;
   md(`<button class="x" onclick="mpCl()">✕</button><h2>${esc(p.title)}</h2><div class="gal" id="gl" style="background-image:url('${p.th||''}')"></div><div class="ths" id="ths"></div>
   <div class="big">${p.price>0?fm(p.price):'আলোচনা সাপেক্ষ'}</div>
-  <p><span class="pill">${esc(p.cat)}</span> <span class="pill">${esc(p.cond)}</span> <span class="pill">📍 ${esc(p.area||'')}</span> <span class="pill">${ago(p.t)}</span></p>
+  <p><span class="pill">${esc(p.cat)}</span> <span class="pill">${esc(p.cond)}</span> <a class="pill" style="background:#e8f5e9;color:#1b5e20;text-decoration:none;font-weight:700" target="_blank" rel="noopener" href="https://www.google.com/maps/search/?api=1&query=${encodeURIComponent(String(p.area||'').split(',').reverse().join(' ')+' Bangladesh')}">📍 ${esc(p.area||'')} · ম্যাপে দেখুন ↗</a> <span class="pill">${ago(p.t)}</span></p>
   <p style="white-space:pre-wrap">${esc(p.desc||'')}</p>
   <p><b>বিক্রেতা:</b> ${esc(p.sn||'')}</p>
   <div class="btns"><a class="btn" href="tel:${ph(p.phone)}">📞 কল করুন</a><a class="btn wa" target="_blank" rel="noopener" href="https://wa.me/${wa(p.phone)}?text=${encodeURIComponent('আসসালামু আলাইকুম, সুপার মার্কেটে আপনার "'+p.title+'" পোস্টটি দেখলাম। এটা কি এখনও আছে?')}">WhatsApp</a></div>
